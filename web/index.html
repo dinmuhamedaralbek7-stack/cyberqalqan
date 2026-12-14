@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-k+NOJc9zJlx/YaZS90VhW8JkXGBv0QAmMdzZsDN0oN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jwUGpkK/m7VzTDw+ew7aW0JjTgf9webx2Bz/7NqmeJQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#05070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -393,6 +393,8 @@ body.app .bg-anim{display:none}
 body.ai-only .wrap>*:not(#aiChat){display:none!important}
 body.ai-only .wrap{padding-top:16px}
 body.ai-only .ai-chat{margin-bottom:0}
+body.ai-only #aiChat.hidden{display:block!important}
+body.ai-only #fab{display:none!important}
 body.ai-only .aic-log{max-height:calc(100vh - 290px)}
 /* ---- Жақын адамға: жазу / қоңырау ---- */
 .fam-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
@@ -411,6 +413,61 @@ body.ai-only .aic-log{max-height:calc(100vh - 290px)}
 .vmodal .vbox{position:relative;height:min(86vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:100%}
 .vmodal video{width:100%;height:100%;border-radius:18px;background:#000;object-fit:contain}
 .vmodal .vx{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#000;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+
+/* ===== v2.9 минималистік интерфейс ===== */
+.bg-anim{opacity:.28!important}
+nav{margin-bottom:28px}
+nav .logo{font-size:18px}
+.langs{display:flex;gap:2px;background:#0b1222;border:1px solid var(--line);border-radius:12px;padding:3px}
+.langs button{font:inherit;font-size:12px;font-weight:800;letter-spacing:.4px;border:0;background:none;color:var(--dim);padding:7px 10px;border-radius:9px;cursor:pointer;min-height:34px}
+.langs button.on{background:var(--txt);color:#05070d}
+.mini{max-width:560px;margin:6vh auto 0;display:flex;flex-direction:column;gap:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#0b1222;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{font:inherit;font-weight:800;font-size:15px;border:0;background:none;color:var(--mut);padding:12px;border-radius:11px;cursor:pointer}
+.seg button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}
+.pane{display:flex;flex-direction:column;gap:10px}
+.mini textarea,.mini input{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0a1020;border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;resize:vertical}
+.mini textarea:focus,.mini input:focus{border-color:var(--acc)}
+#q{min-height:120px}
+.qbar{display:flex;align-items:center;gap:8px}
+.ib{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:#0a1020;font-size:19px;cursor:pointer;flex:none}
+.qfile{font-size:13px;color:var(--acc);flex:1}
+.go{margin-left:auto;font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:0 26px;height:48px;background:var(--acc);color:#03140f;cursor:pointer}
+.go.wide{margin:0;width:100%}
+.go:active{transform:scale(.98)}
+.drop2{display:flex;align-items:center;justify-content:center;min-height:64px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mut);cursor:pointer;font-weight:700;padding:10px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pres{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.pr{display:flex;align-items:baseline;gap:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.pr-p{font-size:40px;font-weight:900;line-height:1}
+.pr-v{font-size:18px;font-weight:800}
+.pr.v-bad .pr-p,.pr.v-bad .pr-v{color:var(--bad)} .pr.v-warn .pr-p,.pr.v-warn .pr-v{color:var(--warn)} .pr.v-ok .pr-p,.pr.v-ok .pr-v{color:var(--ok)}
+.tip{font-size:13px;color:var(--mut);text-align:center}
+.rep{width:100%;font-size:14px;padding:12px}
+.dock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.dock button{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;background:none;border:1px solid var(--line);border-radius:14px;padding:10px 0;color:var(--mut);cursor:pointer}
+.dock span{font-size:20px} .dock small{font-size:12px;font-weight:700}
+.panel{max-width:560px;margin:18px auto 0}
+.dl.panel{padding:0}
+.dl .dl-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dl .dl-card{padding:14px}
+.dl .dl-card .btn{width:100%;margin-top:8px;font-size:14px;padding:12px}
+.dl-note:empty{display:none}
+.mfoot{text-align:center;color:var(--dim);font-size:12px;margin-top:40px}
+.mfoot a{color:var(--mut)}
+body:not(.app) #fab{display:none!important}
+#sheet.ro #scanCard{display:none}
+details.more{margin-top:12px}
+details.more>summary{cursor:pointer;list-style:none;text-align:center;color:var(--mut);font-weight:700;padding:12px;border:1px solid var(--line);border-radius:14px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more[open]>summary{margin-bottom:12px}
+.mtag{margin-left:8px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;background:#13203a;color:var(--acc2)}
+.sig li .w{min-width:22px;text-align:center}
+.gauge-card .srcline{font-size:12px}
+body.apppay .wrap{display:block!important}
+body.apppay nav .navr,body.apppay .seg,body.apppay .dock,body.apppay .mfoot,body.apppay #download,body.apppay #aiChat{display:none!important}
+body.apppay .mini{margin-top:8px}
+@media(max-width:520px){.two2,.dl .dl-grid{grid-template-columns:1fr}.mini{margin-top:2vh}}
 </style>
 </head>
 <body>
@@ -422,22 +479,45 @@ body.ai-only .aic-log{max-height:calc(100vh - 290px)}
 Cyber<b>Qalqan</b>
 </div>
 <div class="navr">
-<div class="pill"><span class="dot"></span><span id="aiState">Қорғаныс белсенді</span></div>
-<a class="dl-nav" href="#aiChat" title="ИИ-кеңесші">🤖</a>
-<a class="dl-nav fam-nav" href="#family" id="navFam">👨‍👩‍👧</a>
-<a class="dl-nav" href="#download">📲 Жүктеу</a>
+<span id="aiState" hidden></span>
+<div class="langs" id="langs"><button type="button" data-l="kk">ҚАЗ</button><button type="button" data-l="ru">РУС</button><button type="button" data-l="en">ENG</button></div>
+<a class="dl-nav fam-nav" href="#family" id="navFam" hidden></a>
 </div>
 </nav>
-<header class="hero">
-<h1>Бір <span>батырма</span> —<br>қауіпсіз сілтеме</h1>
-<p>Экрандағы домалақ <b>CyberQalqan</b> батырмасын басыңыз — ол буфердегі немесе қойылған сілтемені ашпай-ақ тексеріп, қауіп пайызын көрсетеді. Батырманы саусақпен кез келген жерге жылжытуға болады.</p>
-<button class="one-btn" id="oneBtn" type="button" aria-label="Бір батырма: тексеру">
-<span class="ob-ring"></span><span class="ob-ic">🛡️</span><span class="ob-t">ТЕКСЕРУ</span>
-</button>
-<div class="ob-hint">Күдікті сілтемені, хабарды немесе APK файл атауын көшіріп, <b>бір батырманы</b> басыңыз — қалғанын CyberQalqan өзі жасайды</div>
+<main class="mini" id="mini">
+<div class="seg" role="tablist"><button type="button" class="on" data-mode="check" data-i18n="segCheck">Тексеру</button><button type="button" data-mode="pay" data-i18n="segPay">Аударым</button></div>
+
+<section class="pane" id="mCheck">
+<textarea id="q" rows="3" maxlength="2000" spellcheck="false" data-i18n-ph="qPh" placeholder="Сілтеме, SMS немесе нөмір"></textarea>
+<div class="qbar">
+<button type="button" class="ib" id="qPaste" data-i18n-title="paste" title="Қою">📋</button>
+<label class="ib" data-i18n-title="shot" title="Скриншот">📷<input type="file" id="qShot" accept="image/*" hidden></label>
+<span class="qfile" id="qFile"></span>
+<button type="button" class="go" id="qGo" data-i18n="go">Тексеру</button>
+</div>
+</section>
+
+<section class="pane hidden" id="mPay">
+<label class="drop2" id="pDrop"><input type="file" id="pShot" accept="image/*" hidden><span id="pShotTxt" data-i18n="pShot">🧾 Чек скриншоты</span></label>
+<textarea id="pSms" rows="2" maxlength="1500" data-i18n-ph="pSmsPh" placeholder="Банк SMS-і"></textarea>
+<div class="two2">
+<input id="pFrom" maxlength="40" autocomplete="off" data-i18n-ph="pFromPh" placeholder="SMS жіберуші">
+<input id="pTo" maxlength="30" inputmode="tel" autocomplete="off" data-i18n-ph="pToPh" placeholder="Алушы: нөмір / карта">
+</div>
+<button type="button" class="go wide" id="pGo" data-i18n="go">Тексеру</button>
+<div class="pres hidden" id="pRes" aria-live="polite"></div>
+</section>
+
+<nav class="dock">
+<button type="button" data-open="aiChat"><span>🤖</span><small data-i18n="dAi">ИИ</small></button>
+<button type="button" data-open="family"><span>👪</span><small data-i18n="dFam">Отбасы</small></button>
+<button type="button" data-open="download"><span>📲</span><small data-i18n="dApp">Қосымша</small></button>
+</nav>
+</main>
+<button id="oneBtn" type="button" hidden></button><button id="openBtn" type="button" hidden></button>
 <div class="cq-stats hidden" id="cqStats" aria-live="polite"></div>
-</header>
-<section class="ai-chat" id="aiChat" aria-label="ИИ-кеңесші">
+<div class="card fam-teaser hidden" id="famTeaser"><b></b><p></p><button class="btn btn-big btn-fam" type="button"></button></div>
+<section class="ai-chat panel hidden" id="aiChat" aria-label="ИИ-кеңесші">
 <div class="aic-head"><div class="aic-av">🤖</div><div><b>ИИ-кеңесші</b><small id="aicState">Алаяқтық туралы кез келген сұрақ — жазып не айтып сұраңыз</small></div><button type="button" class="aic-spk" id="aicSpk" aria-pressed="true" title="Жауапты дауыстап оқу">🔊</button></div>
 <div class="aic-chips" id="aicChips">
 <button type="button" data-news="1">📰 Жаңа алаяқтық схемалары</button>
@@ -449,125 +529,57 @@ Cyber<b>Qalqan</b>
 <div class="aic-log" id="aicLog" aria-live="polite"></div>
 <form class="aic-in" id="aicForm" autocomplete="off"><button type="button" class="aic-mic" id="aicMic" aria-label="Дауыспен сұрау">🎤</button><input id="aicTxt" maxlength="600" placeholder="Сұрағыңызды жазыңыз…" aria-label="Сұрақ"><button class="aic-send" id="aicSend" aria-label="Жіберу">➤</button></form>
 </section>
-<div class="stage">
-<div class="phone">
-<div class="ph-top"><span>9:41</span><span class="ph-isl"></span><span>📶 🔋</span></div>
-<div class="ph-head"><div class="ph-av">K</div><div><b>KASPI.KZ</b><small>SMS · бүгін</small></div></div>
-<div class="ph-body">
-<div class="msg">Құрметті клиент! Сізге 50 000 ₸ бонус есептелді. 24 сағат ішінде алыңыз: <a class="dlink" data-ex="0">kaspi-bonus-kz.xyz/login</a></div>
-<div class="msg">eGov: ЭЦҚ мерзімі өтті. Жаңартуды орнатыңыз, әйтпесе айыппұл: <a class="dlink" data-ex="1">egov-kz.top/apk</a></div>
-<div class="msg">Мама, телефоным сынды, бұл жаңа нөмір. Шұғыл көмектес 🙏 <a class="dlink" data-ex="2">bit.ly/3kZqP9x</a></div>
-<div class="msg">Тапсырысыңыз дайын: <a class="dlink" data-ex="3">kaspi.kz/shop</a></div>
-</div>
-<div class="ph-hint">👆 Сілтемені басыңыз — CyberQalqan оны ашпай тексереді</div>
-</div>
-<div class="how">
-<div class="hstep"><i>1</i><div><b>Сілтемені көшіріңіз</b>SMS, WhatsApp, Telegram — кез келген жерден</div></div>
-<div class="hstep"><i>2</i><div><b>Домалақ батырманы басыңыз</b>Буфердегі сілтеме өзі қойылады</div></div>
-<div class="hstep"><i>3</i><div><b>Қауіп пайызын көріңіз</b>ИИ талдауы, салдары, психологиялық көмек</div></div>
-<button class="btn btn-main" id="openBtn" style="margin-top:6px">🛡️ Тексеруді ашу</button>
-</div>
-</div>
-<div class="card fam-teaser" id="famTeaser"><b></b><p></p><button class="btn btn-big btn-fam" type="button"></button></div>
-<section class="dl" id="download">
-<h2 style="justify-content:center;font-size:24px;margin-bottom:6px">📲 CyberQalqan-ды телефонға орнату</h2>
-<p class="dl-sub">Тегін · Жарнамасыз · Сілтемелер телефонның ішінде тексеріледі</p>
-<div class="warnbox hidden" id="inAppWarn" style="margin:0 auto 14px;max-width:720px"></div>
-<div class="howto" id="howtoCard" role="button" tabindex="0" aria-label="Орнату видео-нұсқаулығын ашу">
+<section class="dl panel hidden" id="download">
+<div class="warnbox hidden" id="inAppWarn"></div>
+<div class="howto" id="howtoCard" role="button" tabindex="0">
 <div class="ht-th" style="background-image:url(/media/howto-poster.jpg)"></div>
-<div><b>▶️ Қалай орнатамыз? — 1 минуттық видео</b><p>Android (APK) мен iPhone-ға орнатуды қадам-қадаммен көрсетеді: «Бәрібір жүктеу», «Белгісіз көздерге рұқсат», Play Protect, «Басты экранға қосу».</p><span class="ht-btn">Видеоны көру</span></div>
+<div><b data-i18n="howto">▶️ Қалай орнатамыз?</b></div>
 </div>
-<div class="vmodal" id="vModal" aria-hidden="true"><div class="vbox"><video id="howtoVid" controls playsinline preload="none" poster="/media/howto-poster.jpg"><source src="/media/howto.mp4" type="video/mp4"></video><button class="vx" id="vClose" type="button" aria-label="Жабу">✕</button></div></div>
+<div class="vmodal" id="vModal" aria-hidden="true"><div class="vbox"><video id="howtoVid" controls playsinline preload="none" poster="/media/howto-poster.jpg"><source src="/media/howto.mp4" type="video/mp4"></video><button class="vx" id="vClose" type="button" aria-label="✕">✕</button></div></div>
 <div class="dl-grid">
 <div class="dl-card" id="dlAndroid">
 <div class="dl-os">🤖 Android</div>
-<a class="btn btn-main" id="apkLiteBtn" href="CyberQalqan-Lite.apk" download="CyberQalqan-Lite.apk">⬇️ CyberQalqan Lite — ұсынылады</a>
-<div class="dl-note" id="apkLiteNote">Кез келген телефонға орнатылады. SMS-тегі сілтемені <b>басқанда</b> алдымен тексереді, домалақ батырма, дабыл, отбасылық қалқан.</div>
-<a class="btn btn-ghost" id="apkBtn" href="CyberQalqan.apk" download="CyberQalqan.apk" style="width:100%;margin-top:10px">⬇️ Толық нұсқа (+ SMS-ті автоматты оқу)</a>
-<div class="dl-note" id="apkNote">Хабарландыруларды оқиды. Кейбір телефондарда Google Play Protect мұндай APK-ны бұғаттауы мүмкін — онда Lite орнатыңыз.</div>
-<ol class="dl-steps">
-<li>Сайтты <b>Chrome</b>-да ашыңыз (WhatsApp/Instagram ішінде емес)</li>
-<li>Жүктеу батырмасын басыңыз. «Файл зиянды болуы мүмкін» десе — <b>«Бәрібір жүктеу»</b></li>
-<li>Ескі CyberQalqan болса — <b>алдымен өшіріңіз</b></li>
-<li>Файлды ашыңыз → «Белгісіз көздерден орнату» — <b>Рұқсат ету</b></li>
-<li>Play Protect ескертсе: <b>«Толығырақ» → «Бәрібір орнату»</b></li>
-<li>Қосымшада <b>«SMS сілтемесін басқанда тексеру»</b> батырмасын басыңыз</li>
-</ol>
-<details>
-<summary>🛠 Жүктелмесе не істеу керек?</summary>
-<ul class="dl-help">
-<li><b>Батырма басылғанда ештеңе болмаса</b> — сайтты Chrome-да ашыңыз. Telegram, WhatsApp, Instagram ішіндегі браузер APK жүктемейді.</li>
-<li><b>«Приложение не установлено»</b> — телефонда ескі CyberQalqan бар. Оны өшіріп, қайта орнатыңыз.</li>
-<li><b>«Заблокировано Play Защитой»</b> — Lite нұсқасын орнатыңыз. Ол хабарламаларды оқымайды, сондықтан бұғатталмайды.</li>
-<li><b>Xiaomi / Redmi / POCO</b>: «Безопасность» ескертсе — «Всё равно установить».</li>
-<li><b>Samsung</b>: «Автоматты бұғаттау» (Auto Blocker) қосулы болса, Баптаулар → Қауіпсіздік → Auto Blocker → уақытша өшіріңіз.</li>
-<li>Жадта орын жоқ болса — кем дегенде 50 МБ босатыңыз.</li>
-</ul>
-</details>
+<a class="btn btn-main" id="apkLiteBtn" href="CyberQalqan-Lite.apk" download="CyberQalqan-Lite.apk" data-i18n="apkLite">⬇️ Lite</a>
+<div class="dl-note" id="apkLiteNote"></div>
+<a class="btn btn-ghost" id="apkBtn" href="CyberQalqan.apk" download="CyberQalqan.apk" data-i18n="apkFull">⬇️ Толық нұсқа</a>
+<div class="dl-note" id="apkNote"></div>
 </div>
 <div class="dl-card" id="dlIos">
 <div class="dl-os"> iPhone</div>
-<button class="btn btn-ghost" id="iosBtn" style="width:100%">➕ Басты экранға қосу</button>
-<div class="dl-note">Apple басқа қосымшалардың үстінде батырмаға рұқсат бермейді, сондықтан iPhone-да веб-қосымша ретінде орнатылады.</div>
-<ol class="dl-steps">
-<li><b>Safari</b>-де ашыңыз</li>
-<li>Төмендегі <b>Бөлісу ⬆️</b> батырмасын басыңыз</li>
-<li><b>«На экран Домой / Басты экранға»</b> таңдаңыз</li>
-</ol>
-<details>
-<summary>📲 SMS-тегі сілтемені «Бөлісу» арқылы тексеру</summary>
-<ol>
-<li><b>«Команды» (Shortcuts)</b> қосымшасын ашып, <b>+</b> басыңыз</li>
-<li>Атауы: <b>CyberQalqan</b></li>
-<li>ⓘ баптауынан <b>«Показывать в меню Поделиться»</b> қосыңыз (түрі: URL, Текст)</li>
-<li>Әрекет қосыңыз: <b>«Открыть URL-адреса»</b> және мынаны жазыңыз:<br><code id="scUrl">/?text=</code> + <b>«Входные данные Быстрой команды»</b></li>
-<li>Енді SMS-тегі сілтемені ұзақ басып → <b>Поделиться → CyberQalqan</b>. Сілтеме ашылмай, бірден тексеріледі</li>
-</ol>
-</details>
+<button class="btn btn-ghost" id="iosBtn" data-i18n="ios">➕ Басты экранға</button>
+<code id="scUrl" hidden>/?text=</code>
 </div>
 </div>
-<button class="btn btn-ghost hidden" id="pwaBtn" style="margin:14px auto 0;display:flex">⭐ Веб-қосымша ретінде орнату</button>
+<button class="btn btn-ghost hidden" id="pwaBtn" data-i18n="pwa">⭐ Орнату</button>
 </section>
-<div class="feat">
-<div><b>🔒 Сілтеме ашылмайды</b>Талдау мәтін бойынша жүреді, вирус жұқпайды</div>
-<div><b>🧬 30+ белгі</b>Жалған домен, APK, қысқартқыш, punycode, шұғылдық</div>
-<div><b>🤖 ИИ талдау</b>ChatGPT сілтеме мен белгілерді талдайды</div>
-<div><b>🛡️ Қауіпсіз код</b>Енгізілген мәтін HTML ретінде орындалмайды</div>
-</div>
-<footer><a href="privacy.html" style="color:var(--acc)">Құпиялылық саясаты</a> · CyberQalqan · Нәтиже — ықтималдық бағасы, кепілдік емес. Күмән болса, банкке тек картаның артындағы нөмір арқылы хабарласыңыз.</footer>
+<footer class="mfoot"><a href="privacy.html" data-i18n="privacy">Құпиялылық</a> · CyberQalqan</footer>
+
 </div>
 <div id="sheet" aria-hidden="true"><div class="sheet-in" id="sheetIn">
 <div class="sheet-top"><div class="logo" style="font-size:17px">🛡️ Cyber<b>Qalqan</b></div><button class="x" id="closeSheet" aria-label="Жабу">✕</button></div>
 <section class="card scan" id="scanCard">
 <div class="field">
-<label for="url">Күдікті сілтеме</label>
+<label for="url" data-i18n="lUrl">Сілтеме</label>
 <div class="urlrow"><input type="text" id="url" maxlength="2048" autocomplete="off" spellcheck="false" placeholder="https://kaspi-bonus.xyz/login"><button class="btn btn-ghost" id="pasteBtn" type="button">📋 Қою</button></div>
-</div>
-<div class="examples">
-<small>Мысал:</small>
-<button class="chip" data-ex="0">kaspi-bonus.xyz</button>
-<button class="chip" data-ex="1">egov-kz.top/apk</button>
-<button class="chip" data-ex="2">bit.ly/3kZ…</button>
-<button class="chip" data-ex="3">kaspi.kz</button>
 </div>
 <div class="row">
 <div class="field">
-<label for="sms">SMS мәтіні (міндетті емес)</label>
+<label for="sms" data-i18n="lSms">SMS</label>
 <textarea id="sms" maxlength="2000" placeholder="Мысалы: Сіздің Kaspi картаңыз бұғатталды. 24 сағат ішінде растаңыз: ..."></textarea>
 </div>
 <div>
 <div class="field">
-<label for="sender">Жіберуші нөмірі не аты (міндетті емес)</label>
+<label for="sender" data-i18n="lSender">Жіберуші</label>
 <input type="text" id="sender" maxlength="40" placeholder="+7 777 123 45 67 немесе KASPI.KZ">
 </div>
 <div class="field">
-<label>SMS скриншоты (міндетті емес)</label>
+<label data-i18n="lShot">Скриншот</label>
 <label class="drop" id="drop"><input type="file" id="shot" accept="image/*"><span id="dropTxt">📷 Скриншотты жүктеу — ИИ сілтемені өзі оқиды</span></label>
 </div>
 </div>
 </div>
 <div class="field apk-field" id="apkField">
-<label>📦 APK файлын тексеру — орнатпай тұрып</label>
+<label data-i18n="lApk">📦 APK</label>
 <label class="drop" id="apkDrop"><input type="file" id="apkFile" accept=".apk,.xapk,.apks,.apkm,application/vnd.android.package-archive"><span id="apkTxt">Telegram/WhatsApp-тан келген APK файлды таңдаңыз — ол ашылмайды, тек хэші мен атауы тексеріледі</span></label>
 <div class="apk-res hidden" id="apkRes"></div>
 </div>
@@ -575,7 +587,7 @@ Cyber<b>Qalqan</b>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 Тексеру
 </button>
-<div class="note">🔒 Сілтеме сіздің телефоныңызда <b>ешқашан ашылмайды</b> — біз тек мәтінін талдаймыз. Сондықтан тексеру кезінде вирус жұқтыру мүмкін емес.</div>
+
 </section>
 <section id="result">
 <div class="card threat hidden" id="threatCard" role="alert" aria-live="assertive">
@@ -601,28 +613,29 @@ Cyber<b>Qalqan</b>
 </svg>
 <div class="gval"><span id="pct">0</span><small>%</small></div>
 </div>
-<div style="color:var(--mut);font-size:13px">Қауіп деңгейі</div>
+
 <div class="verdict" id="verdict">—</div>
 <div class="host" id="hostBox"></div>
 <div class="srcline" id="srcLine"></div>
 <button class="btn btn-ghost hidden" id="openAnyway"></button>
 </div>
 <div class="card fade">
-<h2><span class="ic">🧪</span>Неге осындай баға?</h2>
+
 <ul class="sig" id="signals"></ul>
 </div>
 </div>
+<details class="more" id="more"><summary data-i18n="more">Толығырақ</summary>
 <div class="card sec fade hidden" id="trustCard">
-<h2><span class="ic">🔎</span>Сенім деңгейі<span class="tscore" id="trustScore"></span></h2>
-<div class="tsub">Домен туралы ашық деректер: жасы, танымалдылығы, сертификаты, фишинг базалары</div>
+<h2><span data-i18n="trust">Домен сенімі</span><span class="tscore" id="trustScore"></span></h2>
+
 <div id="trustBody"></div>
 <div class="srcline" id="trustSrc"></div>
 </div>
 <div class="card sec fade" id="aiCard">
-<h2><span class="ic">🤖</span>ИИ терең талдауы</h2>
+<h2 data-i18n="aiDeep">ИИ талдауы</h2>
 <div id="aiBody" class="ai-box"></div>
 </div>
-<div class="two sec">
+<div class="two sec hidden">
 <div class="card fade">
 <h2><span class="ic">📍</span>Қайдан жіберілді?</h2>
 <dl class="kv" id="origin"></dl>
@@ -632,24 +645,25 @@ Cyber<b>Qalqan</b>
 <ul class="sig conseq" id="conseq"></ul>
 </div>
 </div>
-<div class="card sec fade">
+<div class="card sec fade hidden">
 <h2><span class="ic">🧠</span>Психологиялық көмек</h2>
 <div class="calm" id="calm"></div>
 <div id="tactics"></div>
 </div>
 <div class="card sec fade">
-<h2><span class="ic">🛡️</span>Енді не істеу керек?</h2>
+<h2 data-i18n="whatDo">Не істеу керек?</h2>
 <div class="tabs" id="tabs">
-<button class="tab on" data-t="0">Баспадым</button>
-<button class="tab" data-t="1">Бастым, бірақ ештеңе енгізбедім</button>
-<button class="tab" data-t="2">Деректерімді енгіздім</button>
-<button class="tab" data-t="3">Қосымша (APK) орнаттым</button>
+<button class="tab on" data-t="0" data-i18n="t0">Баспадым</button>
+<button class="tab" data-t="1" data-i18n="t1">Бастым</button>
+<button class="tab" data-t="2" data-i18n="t2">Дерек енгіздім</button>
+<button class="tab" data-t="3" data-i18n="t3">APK орнаттым</button>
 </div>
 <ol class="steps" id="steps"></ol>
 </div>
+</details>
 </section>
 <section class="card sec hidden" id="histCard">
-<h2><span class="ic">🕘</span>Соңғы тексерулер</h2>
+<h2 data-i18n="hist">Соңғы тексерулер</h2>
 <div class="hist" id="hist"></div>
 </section>
 <div class="dlv hidden" id="famDlv" aria-live="polite"></div>
@@ -663,21 +677,53 @@ Cyber<b>Qalqan</b>
 <div class="ios-tip hidden" id="iosTip"><button class="x" id="iosTipX" aria-label="Жабу">✕</button>📲 <b>iPhone-ға орнату:</b> төмендегі <b>Бөлісу ⬆️</b> → <b>«На экран Домой»</b>. Сонда CyberQalqan қосымша сияқты ашылады.</div>
 <div id="alarm" role="alertdialog" aria-live="assertive" aria-label="Қауіпті сілтеме ескертуі">
 <div class="sir">🚨</div>
-<h3>БАСПАҢЫЗ!</h3>
+<h3 data-i18n="alH">БАСПАҢЫЗ!</h3>
 <div class="pc" id="alPct">Бұл сілтеме 96% қауіпті</div>
 <div class="tx" id="alTx">Сілтемені ашсаңыз, ақшаңыз бен деректеріңіз ұрлануы мүмкін.</div>
 <code id="alUrl"></code>
-<div class="tx">Тыныштаныңыз — сіз әлі ештеңе жоғалтқан жоқсыз. Хабарламаны өшіріп, жіберушіні бұғаттаңыз.</div>
+<div class="tx" data-i18n="alCalm">Сіз әлі ештеңе жоғалтқан жоқсыз.</div>
 <div class="acts">
-<a class="call" id="alCall" href="tel:102">📞 102 — Полицияға қоңырау</a>
+<a class="call" id="alCall" href="tel:102" data-i18n="alCall">📞 102</a>
 <button class="bf hidden" id="alFam" type="button"></button>
-<button class="b2" id="alMore">📋 Толық есепті көру</button>
-<button class="b3" id="alOk">✅ Түсіндім, баспаймын</button>
+<button class="b2" id="alMore" data-i18n="alMore">📋 Толығырақ</button>
+<button class="b3" id="alOk" data-i18n="alOk">✅ Түсіндім</button>
 </div>
-<small>🔊 Дабыл сіз батырманы басқанша тоқтамайды.<br>Ақша аударып қойсаңыз — дереу банкке (карта артындағы нөмір) және 102-ге хабарласыңыз.</small>
+
 </div>
 <script>
 (function(){
+/* ---------- Тіл: kk / ru / en ---------- */
+const LG=(()=>{ let l=null; try{ l=localStorage.getItem("cq_lang"); }catch(e){} if(!["kk","ru","en"].includes(l)){ const n=(navigator.language||"").toLowerCase(); l=n.startsWith("ru")?"ru":n.startsWith("en")?"en":"kk"; } return l; })();
+window.CQ_LANG=LG; document.documentElement.lang=LG;
+const L=(kk,ru,en)=>LG==="ru"?ru:LG==="en"?en:kk;
+const I18N={
+ segCheck:["Тексеру","Проверка","Check"], segPay:["Аударым","Перевод","Transfer"],
+ qPh:["Сілтеме, SMS немесе нөмір","Ссылка, SMS или номер","Link, SMS or phone number"],
+ go:["Тексеру","Проверить","Check"], paste:["Қою","Вставить","Paste"], shot:["Скриншот","Скриншот","Screenshot"],
+ pShot:["🧾 Чек скриншоты","🧾 Скриншот чека","🧾 Receipt screenshot"],
+ pSmsPh:["Банк SMS-і","SMS от банка","Bank SMS"], pFromPh:["SMS жіберуші","Отправитель SMS","SMS sender"],
+ pToPh:["Алушы: нөмір / карта","Получатель: номер / карта","Recipient: phone / card"],
+ dAi:["ИИ","ИИ","AI"], dFam:["Отбасы","Семья","Family"], dApp:["Қосымша","Приложение","App"],
+ howto:["▶️ Қалай орнатамыз?","▶️ Как установить?","▶️ How to install"],
+ apkLite:["⬇️ Android Lite","⬇️ Android Lite","⬇️ Android Lite"], apkFull:["⬇️ Толық нұсқа","⬇️ Полная версия","⬇️ Full version"],
+ ios:["➕ Басты экранға","➕ На экран «Домой»","➕ Add to Home Screen"], pwa:["⭐ Орнату","⭐ Установить","⭐ Install"],
+ privacy:["Құпиялылық","Конфиденциальность","Privacy"],
+ lUrl:["Сілтеме","Ссылка","Link"], lSms:["SMS","SMS","SMS"], lSender:["Жіберуші","Отправитель","Sender"], lShot:["Скриншот","Скриншот","Screenshot"], lApk:["📦 APK","📦 APK","📦 APK"],
+ more:["Толығырақ","Подробнее","Details"], whatDo:["Не істеу керек?","Что делать?","What to do"], aiDeep:["ИИ талдауы","Анализ ИИ","AI analysis"], trust:["Домен сенімі","Доверие к домену","Domain trust"],
+ t0:["Баспадым","Не нажимал","Didn't tap"], t1:["Бастым","Нажал","Tapped"], t2:["Дерек енгіздім","Ввёл данные","Entered data"], t3:["APK орнаттым","Установил APK","Installed APK"],
+ hist:["Соңғы тексерулер","Последние проверки","Recent checks"],
+ alH:["БАСПАҢЫЗ!","НЕ НАЖИМАЙТЕ!","DON'T TAP!"], alCalm:["Сіз әлі ештеңе жоғалтқан жоқсыз.","Вы ещё ничего не потеряли.","You haven't lost anything yet."],
+ alCall:["📞 102 — полиция","📞 102 — полиция","📞 102 — police"], alMore:["📋 Толығырақ","📋 Подробнее","📋 Details"], alOk:["✅ Түсіндім","✅ Понятно","✅ Got it"]
+};
+const T=k=>{ const v=I18N[k]; return v?L(v[0],v[1],v[2]):k; };
+function applyI18n(root){ (root||document).querySelectorAll("[data-i18n]").forEach(e=>{ e.textContent=T(e.dataset.i18n); });
+ (root||document).querySelectorAll("[data-i18n-ph]").forEach(e=>{ e.placeholder=T(e.dataset.i18nPh); });
+ (root||document).querySelectorAll("[data-i18n-title]").forEach(e=>{ e.title=T(e.dataset.i18nTitle); e.setAttribute("aria-label",T(e.dataset.i18nTitle)); }); }
+const RTN={urgency:["Шұғылдық","Срочность","Urgency"],fear:["Қорқыту","Запугивание","Intimidation"],greed:["Сыйлық/ақша уәдесі","Обещание денег/приза","Promise of money/prize"],
+ authority:["Ұйым атын жамылу","Выдаёт себя за организацию","Impersonates an organisation"],secret:["Код/пароль сұрайды","Просит код/пароль","Asks for a code/password"],
+ emotion:["Эмоциялық қысым","Давление на эмоции","Emotional pressure"],install:["Қосымша орнатуды сұрайды","Просит установить приложение","Asks to install an app"],
+ mistake:["«Қате аудардым, қайтарыңыз»","«Ошибочно перевёл, верните»","«Sent by mistake, return it»"]};
+const RT=r=>{ const v=RTN[r.id]; return v?L(v[0],v[1],v[2]):r.t; };
 /* ---------- CyberQalqan өз ИИ моделі (офлайн, телефон/браузер ішінде) ----------
    Python cq_features.py және Android CqModel.kt-пен БІРДЕЙ алгоритм. */
 const CQML=(function(){
@@ -738,11 +784,11 @@ const CQML=(function(){
   return [...by].filter(x=>x[1]>0 && /\p{L}/u.test(x[0]) && !/0/.test(x[0]) && Array.from(x[0]).length>=3).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
  }
  function explainUrl(contrib){
-  const NAMES={"f:ip":"IP-мекенжай","f:at":"«@» белгісі","f:deepsub":"көп субдомен","f:hyph2":"көп сызықша","f:hostdigit":"доменде сан","f:long":"тым ұзын","f:puny":"punycode"};
+  const NAMES={"f:ip":"IP","f:at":"@","f:deepsub":L("көп субдомен","много поддоменов","many subdomains"),"f:hyph2":L("көп сызықша","много дефисов","many hyphens"),"f:hostdigit":L("доменде сан","цифры в домене","digits in domain"),"f:long":L("тым ұзын","слишком длинная","too long"),"f:puny":"punycode"};
   const out=[];
   for(const [f,c] of contrib.slice().sort((a,b)=>b[1]-a[1])){ if(c<=0) break;
    let k=null; if(f.startsWith("t:")) k="."+f.slice(2); else if(f.startsWith("hw:")||f.startsWith("pw:")) k=f.split(":")[1]; else if(NAMES[f]) k=NAMES[f];
-   if(k && /\p{L}/u.test(k) && !out.includes(k) && !out.includes("."+k) && !out.includes(k.replace(/^\./,""))) out.push(k); if(out.length>=4) break; }
+   if(k && /\p{L}/u.test(k) && !/0/.test(k) && Array.from(k.replace(/^\./,"")).length>=2 && !out.includes(k) && !out.includes("."+k) && !out.includes(k.replace(/^\./,""))) out.push(k); if(out.length>=4) break; }
   return out;
  }
  let SMS=null, URLM=null, loading=null;
@@ -826,6 +872,8 @@ t:"Билік не ұйым атын жамылу", d:"Мошенник өзін
 t:"Құпия деректерді сұрау", d:"Код, пароль, CVV, ЖСН сұрау — 100% алаяқтық. Бұл деректерді ешбір банк не мекеме сұрамайды."},
 {id:"emotion", re:/мама|папа|апа|әке|ана|туыс|көмектес|помоги|авари|ауруха|больниц|беда|жаным|айналайын/i, w:8,
 t:"Эмоцияға әсер ету", d:"Жақындарыңыздың атынан жазып, аяушылық тудыру — «туысқан» схемасы. Әрқашан қоңырау шалып, тексеріңіз."},
+{id:"mistake", re:/ошибочно|по ошибке|случайно\s*(перев|отправ|скинул|закинул)|верни(те)?\s*(деньги|пожалуйста|обратно)?|вернуть\s*(деньги|средства|сумм)|қате(лесіп)?\s*(аудар|жібер|салып)|қайтарып\s*(жібер|беріңіз)|ақшаны\s*қайтар/i, w:35,
+t:"«Қате аудардым» схемасы", d:"Ақша шынымен түссе де, оны тек банк арқылы қайтарыңыз."},
 {id:"install", re:/скача|установ|орнат|жүкте|apk|приложени|қосымша/i, w:12,
 t:"Қосымша орнатуға мәжбүрлеу", d:"«Қосымшаны жүктеңіз» деген сұраныс — телефоныңызды толық басқаруға алу әрекеті болуы мүмкін."},
 ];
@@ -848,8 +896,8 @@ const sig=[]; let score=0; let brand=null; let official=false; let fileExt=null;
 const add=(w,txt,lvl)=>{score+=w; sig.push({w,txt,lvl:lvl||(w>=20?"bad":w>0?"warn":"ok")});};
 const P = rawUrl ? parseUrl(rawUrl) : null;
 let host="", u=null;
-if(P && P.danger){ add(90,`«${P.danger}:» схемасы — браузерде зиянды код орындау әрекеті`,"bad"); }
-else if(P && P.bad){ add(25,"Сілтеме құрылымы бұзылған — әдейі жасырылған болуы мүмкін","bad"); }
+if(P && P.danger){ add(90,L(`«${P.danger}:» — зиянды код`,`«${P.danger}:» — вредоносный код`,`«${P.danger}:» — malicious code`),"bad"); }
+else if(P && P.bad){ add(25,L("Сілтеме құрылымы бұзылған","Ссылка искажена","Malformed link"),"bad"); }
 else if(P){
 u=P.u; host=u.hostname.toLowerCase();
 const full=u.href; const path=(u.pathname+u.search+u.hash).toLowerCase();
@@ -859,52 +907,52 @@ const label=reg.split(".")[0];
 // official check
 for(const b of BRANDS){ if(b.off.some(d=>isUnder(host,d))){ brand=b; official=true; break; } }
 if(!official && SAFE_EXTRA.some(d=>isUnder(host,d))) official=true;
-if(u.protocol==="http:" && P.hadScheme) add(10,"Шифрланбаған байланыс (http) — енгізген деректеріңізді ұстап алуға болады");
-if(u.protocol==="https:") add(0,"HTTPS бар — бірақ бұл сайттың адал екенін білдірмейді, тек байланыс шифрланған","ok");
-if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.startsWith("[")) add(30,"Домен орнына IP-мекенжай тұр — заңды компаниялар бұлай жасамайды","bad");
-if(host.includes("xn--")) add(28,"Punycode домен (xn--) — латын әріптеріне ұқсас басқа алфавит әріптері жасырылған","bad");
-if(/[^\x00-\x7f]/.test(rawUrl.split(/[\/?#]/)[2]||"")) add(25,"Доменде кирилл/басқа алфавит әріптері — «kаspi» сияқты көзді алдайтын жалған домен","bad");
-if(u.username||/@/.test(rawUrl.split("?")[0].replace(/^[a-z]+:\/\//i,"").split("/")[0])) add(30,"Сілтемеде «@» белгісі — нағыз мекенжай «@»-тан кейін жасырылған","bad");
-if(u.port && !["80","443"].includes(u.port)) add(15,`Стандартты емес порт (:${u.port}) — уақытша, жасырын сервер белгісі`);
-if(SHORTENERS.some(d=>isUnder(host,d))) add(22,"Сілтеме қысқартқыш ("+host+") — нағыз мекенжай жасырылған. Мошенниктердің сүйікті тәсілі");
-if(!official && BAD_TLD.includes(tld)) add(18,`«.${tld}» домен аймағы — арзан/тегін, фишингте өте жиі қолданылады`);
-if(!official && tld==="kz" && /-/.test(label)) add(6,"«.kz» болса да, сызықшалы атау — ресми брендтер мұндай атау қолданбайды");
+if(u.protocol==="http:" && P.hadScheme) add(10,L("Шифрсыз байланыс (http)","Без шифрования (http)","No encryption (http)"));
+if(u.protocol==="https:") add(0,L("HTTPS бар (бұл адалдық белгісі емес)","Есть HTTPS (не гарантия честности)","HTTPS present (not a sign of honesty)"),"ok");
+if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.startsWith("[")) add(30,L("Домен орнына IP-мекенжай","IP-адрес вместо домена","IP address instead of a domain"),"bad");
+if(host.includes("xn--")) add(28,L("Punycode домен (xn--)","Punycode-домен (xn--)","Punycode domain (xn--)"),"bad");
+if(/[^\x00-\x7f]/.test(rawUrl.split(/[\/?#]/)[2]||"")) add(25,L("Доменде жалған әріптер (kаspi)","Подменённые буквы в домене (kаspi)","Look-alike letters in domain (kаspi)"),"bad");
+if(u.username||/@/.test(rawUrl.split("?")[0].replace(/^[a-z]+:\/\//i,"").split("/")[0])) add(30,L("Сілтемеде «@» — нағыз мекенжай жасырылған","«@» в ссылке — настоящий адрес скрыт","«@» in link — real address hidden"),"bad");
+if(u.port && !["80","443"].includes(u.port)) add(15,L(`Стандартты емес порт :${u.port}`,`Нестандартный порт :${u.port}`,`Non-standard port :${u.port}`));
+if(SHORTENERS.some(d=>isUnder(host,d))) add(22,L("Қысқартқыш ("+host+") — мекенжай жасырылған","Сокращатель ("+host+") — адрес скрыт","Shortener ("+host+") — address hidden"));
+if(!official && BAD_TLD.includes(tld)) add(18,L(`«.${tld}» — фишингте жиі`,`«.${tld}» — частая зона фишинга`,`«.${tld}» — common phishing zone`));
+if(!official && tld==="kz" && /-/.test(label)) add(6,L("Сызықшалы .kz атауы","Название .kz с дефисом","Hyphenated .kz name"));
 // brand impersonation
 if(!official){
 const hay=deleet(host.replace(/\./g," "));
 for(const b of BRANDS){
-if(b.k.some(k=>hay.includes(k)||host.includes(k))){ brand=b; add(42,`«${b.name}» атын жамылған, бірақ ресми домен емес (ресми: ${b.off[0]})`,"bad"); break; }
+if(b.k.some(k=>hay.includes(k)||host.includes(k))){ brand=b; add(42,L(`«${b.name}» атын жамылған (ресми: ${b.off[0]})`,`Выдаёт себя за «${b.name}» (официально: ${b.off[0]})`,`Impersonates «${b.name}» (official: ${b.off[0]})`),"bad"); break; }
 }
 if(!brand){
 const parts=deleet(label).split(/[-_]/);
-outer: for(const b of BRANDS){ for(const d of b.off){ const ol=d.split(".")[0]; if(ol.length<4) continue; for(const p of parts){ if(p!==ol && p.length>=4 && lev(p,ol)<=(ol.length>6?2:1)){ brand=b; add(40,`«${p}» — «${ol}» сөзіне өте ұқсас (тайпсквоттинг). ${b.name} жалған көшірмесі болуы мүмкін`,"bad"); break outer; } } } }
+outer: for(const b of BRANDS){ for(const d of b.off){ const ol=d.split(".")[0]; if(ol.length<4) continue; for(const p of parts){ if(p!==ol && p.length>=4 && lev(p,ol)<=(ol.length>6?2:1)){ brand=b; add(40,L(`«${p}» ≈ «${ol}» — ${b.name} көшірмесі`,`«${p}» ≈ «${ol}» — подделка ${b.name}`,`«${p}» ≈ «${ol}» — fake ${b.name}`),"bad"); break outer; } } } }
 }
 } else {
-add(-30,`Ресми домен: ${reg}${brand?" ("+brand.name+")":""}`,"ok");
+add(-30,L(`Ресми домен: ${reg}`,`Официальный домен: ${reg}`,`Official domain: ${reg}`)+(brand?" ("+brand.name+")":""),"ok");
 }
 const dots=host.split(".").length-1;
-if(dots>=4) add(12,`Тым көп субдомен (${dots+1} деңгей) — нағыз атауды жасыру әрекеті`);
-if((label.match(/-/g)||[]).length>=2) add(10,"Атауда көп сызықша — «kaspi-bonus-kz» сияқты жалған құрылым");
-if(full.length>110) add(6,"Сілтеме тым ұзын — күдікті параметрлер жасырылуы мүмкін");
-if(/%[0-9a-f]{2}/i.test(full) && (full.match(/%/g)||[]).length>4) add(8,"Көп кодталған таңбалар (%xx) — мазмұнды жасыру");
-if(/\d{5,}/.test(label)) add(8,"Домен атауында кездейсоқ сандар — автоматты жасалған фишинг домені");
+if(dots>=4) add(12,L(`Тым көп субдомен (${dots+1})`,`Слишком много поддоменов (${dots+1})`,`Too many subdomains (${dots+1})`));
+if((label.match(/-/g)||[]).length>=2) add(10,L("Атауда көп сызықша","Много дефисов в названии","Many hyphens in name"));
+if(full.length>110) add(6,L("Сілтеме тым ұзын","Слишком длинная ссылка","Link is too long"));
+if(/%[0-9a-f]{2}/i.test(full) && (full.match(/%/g)||[]).length>4) add(8,L("Көп кодталған таңба (%xx)","Много закодированных символов (%xx)","Many encoded characters (%xx)"));
+if(/\d{5,}/.test(label)) add(8,L("Доменде кездейсоқ сандар","Случайные цифры в домене","Random digits in domain"));
 const ext=(u.pathname.match(/\.(apk|exe|scr|bat|msi|jar|xapk|apks|zip|rar|js|vbs|ps1|cmd)$/i)||[])[1];
-if(ext){ fileExt=ext.toLowerCase(); add(ext.match(/apk|xapk|apks/i)?50:40,`Файл жүктеу (.${fileExt}) — басқанда телефонға/компьютерге бағдарлама түседі. Қазақстандағы ең қауіпті схема`,"bad"); }
-else if(/\/apk\b|download|skachat|скачать/.test(path)) add(20,"Мекенжайда «apk/download» — қосымша жүктеуге апаруы мүмкін");
+if(ext){ fileExt=ext.toLowerCase(); add(ext.match(/apk|xapk|apks/i)?50:40,L(`Файл жүктейді (.${fileExt})`,`Скачивает файл (.${fileExt})`,`Downloads a file (.${fileExt})`),"bad"); }
+else if(/\/apk\b|download|skachat|скачать/.test(path)) add(20,L("Мекенжайда «apk/download»","В адресе «apk/download»","«apk/download» in address"));
 const kw=["login","signin","verify","secure","update","account","bonus","prize","gift","promo","confirm","auth","wallet","card","pay","oplata","vyplata","kompens","priz","lottery","akcia","aktsiya","bank","dostavka","delivery","track","otp","cvv","password","parol"];
 const hits=kw.filter(k=>(host+path).includes(k));
-if(hits.length && !official) add(Math.min(hits.length*6,22),`Күдікті кілт сөздер: ${hits.slice(0,5).join(", ")}`);
-if(host.length>32 && !official) add(5,"Домен атауы тым ұзын");
+if(hits.length && !official) add(Math.min(hits.length*6,22),L("Күдікті сөздер: ","Подозрительные слова: ","Suspicious words: ")+hits.slice(0,5).join(", "));
+if(host.length>32 && !official) add(5,L("Домен тым ұзын","Слишком длинный домен","Domain is too long"));
 }
 // SMS text
 const tactics=[]; let apkName="";
 if(sms){
-for(const r of SMS_RULES){ if(r.re.test(sms)){ tactics.push(r); add(r.w,"SMS-те: "+r.t.toLowerCase()); } }
+for(const r of SMS_RULES){ if(r.re.test(sms)){ tactics.push(r); add(r.w,L("SMS: ","SMS: ","SMS: ")+RT(r)); } }
 // WhatsApp/Telegram-да APK ФАЙЛ ретінде келеді (сілтемесіз) — «Kaspi_Bonus.apk», «halyk_update.apk»
 const am=sms.match(APK_FILE_RE); apkName=(am&&!/cyberqalqan/i.test(am[0]))?am[0]:"";
 if(!rawUrl){ const x=extractUrl(sms); if(x && !(apkName && apkName.toLowerCase().endsWith(x.toLowerCase()))) return analyze(x,sms,sender); }
-if(apkName){ fileExt=fileExt||"apk"; add(60,`Хабарламада APK файл («${apkName.slice(0,40)}») — орнатсаңыз, телефоныңыз алаяқтың басқаруына өтеді: SMS-кодтарды оқиды, банк қосымшасынан ақша аударады`,"bad"); }
-if(INSTALL_BAIT_RE.test(sms)) add(15,"Банк/мемлекет атынан қосымша орнатуды сұрайды — ресми қосымшалар тек Play Store / App Store-да","bad");
+if(apkName){ fileExt=fileExt||"apk"; add(60,L(`APK файл: «${apkName.slice(0,40)}» — орнатпаңыз`,`APK-файл: «${apkName.slice(0,40)}» — не устанавливайте`,`APK file: «${apkName.slice(0,40)}» — do not install`),"bad"); }
+if(INSTALL_BAIT_RE.test(sms)) add(15,L("Банк атынан қосымша орнатуды сұрайды","Просят установить приложение от имени банка","Asks to install an app on behalf of a bank"),"bad");
 }
 // Sender
 const origin=[]; let senderInfo=null;
@@ -915,7 +963,7 @@ senderInfo={type:"name",val:s};
 origin.push(["Жіберуші түрі","Әріптік атау (Alpha-name)"]);
 origin.push(["Ескерту","Атауды арнайы SMS-шлюздер арқылы қолдан жасауға болады. Атауы дұрыс болса да, сілтемесі ресми болмаса — алаяқтық"]);
 const b=BRANDS.find(b=>b.k.some(k=>s.toLowerCase().includes(k)));
-if(b && P && P.u && !official){ add(15,`Жіберуші «${s}» деп көрсетілген, бірақ сілтеме ${b.name} сайтына апармайды`,"bad"); }
+if(b && P && P.u && !official){ add(15,L(`Жіберуші «${s}», сілтеме ${b.name} емес`,`Отправитель «${s}», но ссылка не ${b.name}`,`Sender «${s}», but link is not ${b.name}`),"bad"); }
 } else {
 let d=digits.replace(/^\+/,"");
 if(/^8\d{10}$/.test(d)) d="7"+d.slice(1);
@@ -923,17 +971,17 @@ let country=null, note="";
 if(/^7\d{10}$/.test(d)){
 const code=d.slice(1,4);
 if(/^7/.test(code)){ country="🇰🇿 Қазақстан"; note=KZ_OPS[code]?("Оператор: "+KZ_OPS[code]):"Мобильді нөмір"; }
-else if(/^9/.test(code)){ country="🇷🇺 Ресей"; note="Мобильді нөмір"; add(10,"Жіберуші — Ресей нөмірі. Қазақстандық банк шетелдік нөмірден жазбайды"); }
+else if(/^9/.test(code)){ country="🇷🇺 Ресей"; note="Мобильді нөмір"; add(10,L("Ресей нөмірі","Российский номер","Russian number")); }
 else { country="🇷🇺 Ресей / 🇰🇿 Қазақстан"; note="Стационар/виртуал нөмір болуы мүмкін"; }
 } else {
 const hit=PHONE_CC.find(([c])=>d.startsWith(c));
-if(hit){ country=hit[1]; note="Шетелдік нөмір"; add(14,"Жіберуші шетелдік нөмірден ("+hit[1]+") — алаяқтардың жиі белгісі"); }
+if(hit){ country=hit[1]; note="Шетелдік нөмір"; add(14,L("Шетелдік нөмір (","Иностранный номер (","Foreign number (")+hit[1]+")"); }
 }
 senderInfo={type:"phone",val:"+"+d,country};
 origin.push(["Нөмір","+"+d]);
 origin.push(["Ел",country||"Анықталмады"]);
 if(note) origin.push(["Қосымша",note]);
-if(country && country.includes("Қазақстан") && brand){ add(12,`Банк/ұйым («${brand.name}») атынан қарапайым ұялы нөмірден жазылған — ресми ұйымдар бұлай жазбайды`,"bad"); }
+if(country && country.includes("Қазақстан") && brand){ add(12,L(`«${brand.name}» атынан қарапайым нөмірден`,`От имени «${brand.name}» с обычного номера`,`From a regular number on behalf of «${brand.name}»`),"bad"); }
 origin.push(["Ескерту","Нөмірді «подмена» арқылы жасыруға болады. Шынайы иесін тек полиция (102) анықтай алады"]);
 }
 }
@@ -944,22 +992,57 @@ origin.splice(1,0,["Домен аймағы",(TLD_COUNTRY[tld]||("«."+tld+"» �
 if(brand) origin.splice(2,0,[official?"Ресми ұйым":"Кімнің атын жамылды",brand.name]);
 }
 if(!origin.length) origin.push(["Мәлімет","Жіберуші нөмірін немесе сілтемені енгізсеңіз, шығу тегін көрсетемін"]);
+// ---- WhatsApp / Telegram сілтемелері ----
+let msgr=null;
+if(host && P && P.u){
+ const pth=(()=>{ try{ return decodeURIComponent(P.u.pathname).replace(/^\/+/,""); }catch(e){ return P.u.pathname.replace(/^\/+/,""); } })();
+ const txt=(sms||"").toLowerCase();
+ const isWA=["wa.me","whatsapp.com","whatsapp.net"].some(d=>isUnder(host,d));
+ const isTG=["t.me","telegram.me","telegram.dog","telegram.org","telesco.pe"].some(d=>isUnder(host,d));
+ const MONEY=/инвест|invest|заработ|табыс|доход|крипт|crypto|биржа|трейд|trade|ставк|казино|casino|работа на дому|үйден жұмыс|пассивн/i;
+ const BRK=/kaspi|halyk|freedom|ffin|bcc|centercredit|forte|jusan|otbasy|egov|gov|kgd|salyk|nalog|police|polic|mvd|knb|bank|support|podderzh|helpdesk|service|servis|official|oficial|bonus|priz|admin|security|bezopas|kassa|vyplat|tolem/i;
+ const unOfficial=()=>{ if(official){ official=false; for(let i=sig.length-1;i>=0;i--) if(sig[i].w<0){ score-=sig[i].w; sig.splice(i,1); } } };
+ if(isWA){
+  msgr={app:"WhatsApp"}; if(isUnder(host,"wa.me")||isUnder(host,"chat.whatsapp.com")||/send|phone=/.test(P.u.href)) unOfficial();
+  if(isUnder(host,"chat.whatsapp.com")){ msgr.kind="group"; add(15,L("WhatsApp тобына шақыру","Приглашение в группу WhatsApp","WhatsApp group invite"),"warn");
+   if(MONEY.test(txt)) add(35,L("«Табыс/инвестиция» тобы","Группа «заработка/инвестиций»","«Earnings/investment» group"),"bad"); }
+  else { const m=(pth+" "+(P.u.search||"")).match(/(?:^|phone=)\+?(\d{10,15})/);
+   if(m){ msgr.kind="chat"; msgr.phone=m[1]; const d=m[1];
+    if(/^79\d{9}$/.test(d)) add(14,L("WhatsApp: Ресей нөмірі","WhatsApp: номер РФ","WhatsApp: Russian number"));
+    else if(!/^7[67]\d{9}$/.test(d)) add(20,L("WhatsApp: шетел нөмірі +","WhatsApp: иностранный номер +","WhatsApp: foreign number +")+d.slice(0,3)+"…");
+    if(BRANDS.some(b=>b.k.some(k=>txt.includes(k))) || /банк|bank/.test(txt)) add(30,L("Банк жеке WhatsApp-қа шақырмайды","Банк не зовёт в личный WhatsApp","Banks don't invite to a personal WhatsApp"),"bad"); } }
+ }else if(isTG){
+  msgr={app:"Telegram"};
+  const seg=(pth.split("/")[0]||"").replace(/^s\//,"");
+  if(!isUnder(host,"telegram.org") && seg.length>=2) unOfficial();
+  if(/^\+|^joinchat/i.test(seg)){ msgr.kind="group"; add(15,L("Жабық Telegram тобы","Закрытая группа Telegram","Private Telegram group"),"warn");
+   if(MONEY.test(txt)) add(35,L("«Табыс/инвестиция» тобы","Группа «заработка/инвестиций»","«Earnings/investment» group"),"bad"); }
+  else if(/^[a-z0-9_]{4,40}$/i.test(seg)){ const un=seg.toLowerCase(); msgr.user=un; msgr.kind=/bot$/.test(un)?"bot":"user";
+   if(BRK.test(un)) add(45,L("@"+un+" — ресми атты жамылған","@"+un+" — выдаёт себя за официальный","@"+un+" — impersonates an official account"),"bad");
+   if(msgr.kind==="bot" && /код|code|растау|подтверд|верифик|карт|card|бонус|bonus|выигр|ұтыс|приз|төлем|выплат/i.test(txt)) add(25,L("Бот код/карта сұрайды","Бот просит код/карту","Bot asks for a code/card"),"bad");
+   if(MONEY.test(txt)) add(20,L("Табыс уәдесі","Обещание заработка","Promise of earnings"),"warn"); }
+ }else if(/whats?app|watsap|telegr|teleqram|tg-?(login|web|auth)/i.test(host)){
+  msgr={app:/telegr|teleqram|tg/i.test(host)?"Telegram":"WhatsApp",kind:"fake"};
+  add(55,L("Жалған "+msgr.app+" сайты","Поддельный сайт "+msgr.app,"Fake "+msgr.app+" website"),"bad");
+  if(/login|auth|verif|code|qr|confirm|vhod/i.test(P.u.href)) add(15,L("Аккаунтты ұрлау беті","Страница кражи аккаунта","Account-takeover page"),"bad");
+ }
+}
 // ---- CyberQalqan өз ИИ моделі (офлайн логистикалық регрессия) ----
 let ml=null;
 { const mu = host ? mlRun("url", rawUrl) : null; const ms = sms ? mlRun("sms", sms) : null;
   const best=[mu,ms].filter(Boolean).sort((a,b)=>b.p-a.p)[0];
-  if(best){ const mp=Math.round(best.p*100); ml={p:mp,why:best.why||[],url:mu?Math.round(mu.p*100):null,sms:ms?Math.round(ms.p*100):null};
+  if(best && !(official && !fileExt && !(ms && ms.p>=0.8))){ const mp=Math.round(best.p*100); ml={p:mp,why:best.why||[],url:mu?Math.round(mu.p*100):null,sms:ms?Math.round(ms.p*100):null};
     const h=Math.max(0,Math.min(99,score));
     score=Math.round(Math.max(h,mp)*0.6+Math.min(h,mp)*0.4);
-    const why=ml.why.length?" — шешімге әсер еткен белгілер: «"+ml.why.join("», «")+"»":"";
-    if(mp>=50) sig.push({w:mp>=80?60:25,txt:`🧠 CyberQalqan ИИ моделі: ${mp}% алаяқтық ықтималдығы${why}`,lvl:mp>=80?"bad":"warn",ml:1});
-    else sig.push({w:0,txt:`🧠 CyberQalqan ИИ моделі: алаяқтық ықтималдығы төмен (${mp}%)`,lvl:"ok",ml:1});
+    const why=(ml.why.length&&!msgr)?": «"+ml.why.join("», «")+"»":"";
+    if(mp>=50) sig.push({w:mp>=80?60:25,txt:L("ИИ моделі ","ИИ-модель ","ML model ")+mp+"%"+why,lvl:mp>=80?"bad":"warn",ml:1});
+    else sig.push({w:0,txt:L("ИИ моделі: қауіп төмен (","ИИ-модель: риск низкий (","ML model: low risk (")+mp+"%)",lvl:"ok",ml:1});
   } }
 if(official && !fileExt) score=Math.min(score,Math.max(3,score));
 if(fileExt && /apk/i.test(fileExt)) score=Math.max(score,88); // APK — телефон толық алаяқтың қолына өтеді
 score=Math.max(0,Math.min(99,Math.round(score)));
 if(official && score<10) score=Math.max(score,2);
-return {score,sig,brand,official,host,url:P&&P.u?P.u.href:rawUrl,fileExt,apkName,tactics,origin,senderInfo,sms,ml};
+return {score,sig,brand,official,host,url:P&&P.u?P.u.href:rawUrl,fileExt,apkName,tactics,origin,senderInfo,sms,ml,msgr};
 }
 /* ---------- Consequences / help ---------- */
 function consequences(r){
@@ -993,10 +1076,10 @@ if(r.score<60) return "Асықпаңыз. Бұл сілтемеде күдік�
 return "Тоқтаңыз, терең тыныс алыңыз 🌿 Сіз дұрыс жасадыңыз — басудан бұрын тексердіңіз. Бұл хабарламаны мошенник сізді қорқыту не қызықтыру үшін арнайы жасаған. Кінәлі сіз емессіз — бұл тәжірибелі алаяқтардың психологиялық тәсілі. Төмендегі қадамдарды орындасаңыз, қауіпсіз боласыз.";
 }
 const STEPS=[
-["Сілтемені баспаңыз, хабарламаны жауапсыз қалдырыңыз.","Жіберушіні бұғаттап, «Спам» деп белгілеңіз.","Ұйымға өзіңіз хабарласыңыз — тек ресми қосымша немесе карта артындағы нөмір арқылы.","Туыстарыңызға (әсіресе қарт ата-аналарға) осындай хабарламалар туралы ескертіңіз."],
-["Бетті дереу жабыңыз, ештеңе енгізбеңіз.","Браузер тарихы мен кэшті тазалаңыз.","Егер файл жүктелген болса — оны ашпай, жойыңыз.","Банк қосымшасында соңғы операцияларды тексеріңіз."],
-["Дереу банкке хабарласып, картаны бұғаттаңыз (карта артындағы нөмір / ресми қосымша).","Барлық құпиясөздерді ауыстырыңыз — алдымен банк, eGov, почта, WhatsApp/Telegram.","Екі факторлы аутентификацияны қосыңыз.","eGov арқылы «кредит алудан ерікті бас тарту» қызметін қосыңыз — атыңызға несие ала алмайтын болады.","Полицияға 102 нөміріне хабарласып, арыз жазыңыз (скриншоттарды сақтаңыз)."],
-["Телефонды дереу ұшақ режиміне ауыстырыңыз (интернет пен SMS тоқтайды).","Басқа телефоннан банкке қоңырау шалып, барлық карталарды бұғаттаңыз.","Орнатылған белгісіз қосымшаны жойыңыз; Қажет болса — телефонды зауыттық баптауға қайтарыңыз.","Таза құрылғыдан барлық құпиясөздерді ауыстырыңыз.","102-ге хабарласып, арыз жазыңыз."]
+L(["Баспаңыз, жауап бермеңіз.","Жіберушіні бұғаттаңыз.","Банкке тек ресми нөмірмен хабарласыңыз."],["Не нажимайте, не отвечайте.","Заблокируйте отправителя.","Звоните в банк только по официальному номеру."],["Don't tap, don't reply.","Block the sender.","Call your bank only via its official number."]),
+L(["Бетті жабыңыз.","Ештеңе енгізбеңіз.","Жүктелген файлды жойыңыз."],["Закройте страницу.","Ничего не вводите.","Удалите скачанный файл."],["Close the page.","Don't enter anything.","Delete any downloaded file."]),
+L(["Картаны бұғаттаңыз (банк қосымшасы).","Құпиясөздерді ауыстырыңыз.","102-ге хабарласыңыз."],["Заблокируйте карту (приложение банка).","Смените пароли.","Позвоните 102."],["Block your card (bank app).","Change your passwords.","Call 102 (police)."]),
+L(["Ұшақ режимін қосыңыз.","Басқа телефоннан банкке қоңырау шалыңыз.","Қосымшаны жойыңыз, 102-ге хабарласыңыз."],["Включите режим полёта.","Позвоните в банк с другого телефона.","Удалите приложение, позвоните 102."],["Turn on airplane mode.","Call your bank from another phone.","Delete the app, call 102."])
 ];
 /* ---------- UI ---------- */
 const EX=[
@@ -1011,7 +1094,7 @@ let shotBlob=null;
 $("shot").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0]; if(!f) return; if(!/^image\//.test(f.type)||f.size>8e6){toast("Тек сурет (8 МБ-қа дейін)");return;} shotBlob=f; $("dropTxt").textContent="✅ "+f.name.slice(0,40); $("drop").classList.add("on");});
 function toast(t){const x=$("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2200);}
 function setGauge(p){ $("arc").style.strokeDashoffset=String(346-346*p/100); const n=$("pct"); let c=0; const st=Math.max(1,Math.round(p/30)); clearInterval(setGauge.t); setGauge.t=setInterval(()=>{c=Math.min(p,c+st);n.textContent=c;if(c>=p)clearInterval(setGauge.t);},25); }
-function verdictOf(p){ return p>=70?["🚨 ӨТЕ ҚАУІПТІ — БАСПАҢЫЗ","v-bad"]:p>=40?["⚠️ КҮДІКТІ","v-warn"]:p>=20?["🟡 Абай болыңыз","v-warn"]:["✅ Айқын қауіп табылмады","v-ok"]; }
+function verdictOf(p){ return p>=70?[L("Қауіпті","Опасно","Dangerous"),"v-bad"]:p>=40?[L("Күдікті","Подозрительно","Suspicious"),"v-warn"]:p>=20?[L("Абай болыңыз","Осторожно","Be careful"),"v-warn"]:[L("Қауіп табылмады","Угроз не найдено","No threats found"),"v-ok"]; }
 let last=null, lastAlarm=null, siren=null;
 let sharedAC=null;
 function audioCtx(){ try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; if(!sharedAC||sharedAC.state==="closed") sharedAC=new AC(); if(sharedAC.state==="suspended") sharedAC.resume().catch(()=>{}); return sharedAC; }catch(e){ return null; } }
@@ -1076,9 +1159,9 @@ try{ if(navigator.vibrate){ const v=()=>navigator.vibrate([700,250,700,250,700])
 function stopVibe(){ clearInterval(vibIv); vibIv=null; try{ if(window.CQApp&&CQApp.stopVibrate) CQApp.stopVibrate(); }catch(e){} try{ navigator.vibrate&&navigator.vibrate(0); }catch(e){} }
 function showAlarm(p,r){
 const isApk=r.fileExt&&/apk/i.test(r.fileExt);
-$("alPct").textContent=isApk?`APK файл — ${p}% қауіпті`:`Бұл сілтеме ${p}% қауіпті`;
-$("alTx").textContent=isApk?"Бұл файлды орнатсаңыз, алаяқ телефоныңызды басқарып, SMS-кодтарды оқып, банктен ақша аударады. Банктер қосымшаны ешқашан SMS/WhatsApp арқылы жібермейді."
- :(r.brand&&!r.official?`Алаяқ «${r.brand.name}» атын жамылған. `:"")+"Сілтемені ашсаңыз, ақшаңыз бен деректеріңіз ұрлануы мүмкін.";
+$("alPct").textContent=(isApk?"APK · ":"")+p+"% "+L("қауіпті","опасно","dangerous");
+$("alTx").textContent=isApk?L("Орнатпаңыз.","Не устанавливайте.","Do not install.")
+ :(r.brand&&!r.official?L(`«${r.brand.name}» атын жамылған. `,`Выдаёт себя за «${r.brand.name}». `,`Impersonates «${r.brand.name}». `):"")+L("Ашпаңыз.","Не открывайте.","Do not open.");
 $("alUrl").textContent=String(r.url||r.apkName||"").slice(0,140);
 $("alarm").classList.add("on");
 startVibe();
@@ -1096,12 +1179,14 @@ $("result").style.display="block";
 setGauge(p);
 const [vt,vc]=verdictOf(p); const v=$("verdict"); v.textContent=vt; v.className="verdict "+vc;
 const hb=$("hostBox"); hb.replaceChildren();
-if(r.host){ hb.append(document.createTextNode("Домен: ")); hb.append(el("em",null,r.host)); } else hb.textContent="Сілтеме табылмады — мәтін бойынша бағаланды";
-$("srcLine").textContent = "Баға: эвристика"+(r.ml?" + өз ИИ моделіміз ("+r.ml.p+"%)":"")+" = "+r.score+"%"+(aiScore==null?"":" + ИИ "+aiScore+"%")+(trust?" + сенім деңгейі "+trust.score+"/100":"");
+if(r.host){ hb.append(el("em",null,r.host)); if(r.msgr) hb.append(el("span","mtag",r.msgr.app+(r.msgr.user?" @"+r.msgr.user:r.msgr.phone?" +"+r.msgr.phone:""))); } else hb.textContent=L("Мәтін бойынша","По тексту","Text only");
+$("srcLine").textContent = (r.ml?L("Өз ИИ моделі ","Наша ИИ-модель ","Our ML model ")+r.ml.p+"%":"")+(aiScore==null?"":" · GPT "+aiScore+"%")+(trust?" · "+L("сенім ","доверие ","trust ")+trust.score+"/100":"");
 const sl=$("signals"); sl.replaceChildren();
-const sigs=r.sig.slice().sort((a,b)=>b.w-a.w);
-if(!sigs.length) sigs.push({w:0,txt:"Айқын қауіп белгілері табылмады",lvl:"ok"});
-for(const s of sigs){ const li=el("li"); li.append(el("span","w w-"+s.lvl,s.ml?"ИИ":(s.w>0?"+":"")+s.w), el("span",null,s.txt)); sl.append(li); }
+let sigs=r.sig.slice().sort((a,b)=>b.w-a.w).filter(x=>x.w>0||x.ml||x.lvl==="ok");
+if(p>=20) sigs=sigs.filter(x=>x.lvl!=="ok"||(x.ml&&p<40));
+sigs=sigs.slice(0,4);
+if(!sigs.length) sigs.push({w:0,txt:L("Белгі табылмады","Признаков нет","No signs found"),lvl:"ok"});
+for(const s of sigs){ const li=el("li"); li.append(el("span","w w-"+s.lvl,s.ml?"ИИ":s.lvl==="bad"?"!":s.lvl==="warn"?"•":"✓"), el("span",null,s.txt)); sl.append(li); }
 const og=$("origin"); og.replaceChildren(); for(const [k,v2] of r.origin){ og.append(el("dt",null,k), el("dd",null,v2)); }
 const cq=$("conseq"); cq.replaceChildren(); for(const t of consequences({...r,score:p})){ cq.append(el("li",null,t)); }
 $("calm").textContent=calmText({score:p});
@@ -1113,7 +1198,7 @@ showSteps(p>=40 && (r.fileExt||r.tactics.some(t=>t.id==="install")) ? 0 : 0);
 saveHist(r.url||r.sms.slice(0,60),p);
 const oa=$("openAnyway"); const canOpen=!!(window.CQApp && r.url && /^https?:\/\//i.test(r.url));
 oa.classList.toggle("hidden",!canOpen); oa.dataset.url=r.url||""; oa.dataset.armed="";
-oa.textContent = p>=40 ? "⚠️ Бәрібір ашу (ұсынылмайды)" : "🌐 Сайтты браузерде ашу";
+oa.textContent = p>=40 ? L("⚠️ Бәрібір ашу","⚠️ Всё равно открыть","⚠️ Open anyway") : L("🌐 Браузерде ашу","🌐 Открыть в браузере","🌐 Open in browser");
 oa.style.color = p>=40 ? "var(--bad)" : "var(--txt)"; oa.dataset.risky = p>=40 ? "1" : "";
 famOnResult(p,r); intelOnResult(p,r,trust);
 const alKey=r.url||(r.apkName?"apk:"+r.apkName:"");
@@ -1141,7 +1226,7 @@ else if(!sample && /^https:$/.test(location.protocol) && !/claude\.ai|claudeuser
 function aiPayload(r){
  const host=(r.url||"").replace(/^[a-z]+:\/\//i,"").split(/[\/?#]/)[0].split("@").pop().split(":")[0].toLowerCase();
  const t=curTrust&&curTrust.ok?("сенім "+curTrust.score+"/100"+(curTrust.facts&&curTrust.facts.ageDays!=null?", жасы "+curTrust.facts.ageDays+" күн":"")):"";
- return {url:(r.url||"").slice(0,500), domain:host, sms:(r.sms||"").slice(0,1000), sender:r.senderInfo?String(r.senderInfo.val).slice(0,60):"", score:r.score, signals:r.sig.map(x=>x.txt).slice(0,12), trust:t};
+ return {url:(r.url||"").slice(0,500), domain:host, sms:(r.sms||"").slice(0,1000), sender:r.senderInfo?String(r.senderInfo.val).slice(0,60):"", score:r.score, signals:r.sig.map(x=>x.txt).slice(0,12), trust:t, lang:LG};
 }
 async function runServerAI(r){
 const box=$("aiBody"); box.replaceChildren();
@@ -1264,6 +1349,7 @@ $("go").addEventListener("click",check);
 /* ---------- Floating button + sheet ---------- */
 const sheet=$("sheet");
 function openSheet(fromFab){
+if(fromFab) sheet.classList.remove("ro");
 sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); document.body.classList.add("lock");
 if(fromFab && !$("url").value.trim()){
 readClip().then(t=>{ t=(t||"").trim(); const apk=t&&APK_FILE_RE.test(t); const u=t&&!apk&&extractUrl(t);
@@ -1355,9 +1441,139 @@ try{ const q=new URLSearchParams(location.search); const t=[q.get("url"),q.get("
 if(t){ const u=extractUrl(t)||""; setTimeout(()=>window.cqCheck(u,q.get("text")||"",""),300); history.replaceState(null,"",location.pathname); } }catch(e){}
 })();
 /* ---------- Mobile app bridge ---------- */
+/* ---------- Минималистік басты бет ---------- */
+applyI18n();
+document.querySelectorAll("#langs button").forEach(b=>{ b.classList.toggle("on",b.dataset.l===LG); b.addEventListener("click",()=>{ if(b.dataset.l===LG) return; try{ localStorage.setItem("cq_lang",b.dataset.l); }catch(e){} location.reload(); }); });
+function setMode(m){ document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m)); $("mCheck").classList.toggle("hidden",m!=="check"); $("mPay").classList.toggle("hidden",m!=="pay"); }
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+document.querySelectorAll(".dock button").forEach(b=>b.addEventListener("click",()=>{
+ const id=b.dataset.open;
+ if(id==="family"){ sheet.classList.add("ro"); if(window.cqOpenFamily) window.cqOpenFamily(); return; }
+ const pn=$(id); const show=pn.classList.contains("hidden");
+ document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden")); pn.classList.toggle("hidden",!show);
+ if(show) setTimeout(()=>pn.scrollIntoView({behavior:"smooth",block:"start"}),50);
+}));
+let qShotFile=null;
+$("qShot").addEventListener("change",e=>{ const f=e.target.files&&e.target.files[0]; if(!f||!/^image\//.test(f.type)||f.size>8e6){ qShotFile=null; $("qFile").textContent=""; return; } qShotFile=f; $("qFile").textContent="📷 ✓"; });
+$("qPaste").addEventListener("click",()=>readClip().then(t=>{ if(t){ $("q").value=String(t).slice(0,2000); $("q").focus(); } }));
+const onlyDigits=s=>String(s||"").replace(/\D/g,"");
+function classify(t){
+ t=t.trim(); const d=onlyDigits(t);
+ if(/^[\d\s+()\-]{10,20}$/.test(t) && d.length>=10 && d.length<=12) return {phone:t};
+ if(/^[\d\s\-]{16,23}$/.test(t) && d.length>=16 && d.length<=19) return {card:t};
+ if(!/\s/.test(t) && extractUrl(t)===t) return {url:t};
+ return {sms:t};
+}
+$("qGo").addEventListener("click",()=>{
+ const t=$("q").value; if(!t.trim() && !qShotFile){ $("q").focus(); return; }
+ const o=classify(t);
+ if(o.phone||o.card){ setMode("pay"); $("pTo").value=t.trim(); runPay(); return; }
+ $("url").value=o.url||""; $("sms").value=o.sms||""; $("sender").value="";
+ shotBlob=qShotFile||null; lastCall=0;
+ sheet.classList.add("ro"); openSheet(false); setTimeout(check,120);
+});
+$("q").addEventListener("keydown",e=>{ if(e.key==="Enter" && (e.ctrlKey||e.metaKey)) $("qGo").click(); });
+
+/* ---------- Аударымды тексеру: чек, банк SMS-і, алушы ---------- */
+const BANKRX={kaspi:/kaspi|каспи/i,halyk:/halyk|халык|халық|homebank/i,freedom:/freedom|фридом|ffin/i,bcc:/\bbcc\b|centercredit|центркредит/i,forte:/forte|форте/i,jusan:/jusan|жусан/i};
+const BANKSND={kaspi:/^kaspi(\.kz)?$/i,halyk:/^(halyk|halyk ?bank|halykbank|homebank)$/i,freedom:/^(freedom|freedom ?bank|ffin|freedom ?finance|bankffin)$/i,bcc:/^(bcc|bcc\.kz|bank ?centercredit)$/i,forte:/^forte ?(bank)?$/i,jusan:/^jusan ?(bank)?$/i};
+const BANKN={kaspi:"Kaspi",halyk:"Halyk",freedom:"Freedom",bcc:"BCC",forte:"Forte",jusan:"Jusan"};
+const EDITORS=/photoshop|picsart|snapseed|canva|lightroom|gimp|pixlr|polarr|vsco|facetune|meitu|ps express|lightx|inshot|fotor|remini|airbrush|retouch|pixelmator|affinity/i;
+let pShotFile=null, payRun=0;
+$("pShot").addEventListener("change",e=>{ const f=e.target.files&&e.target.files[0]; if(!f||!/^image\//.test(f.type)||f.size>8e6){ pShotFile=null; $("pShotTxt").textContent=T("pShot"); return; } pShotFile=f; $("pShotTxt").textContent="🧾 ✓ "+f.name.slice(0,28); });
+async function sha256hex(s){ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+function normPhoneKZ(t){ let d=onlyDigits(t); if(d.length===11&&d[0]==="8") d="7"+d.slice(1); if(d.length===10) d="7"+d; return d.length>=11&&d.length<=12?d:null; }
+function luhn(d){ let s=0,alt=false; for(let i=d.length-1;i>=0;i--){ let n=+d[i]; if(alt){ n*=2; if(n>9) n-=9; } s+=n; alt=!alt; } return s%10===0; }
+async function imgMeta(f){ try{ const buf=new Uint8Array(await f.slice(0,262144).arrayBuffer()); let s=""; for(let i=0;i<buf.length;i++){ const c=buf[i]; s+=c>=32&&c<127?String.fromCharCode(c):" "; } const m=s.match(EDITORS); return m?m[0]:null; }catch(e){ return null; } }
+async function toJpegDataUrl(f){ const bm=await createImageBitmap(f); const k=Math.min(1,1400/Math.max(bm.width,bm.height)); const c=document.createElement("canvas"); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k); c.getContext("2d").drawImage(bm,0,0,c.width,c.height); return c.toDataURL("image/jpeg",0.85); }
+function payRender(st){
+ const box=$("pRes"); box.replaceChildren(); box.classList.remove("hidden");
+ const p=Math.max(0,Math.min(99,Math.round(st.score))); const [vt,vc]=verdictOf(p);
+ const hd=el("div","pr "+vc); hd.append(el("div","pr-p",p+"%"), el("div","pr-v",vt)); box.append(hd);
+ const ul=el("ul","sig"); const list=st.sig.slice().sort((a,b)=>b.w-a.w).slice(0,5);
+ if(!list.length) list.push({w:0,txt:L("Белгі табылмады","Признаков нет","No signs found"),lvl:"ok"});
+ for(const s of list){ const li=el("li"); li.append(el("span","w w-"+s.lvl,s.lvl==="bad"?"!":s.lvl==="warn"?"•":"✓"), el("span",null,s.txt)); ul.append(li); }
+ box.append(ul);
+ if(st.pending){ const sp=el("div","ai-status"); sp.append(el("div","spin"), el("span",null,L("ИИ чекті қарап жатыр…","ИИ проверяет чек…","AI is checking the receipt…"))); box.append(sp); }
+ box.append(el("p","tip",L("Ақшаның түскенін тек өз банк қосымшаңыздан тексеріңіз.","Проверяйте поступление только в своём банковском приложении.","Confirm incoming money only in your own bank app.")));
+ if(st.phoneHash && p>=0){ const rb=el("button","btn btn-ghost rep",L("🚩 Алаяқ нөмірі деп белгілеу","🚩 Отметить номер как мошеннический","🚩 Report as a scam number")); rb.type="button";
+  rb.addEventListener("click",()=>{ rb.disabled=true; reportPhone(st.phoneHash).then(j=>{ toast(j&&j.ok?L("Рақмет! Белгіленді","Спасибо! Отмечено","Thanks! Reported"):L("Сақталмады","Не сохранено","Not saved")); }); });
+  box.append(rb); }
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+const isApp=()=>document.body.classList.contains("app");
+const intelWait={}; window.cqIntelResult=function(id,j){ const w=intelWait[id]; if(w){ delete intelWait[id]; w(j); } };
+function intelPhone(hash){
+ if(isApp()){ if(!(window.CQApp&&CQApp.intel)) return Promise.resolve(null); const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  return new Promise(res=>{ intelWait[id]=res; try{ CQApp.intel(id,"phone_sha256",hash); }catch(e){ res(null); } setTimeout(()=>{ if(intelWait[id]){ delete intelWait[id]; res(null); } },12000); }); }
+ if(!trustAvailable()) return Promise.resolve(null);
+ return fetch("/api/intel?action=check&kind=phone_sha256&value="+hash,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+}
+function receiptAI(o){
+ if(isApp()){ if(!(window.CQApp&&CQApp.receipt)) return Promise.resolve(null); const id="r"+Date.now().toString(36);
+  return new Promise(res=>{ aiWait[id]=res; try{ CQApp.receipt(id,JSON.stringify(o)); }catch(e){ res(null); } setTimeout(()=>{ if(aiWait[id]){ delete aiWait[id]; res(null); } },40000); }); }
+ return fetch("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(o)}).then(r=>r.ok?r.json():null).catch(()=>null);
+}
+function reportPhone(hash){
+ if(isApp()){ try{ CQApp.intelReport("phone_sha256",hash); return Promise.resolve({ok:true}); }catch(e){ return Promise.resolve(null); } }
+ return fetch("/api/intel",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"report",kind:"phone_sha256",value:hash,category:"transfer_scam",score:85,source:"user"})}).then(r=>r.json()).catch(()=>null);
+}
+async function runPay(){
+ const id=++payRun; const sms=$("pSms").value.trim(), from=$("pFrom").value.trim(), to=$("pTo").value.trim();
+ if(!sms && !from && !to && !pShotFile){ toast(L("Чек, SMS немесе нөмір қосыңыз","Добавьте чек, SMS или номер","Add a receipt, SMS or number")); return; }
+ const st={score:0,sig:[],pending:false,phoneHash:null}; let own=0;
+ const add=(w,txt,lvl)=>{ own+=w; st.sig.push({w,txt,lvl:lvl||(w>=25?"bad":w>0?"warn":"ok")}); };
+ const all=(sms+" "+from).toLowerCase();
+ const bank=Object.keys(BANKRX).find(k=>BANKRX[k].test(all));
+ // 1) Банк SMS-і
+ if(sms||from){
+  const incoming=/поступ|зачисл|пополн|перевод от|вам (перевели|отправили|поступил)|получен перевод|түсті|аударды|аударым|кіріс|credited|received|deposit/i.test(sms);
+  const sd=onlyDigits(from);
+  if(from && sd.length>=10 && !/[a-zа-яәіңғүұқөһ]/i.test(from)){ if(bank||incoming) add(45,L("Банк SMS-і жеке нөмірден келмейді","SMS банка не приходит с обычного номера","Bank SMS never come from a personal number"),"bad"); }
+  else if(from && bank){ if(BANKSND[bank].test(from)) add(0,L("Жіберуші атауы сәйкес","Имя отправителя совпадает","Sender name matches")+" ("+BANKN[bank]+")","ok"); else add(22,L("Жіберуші атауы банкке сәйкес емес","Имя отправителя не банка","Sender name doesn't match the bank"),"warn"); }
+  if(sms && extractUrl(sms) && (incoming||bank)) add(35,L("Аударым SMS-інде сілтеме бар","В SMS о переводе есть ссылка","Transfer SMS contains a link"),"bad");
+  if(/код|code|пароль|cvv|cvc|растау код|подтвержд/i.test(sms) && incoming) add(35,L("Ақша алу үшін код сұрайды","Просят код, чтобы «получить» деньги","Asks for a code to «receive» money"),"bad");
+  if(/позвон|перезвон|свяжитесь|қоңырау шал|хабарлас|напишите в (whatsapp|telegram)|ватсап|телеграм/i.test(sms) && incoming) add(20,L("Қоңырау шалуды/жазуды сұрайды","Просят позвонить/написать","Asks you to call or message"),"warn");
+  if(/\+?\d[\d\s\-()]{9,}\d/.test(sms) && incoming) add(10,L("SMS ішінде телефон нөмірі","В SMS указан номер телефона","Phone number inside the SMS"),"warn");
+ }
+ const base = sms ? analyze(extractUrl(sms)||"", sms, from) : null;
+ if(base){ for(const x of base.sig.slice().sort((a,b)=>b.w-a.w)) if((x.w>=10||x.ml) && !st.sig.some(y=>y.txt===x.txt) && st.sig.length<8) st.sig.push(x); }
+ // 2) Алушы нөмірі / карта
+ let phoneD=null;
+ if(to){ const d=onlyDigits(to);
+  if(d.length>=16 && d.length<=19){ if(!luhn(d)) add(15,L("Карта нөмірі қате","Номер карты неверный","Invalid card number"),"warn"); else add(0,L("Карта нөмірі дұрыс (серверге жіберілмейді)","Номер карты корректен (не отправляется)","Card number is valid (never sent)"),"ok"); }
+  else { phoneD=normPhoneKZ(to);
+   if(!phoneD) add(10,L("Нөмір қате","Неверный номер","Invalid number"),"warn");
+   else if(/^79/.test(phoneD)) add(18,L("Алушы — Ресей нөмірі","Получатель — номер РФ","Recipient is a Russian number"),"warn");
+   else if(!/^7[67]/.test(phoneD)) add(25,L("Алушы — шетел нөмірі","Получатель — иностранный номер","Recipient is a foreign number"),"bad"); } }
+ // 3) Чек скриншоты — метадерек
+ let shotData=null;
+ if(pShotFile){ const ed=await imgMeta(pShotFile); if(id!==payRun) return;
+  if(ed) add(55,L("Чек өңдеу бағдарламасынан өткен: ","Чек обработан в редакторе: ","Receipt was edited in: ")+ed,"bad");
+  if(aiServer){ try{ shotData=await toJpegDataUrl(pShotFile); st.pending=true; }catch(e){} } }
+ const combine=()=>{ const b=base?base.score:0; st.score=Math.min(99,Math.max(own,b)+Math.round(Math.min(own,b)*0.3)); };
+ combine(); payRender(st);
+ // Қауымдастық базасы (тек хэш)
+ if(phoneD && (isApp()||trustAvailable())){
+  st.phoneHash=await sha256hex("cq1:"+phoneD); if(id!==payRun) return;
+  intelPhone(st.phoneHash).then(j=>{ if(id!==payRun) return;
+   if(j&&j.ok&&j.reports>0) add(Math.min(30+j.reports*15,70),L("Алаяқ ретінде белгіленген: ","Отмечен как мошенник: ","Reported as scam: ")+j.reports+"×","bad");
+   else if(j&&j.ok) add(0,L("Базада шағым жоқ","Жалоб в базе нет","No reports in the database"),"ok");
+   combine(); payRender(st); }).catch(()=>{});
+ }
+ if(shotData){
+  receiptAI({mode:"receipt",image:shotData,lang:LG,note:(sms||"").slice(0,300)}).then(j=>{ if(id!==payRun) return; st.pending=false;
+    if(j&&j.ok){ if(!j.is_receipt) add(0,L("Суретте чек табылмады","На фото нет чека","No receipt found in the image"),"ok");
+     else { const w=Math.round(j.risk*0.6); add(w,"GPT: "+(j.verdict||j.risk+"%"),j.risk>=60?"bad":j.risk>=30?"warn":"ok"); for(const x of (j.signs||[]).slice(0,3)) st.sig.push({w:Math.round(w/3),txt:x,lvl:j.risk>=60?"warn":"ok"}); } }
+    combine(); payRender(st); }).catch(()=>{ st.pending=false; payRender(st); });
+ }
+}
+$("pGo").addEventListener("click",runPay);
 window.cqCheck=function(u,sm,se){ $("url").value=u||""; $("sms").value=sm||""; $("sender").value=se||""; openSheet(false); if(u||sm) setTimeout(check,250); };
 window.cqFocus=function(){ openSheet(false); setTimeout(()=>$("url").focus(),200); toast("Сілтемені көшіріп, «📋 Қою» басыңыз"); };
-if(location.hash==="#app"){ document.body.classList.add("app"); openSheet(false); $("closeSheet").addEventListener("click",()=>{ try{CQApp.close();}catch(e){} }); }
+if(location.hash==="#app-pay"){ document.body.classList.add("app","apppay"); setMode("pay"); }
+else if(location.hash==="#app"){ document.body.classList.add("app"); openSheet(false); $("closeSheet").addEventListener("click",()=>{ try{CQApp.close();}catch(e){} }); }
+else if(location.hash==="#pay") setMode("pay");
 $("url").addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
 /* ================= ОТБАСЫЛЫҚ ҚАЛҚАН (Family Shield) =================
  * Деректер тек осы құрылғыда: браузерде localStorage, Android қосымшасында Vault (AES-256-GCM, Android Keystore).
@@ -1445,9 +1661,41 @@ ru:{title:"Семейный щит",sub:"Если пришло подозрит�
  dDesk:"С компьютера SMS не отправить. Скопируйте текст и отправьте с телефона.",copy:"📋 Скопировать текст",copied:"Скопировано",share:"📤 Поделиться иначе",
  rateFast:"Вы только что отправили предупреждение. Повторите через 2 минуты.",rateDup:"Вы уже сообщали родственнику об этой угрозе в последние 30 минут.",rateDay:"Достигнут дневной лимит предупреждений (10).",
  sOpened:"открыто, не подтверждено",sSent:"отправлено (подтверждено вами)",sFail:"не отправлено",sTest:"тест",
- viaSms:"SMS",viaWa:"WhatsApp",open:"Открыть «Семейный щит»",teaserT:"👨‍👩‍👧 Новое: Семейный щит",teaserD:"Бабушке пришло подозрительное SMS — одной кнопкой она предупредит вас. Вы позвоните и остановите мошенников."}
+ viaSms:"SMS",viaWa:"WhatsApp",open:"Открыть «Семейный щит»",teaserT:"👨‍👩‍👧 Новое: Семейный щит",teaserD:"Бабушке пришло подозрительное SMS — одной кнопкой она предупредит вас. Вы позвоните и остановите мошенников."},
+en:{title:"Family Shield",sub:"Got a suspicious message? Warn a trusted relative with one tap.",
+ on:"Family protection on",pend:"Waiting for relative's confirmation",off:"Family protection off",none:"No trusted person yet",
+ add:"➕ Add trusted person",name:"Relative's name",rel:"Relationship",phone:"Phone number",phoneHint:"International format: +7 701 234 56 78",
+ method:"Send via",msgLang:"Message language",c1:"I agree to store my relative's number on this device",
+ c2:"When a threat is found, send them a warning with my permission",autoNote:"Nothing is ever sent automatically — you see and confirm the text every time.",
+ save:"Save and invite",cancel:"Cancel",rels:["Son","Daughter","Grandchild","Spouse","Brother / sister","Neighbour","Other"],
+ errName:"Enter a name (2–40 letters)",errPhone:"Invalid number. Example: +7 701 234 56 78",errConsent:"Tick both consents",errDup:"This number is already added",errMax:"Maximum 3 trusted people",
+ stPend:"⏳ Waiting",stAct:"✅ Confirmed",invite:"📨 Send invite",reinvite:"📨 Send invite again",enterCode:"Enter the 6-digit code your relative sent",
+ verify:"Confirm",codeBad:"Wrong code",codeLock:"Too many attempts. Try again in 5 minutes",codeOk:"Relative confirmed! Family protection on",
+ del:"🗑 Delete",delQ:"Delete this trusted person? They will no longer receive warnings.",test:"🧪 Test message",
+ alertsH:"Recent warnings",noAlerts:"No warnings yet",setH:"Security settings",enabled:"Family protection",
+ myName:"Your name (so your relative knows who it is)",inclBrand:"Mention whose name the scammers used (e.g. «Kaspi»)",
+ autoSend:"Auto-send: off (your permission is always asked)",wipe:"Delete all family data",wipeQ:"Trusted people and warning history will be deleted. Continue?",
+ store:"🔒 Stored only on this device. Nothing is sent to a server.",storeApp:"🔒 Stored only on the phone, encrypted with AES-256 (Android Keystore).",
+ inviteMsg:"Hello, {c}! {m} wants to add you as a trusted person in CyberQalqan «Family Shield»: if they get a suspicious message, they can warn you. Accept or decline: {l}",
+ me:"Your relative",
+ alertMsg:"🛡 CyberQalqan warning!\n{who} received a suspicious message {what}. CyberQalqan found signs of fraud (risk: {p}%).\nPlease contact them and help check they are safe.\nLinks and codes are intentionally not included.",
+ whoMe:"Your relative ({n})",whoAnon:"Your relative",whatBrand:"on behalf of «{b}»",whatBank:"on behalf of a bank",whatAny:"",
+ testMsg:"🧪 CyberQalqan TEST message. This is only a test, no threat.",
+ tTitle:"DANGEROUS MESSAGE!",tTitleW:"SUSPICIOUS MESSAGE",tBank:"Bank fraud signs. Don't open the link. Never share SMS codes.",
+ tAny:"Fraud signs. Don't open the link. Never share codes or passwords.",
+ tApk:"APK scam! Don't open or install the file. If installed — turn off internet, delete the app, call your bank.",tScore:"Risk: {p}% — CyberQalqan analysis",
+ btnFam:"👨‍👩‍👧 WARN A RELATIVE",btnWhat:"❓ WHAT TO DO?",btnRe:"🔄 CHECK AGAIN",needContact:"First add a trusted person in «Family Shield»",
+ needActive:"Your relative hasn't confirmed yet — enter the code",famOff:"Family protection is off",
+ mTitle:"Message to your relative",mTo:"To",mSend:"📨 Send",mSms:"The SMS app will open — tap «Send» there",mWa:"WhatsApp will open — tap «Send» there",
+ dOpened:"📨 {app} opened. Did you send it?",dYes:"✅ Yes, sent",dNo:"❌ Couldn't send",dSent:"Sent (confirmed by you). If they don't reply — call them.",
+ dFail:"Message not sent. Call your relative or try again.",dCall:"📞 Call relative",dRetry:"🔁 Send again",
+ dDesk:"SMS can't be sent from a computer. Copy the text and send it from your phone.",copy:"📋 Copy text",copied:"Copied",share:"📤 Share another way",
+ rateFast:"You just sent a warning. Try again in 2 minutes.",rateDup:"You already warned them about this threat in the last 30 minutes.",rateDay:"Daily warning limit (10) reached.",
+ sOpened:"opened, not confirmed",sSent:"sent (confirmed by you)",sFail:"not sent",sTest:"test",
+ viaSms:"SMS",viaWa:"WhatsApp",open:"Open «Family Shield»",teaserT:"👨‍👩‍👧 Family Shield",teaserD:"Warn a relative with one tap."}
+
 };
-let famLang="kk"; try{ const l=localStorage.getItem("cq_lang"); if(l==="ru"||l==="kk") famLang=l; }catch(e){}
+let famLang=window.CQ_LANG||"kk";
 const ft=(k,v)=>{ let s=(FT[famLang]&&FT[famLang][k])||FT.kk[k]||k; if(v) for(const x in v) s=s.split("{"+x+"}").join(v[x]); return s; };
 const ftL=(lang,k,v)=>{ const o=famLang; famLang=lang; const s=ft(k,v); famLang=o; return s; };
 const appBridge=()=>window.CQApp||null;
@@ -1595,7 +1843,7 @@ function famOnResult(p,r){
  $("thScore").textContent=ft("tScore",{p:String(p)});
  const ul=$("thSigs");
  if(threatFor!==r){ threatFor=r; ul.replaceChildren();
-  r.sig.filter(s=>s.w>0).sort((a,b)=>b.w-a.w).slice(0,4).forEach((s,i)=>{ const li=el("li"); li.style.animationDelay=(0.15+i*0.22)+"s"; li.append(el("span","w w-"+s.lvl,"+"+s.w), el("span",null,s.txt)); ul.append(li); });
+  r.sig.filter(s=>s.w>0).sort((a,b)=>b.w-a.w).slice(0,3).forEach((s,i)=>{ const li=el("li"); li.style.animationDelay=(0.15+i*0.22)+"s"; li.append(el("span","w w-"+s.lvl,s.ml?"ИИ":s.lvl==="bad"?"!":"•"), el("span",null,s.txt)); ul.append(li); });
   $("thDlv").classList.add("hidden");
  }
  $("thFam").textContent=ft("btnFam"); $("thWhat").textContent=ft("btnWhat"); $("thRe").textContent=ft("btnRe");
@@ -1613,7 +1861,7 @@ function famRender(){
  const hero=el("div","fam-hero");
  const viz=el("div","fam-viz"); viz.innerHTML='<span class="p p1">👵</span><span class="ln"></span>'+shieldSvg()+'<span class="p p2">🧑</span>';
  const ht=el("div","fam-ht"); ht.append(el("h2",null,"🛡️ "+ft("title"))); const sx=el("div","fam-state "+st,stTxt); sx.setAttribute("aria-live","polite"); ht.append(sx);
- const lg=el("div","fam-lang"); for(const L of ["kk","ru"]){ const b=el("button",famLang===L?"on":"",L==="kk"?"ҚАЗ":"РУС"); b.type="button"; b.setAttribute("aria-pressed",famLang===L); b.addEventListener("click",()=>{ famLang=L; try{localStorage.setItem("cq_lang",L);}catch(e){} famRender(); if(famLastResult) famOnResult(famLastResult.score,famLastResult); famTeaser(); }); lg.append(b); }
+ const lg=el("div","fam-lang"); for(const L of []){ const b=el("button",famLang===L?"on":"",L==="kk"?"ҚАЗ":"РУС"); b.type="button"; b.setAttribute("aria-pressed",famLang===L); b.addEventListener("click",()=>{ famLang=L; try{localStorage.setItem("cq_lang",L);}catch(e){} famRender(); if(famLastResult) famOnResult(famLastResult.score,famLastResult); famTeaser(); }); lg.append(b); }
  hero.append(viz,ht,lg); S.append(hero);
  S.append(el("p","fam-sub",ft("sub")));
  // сенімді адамдар
@@ -1702,7 +1950,7 @@ function famTeaser(){ const t=$("famTeaser"); if(!t) return; t.querySelector("b"
 function openFamily(){ openSheet(false); setTimeout(()=>{ const f=$("family"); if(f) f.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); },250); }
 window.cqOpenFamily=openFamily;
 $("thFam").addEventListener("click",()=>{ if(famLastResult) famStart(famLastResult.score,famLastResult); });
-$("thWhat").addEventListener("click",()=>{ const s=$("steps"); if(s){ showSteps(0); s.scrollIntoView({behavior:"smooth",block:"center"}); } });
+$("thWhat").addEventListener("click",()=>{ const s=$("steps"); const mo=document.getElementById("more"); if(mo) mo.open=true; if(s){ showSteps(0); s.scrollIntoView({behavior:"smooth",block:"center"}); } });
 $("thRe").addEventListener("click",()=>{ lastCall=0; const u=$("url"); $("scanCard").scrollIntoView({behavior:"smooth"}); setTimeout(()=>{ if(u.value||$("sms").value) check(); else u.focus(); },350); });
 $("alFam").addEventListener("click",()=>{ hideAlarm(); if(famLastResult) famStart(famLastResult.score,famLastResult); });
 const tb=$("famTeaser"); if(tb) tb.querySelector("button").addEventListener("click",openFamily);
@@ -1716,7 +1964,8 @@ function loadStats(){
  fetch("/api/intel?action=stats").then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!j.ok) return; const b=$("cqStats"); b.replaceChildren();
   const it=(ic,txt,n)=>{ const sp=el("span"); sp.append(document.createTextNode(ic+" "+txt+": ")); sp.append(el("b",null,fmtN(n))); b.append(sp); };
-  it("🔍","Бүгін тексерілді",j.today_checks); it("🚨","Қауіпті",j.today_dangerous); it("🗂️","Базадағы қауіптер",j.threats_known); if(j.apk_known) it("📦","Қауіпті APK",j.apk_known);
+  const Lx=(a,b2,c)=>window.CQ_LANG==="ru"?b2:window.CQ_LANG==="en"?c:a;
+  it("🔍",Lx("Бүгін","Сегодня","Today"),j.today_checks); it("🚨",Lx("Қауіпті","Опасных","Dangerous"),j.today_dangerous); it("🗂️",Lx("Базада","В базе","In database"),j.threats_known);
   b.classList.remove("hidden");
  }).catch(()=>{});
 }

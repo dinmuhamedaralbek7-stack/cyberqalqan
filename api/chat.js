@@ -74,7 +74,7 @@ module.exports = async (req, res) => {
         const fd = new FormData();
         fd.append("file", new Blob([buf], { type: mime }), "voice." + ext);
         fd.append("model", model);
-        fd.append("prompt", "Сөйлеу қазақ немесе орыс тілінде. Kaspi, Halyk, eGov, SMS, APK, WhatsApp, Telegram.");
+        fd.append("prompt", "Сөйлеу қазақ, орыс немесе ағылшын тілінде. Kaspi, Halyk, eGov, SMS, APK, WhatsApp, Telegram.");
         return oai("audio/transcriptions", { method: "POST", body: fd }, 25000);
       };
       let r = await send(STT_MODEL);
@@ -105,9 +105,9 @@ module.exports = async (req, res) => {
       .filter(m => m.content.trim());
     const news = b.mode === "news";
     if (!msgs.length && !news) return res.status(400).json({ ok: false, error: "empty" });
-    if (news) msgs.push({ role: "user", content: b.lang === "ru" ? "Какие новые мошеннические схемы сейчас? Ответь по-русски." : "Қазір қандай жаңа алаяқтық схемалары бар? Қазақша жауап бер." });
+    if (news) msgs.push({ role: "user", content: b.lang === "ru" ? "Какие новые мошеннические схемы сейчас? Ответь по-русски." : b.lang === "en" ? "What new scam schemes are there now in Kazakhstan? Answer in English." : "Қазір қандай жаңа алаяқтық схемалары бар? Қазақша жауап бер." });
 
-    const input = [{ role: "system", content: SYSTEM + (news ? " " + NEWS : "") }, ...msgs];
+    const input = [{ role: "system", content: SYSTEM + (news ? " " + NEWS : "") + (b.lang === "en" ? " Answer in English." : b.lang === "ru" ? " Отвечай по-русски." : "") }, ...msgs];
     const ask = (tools) => oai("responses", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ model: CHAT_MODEL, input, max_output_tokens: news ? 700 : 400, ...(tools ? { tools } : {}) })

@@ -10,7 +10,7 @@
 
 create table if not exists public.threat_reports (
   id          bigint generated always as identity primary key,
-  kind        text        not null check (kind in ('domain','apk_sha256','apk_package')),
+  kind        text        not null check (kind in ('domain','apk_sha256','apk_package','phone_sha256','tg_user')),
   value       text        not null check (char_length(value) between 3 and 200),
   category    text        not null default 'phishing' check (category in
               ('phishing','fake_bank','sms_stealer','credential_phishing','rat','spyware','overlay','crypto_scam','remote_access','other')),

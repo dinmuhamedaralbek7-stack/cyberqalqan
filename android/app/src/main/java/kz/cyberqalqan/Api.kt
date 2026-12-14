@@ -96,7 +96,8 @@ object Api {
      */
     fun ai(ctx: Context, body: JSONObject): JSONObject? {
         if (!Prefs.aiActive(ctx)) return null
-        if (!Prefs.bool(ctx, Prefs.AI_SMS, false)) body.put("sms", "")
+        val receipt = body.optString("mode") == "receipt"
+        if (!receipt && !Prefs.bool(ctx, Prefs.AI_SMS, false)) body.put("sms", "")
         val b = base(ctx)
         if (b.isEmpty() || !Regex("^[a-z0-9.-]+$").matches(b)) return null
         var c: HttpsURLConnection? = null
@@ -105,7 +106,9 @@ object Api {
             c.requestMethod = "POST"; c.doOutput = true
             c.connectTimeout = 6000; c.readTimeout = 25000; c.instanceFollowRedirects = false
             c.setRequestProperty("Content-Type", "application/json")
-            c.outputStream.use { it.write(body.toString().take(8000).toByteArray(Charsets.UTF_8)) }
+            val raw = body.toString()
+            if (raw.length > (if (receipt) 2_600_000 else 8000)) return null   // кесілген JSON жібермейміз
+            c.outputStream.use { it.write(raw.toByteArray(Charsets.UTF_8)) }
             if (c.responseCode != 200) return null
             val j = JSONObject(c.inputStream.bufferedReader().use { it.readText().take(16000) })
             if (j.optBoolean("ok")) j else null

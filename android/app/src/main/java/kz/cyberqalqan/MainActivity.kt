@@ -334,8 +334,7 @@ class MainActivity : Activity() {
             head.addView(text(if (on) "● Қосулы" else "○ Өшірулі", 12f, if (on) OK else WARN, true))
         }
         c.addView(head)
-        c.addView(gap(6))
-        c.addView(text(desc, 13.5f, MUT))
+        // Минимализм: ұзын түсіндірме көрсетілмейді
         c.addView(gap(12))
         c.addView(btn)
         list.addView(c)
@@ -351,7 +350,6 @@ class MainActivity : Activity() {
         logo.addView(text("Qalqan", 26f, ACC, true))
         list.addView(logo)
         list.addView(gap(8))
-        list.addView(text("Сілтемені басудан бұрын тексеретін қалқан. Алаяқтардың SMS, WhatsApp және Telegram сілтемелерінен қорғайды.", 14.5f, MUT))
         list.addView(gap(18))
 
         // ---- БІР БАТЫРМА: бәрін бір рет тексеру ----
@@ -363,9 +361,13 @@ class MainActivity : Activity() {
             setOnClickListener { fullAudit() }
         })
         list.addView(gap(6))
-        list.addView(text("Бір басу: сілтеме, қосымшалар, рұқсаттар және қорғаныс күйі — бәрі тексеріледі", 12.5f, MUT).apply { gravity = Gravity.CENTER })
         list.addView(gap(14))
-        list.addView(button("🤖  ИИ-кеңесші — жазып не дауыспен сұраңыз", false) { startActivity(Intent(this, AiActivity::class.java)) })
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val lp = { LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(3), 0, dp(3), 0) } }
+        row.addView(button("🔗 Сілтеме", false) { startActivity(Intent(this, CheckActivity::class.java)) }, lp())
+        row.addView(button("💸 Аударым", false) { startActivity(Intent(this, CheckActivity::class.java).putExtra(CheckActivity.EXTRA_OPEN, "pay")) }, lp())
+        row.addView(button("🤖 ИИ", false) { startActivity(Intent(this, AiActivity::class.java)) }, lp())
+        list.addView(row)
         list.addView(gap(20))
 
         // ---- Қорғаныс күйі ----

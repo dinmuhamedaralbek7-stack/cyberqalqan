@@ -22,7 +22,7 @@ class CheckActivity : Activity() {
         const val EXTRA_SMS = "cq_sms"
         const val EXTRA_SENDER = "cq_sender"
         const val EXTRA_FROM_BUBBLE = "cq_from_bubble"
-        const val EXTRA_OPEN = "cq_open"   // "family" — Отбасылық қалқан бөлімін ашу
+        const val EXTRA_OPEN = "cq_open"   // "family" — Отбасылық қалқан бөлімін ашу, "pay" — аударымды тексеру
         private const val PAGE = "file:///android_asset/report.html#app"
     }
 
@@ -63,7 +63,7 @@ class CheckActivity : Activity() {
                 pendingJs = null
             }
         }
-        web.loadUrl(PAGE)
+        web.loadUrl(if (intent?.getStringExtra(EXTRA_OPEN) == "pay") "$PAGE-pay" else PAGE)
         handle(intent)
     }
 
@@ -89,6 +89,8 @@ class CheckActivity : Activity() {
                 val url = i.getStringExtra(EXTRA_URL)
                 if (!url.isNullOrEmpty()) {
                     submit(url, i.getStringExtra(EXTRA_SMS).orEmpty(), i.getStringExtra(EXTRA_SENDER).orEmpty())
+                } else if (i.getStringExtra(EXTRA_OPEN) == "pay") {
+                    if (web.url?.endsWith("-pay") != true) { loaded = false; web.loadUrl("$PAGE-pay") }
                 } else if (i.getStringExtra(EXTRA_OPEN) == "family") {
                     evalJs("window.cqOpenFamily && window.cqOpenFamily()")
                 } else if (i.getBooleanExtra(EXTRA_FROM_BUBBLE, false)) {
@@ -177,6 +179,28 @@ class CheckActivity : Activity() {
             CqModel.ensure(this@CheckActivity)
             val r = (if (kind == "sms") CqModel.sms(s.take(2000)) else CqModel.url(s.take(2000))) ?: return "null"
             return org.json.JSONObject().put("p", r.p).put("why", org.json.JSONArray(r.why)).toString()
+        }
+        /** Қауымдастық базасы: телефон хэші / Telegram аты. Нәтиже window.cqIntelResult(id, json) */
+        @JavascriptInterface fun intel(id: String, kind: String, value: String) {
+            val safeId = id.take(24).replace(Regex("[^a-zA-Z0-9]"), "")
+            if (kind !in setOf("phone_sha256", "tg_user", "domain")) return
+            Thread {
+                val j = Api.intelCheck(this@CheckActivity, kind, value.take(200))
+                runOnUiThread { evalJs("window.cqIntelResult && window.cqIntelResult(${JSONObject.quote(safeId)}, ${j?.toString() ?: "null"})") }
+            }.start()
+        }
+        @JavascriptInterface fun intelReport(kind: String, value: String) {
+            if (kind != "phone_sha256" || !Regex("^[a-f0-9]{64}$").matches(value)) return
+            Thread { Api.intelReport(this@CheckActivity, kind, value, "transfer_scam", 85, true) }.start()
+        }
+        /** Чек скриншотын ИИ тексеруі: window.cqAiResult(id, json) */
+        @JavascriptInterface fun receipt(id: String, json: String) {
+            val safeId = id.take(24).replace(Regex("[^a-zA-Z0-9]"), "")
+            Thread {
+                val body = try { JSONObject(json.take(2_600_000)).put("mode", "receipt") } catch (_: Exception) { null }
+                val j = if (body != null) Api.ai(this@CheckActivity, body) else null
+                runOnUiThread { evalJs("window.cqAiResult && window.cqAiResult(${JSONObject.quote(safeId)}, ${j?.toString() ?: "null"})") }
+            }.start()
         }
         @JavascriptInterface fun aiEnabled(): Boolean = Prefs.aiActive(this@CheckActivity)
         /** ChatGPT талдауы: нәтиже window.cqAiResult(id, json) арқылы қайтады */

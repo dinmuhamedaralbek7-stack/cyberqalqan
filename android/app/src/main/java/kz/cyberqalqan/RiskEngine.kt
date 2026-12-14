@@ -69,6 +69,7 @@ object RiskEngine {
         SmsRule(Regex("код|пароль|cvv|cvc|растау|подтверд|верифик|данные карт|номер карт|иин|жсн"), 14, "құпия деректерді сұрау"),
         SmsRule(Regex("мама|папа|апа|әке|туыс|көмектес|помоги|авари|ауруха|больниц|беда"), 8, "эмоцияға әсер ету"),
         SmsRule(Regex("скача|установ|орнат|жүкте|apk|приложени|қосымша"), 12, "қосымша орнатуға мәжбүрлеу"),
+        SmsRule(Regex("ошибочно|по ошибке|случайно\\s*(перев|отправ|скинул|закинул)|верни(те)?\\s*(деньги|пожалуйста|обратно)|вернуть\\s*(деньги|средства|сумм)|қате(лесіп)?\\s*(аудар|жібер|салып)|қайтарып\\s*(жібер|беріңіз)|ақшаны\\s*қайтар"), 35, "«қате аудардым, қайтарыңыз» схемасы"),
     )
 
     /** Хабарламадағы APK файл атауы (WhatsApp/Telegram-да файл ретінде келеді, сілтемесіз) */
@@ -187,6 +188,37 @@ object RiskEngine {
                 if (ext != null) add(if (ext.startsWith("apk") || ext.startsWith("xapk")) 50 else 40, "Файл жүктеу (.$ext) — ең қауіпті схема")
                 else if (Regex("/apk\\b|download|skachat|скачать").containsMatchIn(path)) add(20, "Қосымша жүктеуге апаруы мүмкін")
 
+                // WhatsApp / Telegram сілтемелері
+                val txt0 = sms?.lowercase(Locale.ROOT).orEmpty()
+                val money = Regex("инвест|invest|заработ|табыс|доход|крипт|crypto|биржа|трейд|trade|ставк|казино|casino|пассивн").containsMatchIn(txt0)
+                val seg = path.trimStart('/').substringBefore('/').substringBefore('?')
+                val isWa = listOf("wa.me", "whatsapp.com", "whatsapp.net").any { under(host, it) }
+                val isTg = listOf("t.me", "telegram.me", "telegram.dog", "telegram.org").any { under(host, it) }
+                if (isWa && (under(host, "wa.me") || under(host, "chat.whatsapp.com"))) {
+                    if (official) { official = false; score += 30 }
+                    if (under(host, "chat.whatsapp.com")) { add(15, "WhatsApp тобына шақыру"); if (money) add(35, "«Табыс/инвестиция» тобы") }
+                    else {
+                        val d = seg.filter { it.isDigit() }
+                        if (d.length >= 10) {
+                            if (d.startsWith("79")) add(14, "WhatsApp: Ресей нөмірі")
+                            else if (!(d.length == 11 && (d.startsWith("77") || d.startsWith("76")))) add(20, "WhatsApp: шетел нөмірі")
+                            if (BRANDS.any { b -> b.keys.any { txt0.contains(it) } } || txt0.contains("банк")) add(30, "Банк жеке WhatsApp-қа шақырмайды")
+                        }
+                    }
+                } else if (isTg && !under(host, "telegram.org") && seg.length >= 2) {
+                    if (official) { official = false; score += 30 }
+                    if (seg.startsWith("+") || seg.startsWith("joinchat")) { add(15, "Жабық Telegram тобы"); if (money) add(35, "«Табыс/инвестиция» тобы") }
+                    else if (Regex("^[A-Za-z0-9_]{4,40}$").matches(seg)) {
+                        val un = seg.lowercase(Locale.ROOT)
+                        if (Regex("kaspi|halyk|freedom|ffin|bcc|centercredit|forte|jusan|otbasy|egov|gov|kgd|salyk|nalog|police|polic|mvd|knb|bank|support|podderzh|helpdesk|service|servis|official|bonus|priz|admin|security|bezopas|kassa|vyplat").containsMatchIn(un))
+                            add(45, "@$un — ресми атты жамылған")
+                        if (un.endsWith("bot") && Regex("код|code|растау|подтверд|карт|card|бонус|bonus|выигр|ұтыс|приз|выплат").containsMatchIn(txt0)) add(25, "Бот код/карта сұрайды")
+                        if (money) add(20, "Табыс уәдесі")
+                    }
+                } else if (!isWa && !isTg && Regex("whats?app|watsap|telegr|teleqram|tg-?(login|web|auth)").containsMatchIn(host)) {
+                    add(55, "Жалған WhatsApp/Telegram сайты")
+                }
+
                 if (!official) {
                     val hits = KEYWORDS.filter { (host + path).contains(it) }
                     if (hits.isNotEmpty()) add(minOf(hits.size * 6, 22), "Күдікті сөздер: ${hits.take(4).joinToString(", ")}")
@@ -210,6 +242,8 @@ object RiskEngine {
             var d = snd.filter { it.isDigit() }
             if (d.length == 11 && d.startsWith("8")) d = "7" + d.substring(1)
             if (d.length >= 10) {
+                if (Regex("поступ|зачисл|пополн|перевод от|вам (перевели|отправили)|получен перевод|түсті|аударды|аударым келді").containsMatchIn(text))
+                    add(40, "Банк SMS-і жеке нөмірден келмейді")
                 when {
                     d.length == 11 && d.startsWith("79") -> add(10, "Ресей нөмірінен жіберілген")
                     d.length == 11 && d.startsWith("77") -> if (brand != null) add(12, "Ұйым атынан қарапайым ұялы нөмірден жазылған")

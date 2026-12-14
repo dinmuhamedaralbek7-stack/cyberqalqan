@@ -5,8 +5,8 @@
 // POST /api/intel {action:"log", channel, dangerous}             → анонимді санауыш
 "use strict";
 const { rpc, enabled, clientId } = require("./_supa");
-const KINDS = ["domain", "apk_sha256", "apk_package"];
-const CATS = ["phishing","fake_bank","sms_stealer","credential_phishing","rat","spyware","overlay","crypto_scam","remote_access","other"];
+const KINDS = ["domain", "apk_sha256", "apk_package", "phone_sha256", "tg_user"];
+const CATS = ["phishing","fake_bank","sms_stealer","credential_phishing","rat","spyware","overlay","crypto_scam","remote_access","transfer_scam","fake_receipt","other"];
 const RATE = new Map();
 function limited(id, max) {
   const now = Date.now(); const a = (RATE.get(id) || []).filter(t => now - t < 60000); a.push(now); RATE.set(id, a);
