@@ -1,0 +1,85 @@
+{
+ "sms_en_uci_test": {
+  "n": 1115,
+  "accuracy": 0.9901,
+  "precision": 0.9934,
+  "recall": 0.9379,
+  "f1": 0.9649,
+  "roc_auc": 0.998,
+  "confusion": {
+   "tn": 953,
+   "fp": 1,
+   "fn": 10,
+   "tp": 151
+  }
+ },
+ "sms_kkru_heldout_schemes": {
+  "n": 484,
+  "accuracy": 0.9421,
+  "precision": 0.997,
+  "recall": 0.925,
+  "f1": 0.9597,
+  "roc_auc": 0.9807,
+  "confusion": {
+   "tn": 123,
+   "fp": 1,
+   "fn": 27,
+   "tp": 333
+  }
+ },
+ "sms_model": {
+  "C": 10,
+  "train_rows": 6265,
+  "nonzero_weights": 11996,
+  "held_out_schemes": [
+   "F0",
+   "F1",
+   "F11",
+   "L2",
+   "L3",
+   "L4"
+  ]
+ },
+ "url_heldout_domains": {
+  "n": 6085,
+  "accuracy": 0.9584,
+  "precision": 0.9375,
+  "recall": 0.9569,
+  "f1": 0.9471,
+  "roc_auc": 0.9915,
+  "confusion": {
+   "tn": 3568,
+   "fp": 151,
+   "fn": 102,
+   "tp": 2264
+  }
+ },
+ "url_heldout_kz_related": {
+  "n": 275,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "roc_auc": 1.0,
+  "confusion": {
+   "tn": 8,
+   "fp": 0,
+   "fn": 0,
+   "tp": 267
+  }
+ },
+ "url_model": {
+  "C": 10,
+  "train_rows": 25031,
+  "test_rows": 6085,
+  "nonzero_weights": 25692,
+  "sources": {
+   "phishtank_2020_capped": 9804,
+   "synthetic_kz_phish": 1311,
+   "benign_iscx_capped": 1301,
+   "top_domains": 16000,
+   "kz_official": 500,
+   "legit_platform_urls": 2200
+  }
+ }
+}

@@ -218,6 +218,20 @@ object RiskEngine {
             }
         }
 
+        // CyberQalqan өз ИИ моделі (телефон ішінде, интернетсіз) — эвристикамен біріктіріледі
+        val mu = if (url.isNotEmpty()) CqModel.url(url) else null
+        val ms = if (!sms.isNullOrBlank()) CqModel.sms(sms) else null
+        val best = listOfNotNull(mu, ms).maxByOrNull { it.p }
+        if (best != null) {
+            val mp = Math.round(best.p * 100).toInt()
+            val h = score.coerceIn(0, 99)
+            score = Math.round(maxOf(h, mp) * 0.6 + minOf(h, mp) * 0.4).toInt()
+            if (mp >= 50) {
+                val why = if (best.why.isEmpty()) "" else " (белгілер: " + best.why.joinToString(", ") + ")"
+                reasons += (if (mp >= 80) 60 else 25) to "🧠 CyberQalqan ИИ моделі: $mp% алаяқтық ықтималдығы$why"
+            }
+        }
+
         // APK — Қазақстандағы ең қауіпті схема: орнатылса, телефон толық басқаруға өтеді
         if (apk) score = maxOf(score, 88)
         val res = score.coerceIn(if (official && !apk) 2 else 0, 99)

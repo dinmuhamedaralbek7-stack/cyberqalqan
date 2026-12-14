@@ -172,6 +172,12 @@ class CheckActivity : Activity() {
         @JavascriptInterface fun call(phone: String) { runOnUiThread { Dialer.call(this@CheckActivity, phone.take(20)) } }
         @JavascriptInterface fun compose(method: String, phone: String, body: String): Boolean =
             Family.compose(this@CheckActivity, if (method == "whatsapp") "whatsapp" else "sms", phone.take(20), body.take(1500))
+        /** Өз ИИ моделі: {"p":0.93,"why":[...]} — бет сайттағыдай нәтиже көрсетеді */
+        @JavascriptInterface fun ml(kind: String, s: String): String {
+            CqModel.ensure(this@CheckActivity)
+            val r = (if (kind == "sms") CqModel.sms(s.take(2000)) else CqModel.url(s.take(2000))) ?: return "null"
+            return org.json.JSONObject().put("p", r.p).put("why", org.json.JSONArray(r.why)).toString()
+        }
         @JavascriptInterface fun aiEnabled(): Boolean = Prefs.aiActive(this@CheckActivity)
         /** ChatGPT талдауы: нәтиже window.cqAiResult(id, json) арқылы қайтады */
         @JavascriptInterface fun ai(id: String, json: String) {

@@ -35,6 +35,7 @@ class SmsWatcherService : NotificationListenerService() {
         ex.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.forEach { parts += it.toString() }
         val text = parts.distinct().joinToString("\n")
         if (text.isBlank()) return
+        CqModel.ensure(this)
 
         // WhatsApp/Telegram арқылы APK ФАЙЛ келді (сілтемесіз) — бұл ең қауіпті схема, бірден дабыл
         val apkName = RiskEngine.apkInText(text)?.takeIf { !it.lowercase().contains("cyberqalqan") }

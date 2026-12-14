@@ -33,6 +33,7 @@ build_apk() {
   log "5/5 APK жиналуда"
   cd "$ROOT/android"
   mkdir -p app/src/main/assets && cp "$ROOT/web/index.html" app/src/main/assets/report.html
+  mkdir -p app/src/main/assets/model && cp "$ROOT/web/model/sms.json" "$ROOT/web/model/url.json" app/src/main/assets/model/
   # Қосымша сенім деңгейін осы сайттың /api/trust арқылы сұрайды
   API_HOST="${VERCEL_PROJECT_PRODUCTION_URL:-${VERCEL_URL:-}}"
   printf "%s" "$API_HOST" > app/src/main/assets/api_base.txt

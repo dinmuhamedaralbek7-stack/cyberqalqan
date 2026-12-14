@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-s9EhXX/qZY5mKzbIrmpqOEHYyR2aeKZsQ3W0AB2Rqwg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-k+NOJc9zJlx/YaZS90VhW8JkXGBv0QAmMdzZsDN0oN8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#05070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -678,6 +678,97 @@ Cyber<b>Qalqan</b>
 </div>
 <script>
 (function(){
+/* ---------- CyberQalqan өз ИИ моделі (офлайн, телефон/браузер ішінде) ----------
+   Python cq_features.py және Android CqModel.kt-пен БІРДЕЙ алгоритм. */
+const CQML=(function(){
+ const NONBMP=/[\u{10000}-\u{10FFFF}]/gu, WORD=/[\p{L}\p{N}\p{M}_]+/gu, IP=/^\d{1,3}(\.\d{1,3}){3}$/;
+ const enc=new TextEncoder();
+ function fnv(s){ let h=0x811c9dc5; const b=enc.encode(s); for(let i=0;i<b.length;i++){ h^=b[i]; h=Math.imul(h,0x01000193)>>>0; } return h>>>0; }
+ function norm(s){ return s.toLowerCase().replace(NONBMP,"").replace(/ё/g,"е").replace(/[0-9]/g,"0"); }
+ function textFeats(s){
+  s=norm(s); const words=s.match(WORD)||[]; const out=[];
+  for(const w of words){ out.push("w:"+w); const p=Array.from(" "+w+" ");
+   for(const n of [3,4,5]) for(let i=0;i+n<=p.length;i++) out.push("c:"+p.slice(i,i+n).join("")); }
+  for(let i=0;i+1<words.length;i++) out.push("b:"+words[i]+"_"+words[i+1]);
+  return out;
+ }
+ function urlParts(u){
+  u=u.trim().toLowerCase().replace(NONBMP,"").replace(/^[a-z][a-z0-9+.-]*:\/\//,"");
+  if(u.startsWith("www.")) u=u.slice(4);
+  let cut=u.length; for(const ch of "/?#"){ const k=u.indexOf(ch); if(k!==-1&&k<cut) cut=k; }
+  let host=u.slice(0,cut); const path=u.slice(cut);
+  if(host.includes("@")) host=host.split("@").pop();
+  host=host.split(":")[0];
+  return [host,path];
+ }
+ function urlFeats(u){
+  const raw=u.trim().toLowerCase(); const [host,path]=urlParts(u); const out=[];
+  const labels=host.split(".").filter(Boolean); const tld=labels.length?labels[labels.length-1]:"";
+  out.push("t:"+tld);
+  const hp=Array.from("^"+host+"$");
+  for(const n of [3,4,5]) for(let i=0;i+n<=hp.length;i++) out.push("h:"+hp.slice(i,i+n).join(""));
+  for(const w of host.split(/[.\-]/)) if(w) out.push("hw:"+w.replace(/[0-9]/g,"0"));
+  const p=path.slice(0,60).replace(/[0-9]/g,"0");
+  for(const w of p.split(/[^a-z0-9а-яәғқңөұүһі]+/)) if(w) out.push("pw:"+w);
+  const pa=Array.from(p); for(let i=0;i+3<=pa.length;i++) out.push("p:"+pa.slice(i,i+3).join(""));
+  if(IP.test(host)) out.push("f:ip");
+  if(raw.includes("@")) out.push("f:at");
+  if(labels.length>=4) out.push("f:deepsub");
+  if((host.match(/-/g)||[]).length>=2) out.push("f:hyph2");
+  if(/\d/.test(host)) out.push("f:hostdigit");
+  if(Array.from(raw).length>75) out.push("f:long");
+  if(path.length<=1) out.push("f:nopath");
+  if(host.includes("xn--")) out.push("f:puny");
+  out.push("f:labels"+Math.min(labels.length,5));
+  return out;
+ }
+ function prep(m){ const W=new Map(); for(let i=0;i<m.idx.length;i++) W.set(m.idx[i],m.w[i]); return {D:m.D,bias:m.bias,scale:m.scale,W}; }
+ function score(M,feats){
+  const seen=new Map(); for(const f of feats){ const i=fnv(f)%M.D; if(!seen.has(i)) seen.set(i,f); }
+  const v=seen.size?1/Math.sqrt(seen.size):0; let z=M.bias; const contrib=[];
+  for(const [i,f] of seen){ const w=M.W.get(i); if(w){ const c=w/M.scale*v; z+=c; contrib.push([f,c]); } }
+  return {p:1/(1+Math.exp(-z)), contrib};
+ }
+ // Түсіндірме: қай сөздер/белгілер шешімге ең көп әсер етті
+ function explainText(contrib){
+  const by=new Map();
+  for(const [f,c] of contrib){ let key=null;
+   if(f.startsWith("w:")) key=f.slice(2); else if(f.startsWith("b:")) key=f.slice(2).replace("_"," ");
+   if(key) by.set(key,(by.get(key)||0)+c); }
+  return [...by].filter(x=>x[1]>0 && /\p{L}/u.test(x[0]) && !/0/.test(x[0]) && Array.from(x[0]).length>=3).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
+ }
+ function explainUrl(contrib){
+  const NAMES={"f:ip":"IP-мекенжай","f:at":"«@» белгісі","f:deepsub":"көп субдомен","f:hyph2":"көп сызықша","f:hostdigit":"доменде сан","f:long":"тым ұзын","f:puny":"punycode"};
+  const out=[];
+  for(const [f,c] of contrib.slice().sort((a,b)=>b[1]-a[1])){ if(c<=0) break;
+   let k=null; if(f.startsWith("t:")) k="."+f.slice(2); else if(f.startsWith("hw:")||f.startsWith("pw:")) k=f.split(":")[1]; else if(NAMES[f]) k=NAMES[f];
+   if(k && /\p{L}/u.test(k) && !out.includes(k) && !out.includes("."+k) && !out.includes(k.replace(/^\./,""))) out.push(k); if(out.length>=4) break; }
+  return out;
+ }
+ let SMS=null, URLM=null, loading=null;
+ function load(getJson){
+  if(loading) return loading;
+  loading=Promise.all([getJson("sms"),getJson("url")]).then(([a,b])=>{ SMS=prep(a); URLM=prep(b); return true; }).catch(()=>{ loading=null; return false; });
+  return loading;
+ }
+ return {
+  load, ready:()=>!!(SMS&&URLM), textFeats, urlFeats, fnv,
+  sms(t){ if(!SMS||!t) return null; const r=score(SMS,textFeats(t)); return {p:r.p, why:explainText(r.contrib)}; },
+  url(u){ if(!URLM||!u) return null; const r=score(URLM,urlFeats(u)); return {p:r.p, why:explainUrl(r.contrib)}; },
+  _raw:(kind,s)=>score(kind==="sms"?SMS:URLM, kind==="sms"?textFeats(s):urlFeats(s)).p
+ };
+})();
+
+// Модельді жүктеу: сайтта — /model/*.json (бір рет, кэшке түседі); қосымшада — телефонның өз моделі (CQApp.ml)
+const ML_NATIVE = !!(window.CQApp && typeof window.CQApp.ml==="function");
+function mlLoad(){ if(ML_NATIVE) return Promise.resolve(true); return CQML.load(k=>fetch("/model/"+k+".json",{cache:"force-cache"}).then(r=>{ if(!r.ok) throw 0; return r.json(); })); }
+function mlRun(kind,s){
+ try{
+  if(ML_NATIVE){ const o=JSON.parse(window.CQApp.ml(kind,String(s).slice(0,2000))||"null"); return o&&typeof o.p==="number"?o:null; }
+  return kind==="sms"?CQML.sms(s):CQML.url(s);
+ }catch(e){ return null; }
+}
+if(!document.body || !/app/.test(location.hash)) setTimeout(mlLoad,1200);
 "use strict";
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
@@ -853,11 +944,22 @@ origin.splice(1,0,["Домен аймағы",(TLD_COUNTRY[tld]||("«."+tld+"» �
 if(brand) origin.splice(2,0,[official?"Ресми ұйым":"Кімнің атын жамылды",brand.name]);
 }
 if(!origin.length) origin.push(["Мәлімет","Жіберуші нөмірін немесе сілтемені енгізсеңіз, шығу тегін көрсетемін"]);
+// ---- CyberQalqan өз ИИ моделі (офлайн логистикалық регрессия) ----
+let ml=null;
+{ const mu = host ? mlRun("url", rawUrl) : null; const ms = sms ? mlRun("sms", sms) : null;
+  const best=[mu,ms].filter(Boolean).sort((a,b)=>b.p-a.p)[0];
+  if(best){ const mp=Math.round(best.p*100); ml={p:mp,why:best.why||[],url:mu?Math.round(mu.p*100):null,sms:ms?Math.round(ms.p*100):null};
+    const h=Math.max(0,Math.min(99,score));
+    score=Math.round(Math.max(h,mp)*0.6+Math.min(h,mp)*0.4);
+    const why=ml.why.length?" — шешімге әсер еткен белгілер: «"+ml.why.join("», «")+"»":"";
+    if(mp>=50) sig.push({w:mp>=80?60:25,txt:`🧠 CyberQalqan ИИ моделі: ${mp}% алаяқтық ықтималдығы${why}`,lvl:mp>=80?"bad":"warn",ml:1});
+    else sig.push({w:0,txt:`🧠 CyberQalqan ИИ моделі: алаяқтық ықтималдығы төмен (${mp}%)`,lvl:"ok",ml:1});
+  } }
 if(official && !fileExt) score=Math.min(score,Math.max(3,score));
 if(fileExt && /apk/i.test(fileExt)) score=Math.max(score,88); // APK — телефон толық алаяқтың қолына өтеді
 score=Math.max(0,Math.min(99,Math.round(score)));
 if(official && score<10) score=Math.max(score,2);
-return {score,sig,brand,official,host,url:P&&P.u?P.u.href:rawUrl,fileExt,apkName,tactics,origin,senderInfo,sms};
+return {score,sig,brand,official,host,url:P&&P.u?P.u.href:rawUrl,fileExt,apkName,tactics,origin,senderInfo,sms,ml};
 }
 /* ---------- Consequences / help ---------- */
 function consequences(r){
@@ -995,11 +1097,11 @@ setGauge(p);
 const [vt,vc]=verdictOf(p); const v=$("verdict"); v.textContent=vt; v.className="verdict "+vc;
 const hb=$("hostBox"); hb.replaceChildren();
 if(r.host){ hb.append(document.createTextNode("Домен: ")); hb.append(el("em",null,r.host)); } else hb.textContent="Сілтеме табылмады — мәтін бойынша бағаланды";
-$("srcLine").textContent = "Баға: эвристика "+r.score+"%"+(aiScore==null?"":" + ИИ "+aiScore+"%")+(trust?" + сенім деңгейі "+trust.score+"/100":"");
+$("srcLine").textContent = "Баға: эвристика"+(r.ml?" + өз ИИ моделіміз ("+r.ml.p+"%)":"")+" = "+r.score+"%"+(aiScore==null?"":" + ИИ "+aiScore+"%")+(trust?" + сенім деңгейі "+trust.score+"/100":"");
 const sl=$("signals"); sl.replaceChildren();
 const sigs=r.sig.slice().sort((a,b)=>b.w-a.w);
 if(!sigs.length) sigs.push({w:0,txt:"Айқын қауіп белгілері табылмады",lvl:"ok"});
-for(const s of sigs){ const li=el("li"); li.append(el("span","w w-"+s.lvl,(s.w>0?"+":"")+s.w), el("span",null,s.txt)); sl.append(li); }
+for(const s of sigs){ const li=el("li"); li.append(el("span","w w-"+s.lvl,s.ml?"ИИ":(s.w>0?"+":"")+s.w), el("span",null,s.txt)); sl.append(li); }
 const og=$("origin"); og.replaceChildren(); for(const [k,v2] of r.origin){ og.append(el("dt",null,k), el("dd",null,v2)); }
 const cq=$("conseq"); cq.replaceChildren(); for(const t of consequences({...r,score:p})){ cq.append(el("li",null,t)); }
 $("calm").textContent=calmText({score:p});
@@ -1143,6 +1245,7 @@ const url=$("url").value.trim(), sms=$("sms").value.trim(), sender=$("sender").v
 if(!url && !sms && !shotBlob){ toast("Сілтемені, SMS мәтінін не скриншотты енгізіңіз"); $("url").focus(); return; }
 if(Date.now()-lastCall<1500) return; lastCall=Date.now();
 busy=true; $("go").disabled=true; $("scanCard").classList.add("scanning");
+await Promise.race([mlLoad(), new Promise(res=>setTimeout(res,1500))]);
 const r=analyze(url,sms,sender);
 curR=r; curAi=null; curTrust=null;
 await new Promise(res=>setTimeout(res,700));

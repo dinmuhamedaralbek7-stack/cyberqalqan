@@ -9,6 +9,7 @@ object Checker {
     data class Out(val r: RiskEngine.Result, val trust: JSONObject?, val ai: JSONObject?)
 
     fun run(ctx: Context, url: String, sms: String, sender: String): Out {
+        CqModel.ensure(ctx)
         val r0 = RiskEngine.analyze(url, sms, sender)
         val host = Api.hostOf(url)
         val t = if (host.isNotEmpty()) Api.trust(ctx, host) else null
