@@ -16,8 +16,9 @@ s = s.replace(old, 'const DEMO=!!window.__CQ_LOCAL||/^\\/demo\\/?$/.test(locatio
 s = s.replace('shot:"/demo/receipt.jpg"', 'shot:(window.__CQ_RECEIPT||"/demo/receipt.jpg")', 1)
 models = {k: json.load(open(w("model", k + ".json"))) for k in ("sms", "url")}
 rec = "data:image/jpeg;base64," + base64.b64encode(open(w("demo", "receipt.jpg"), "rb").read()).decode()
-inject = ("<script>window.__CQ_LOCAL=true;window.__CQ_MODELS=" + json.dumps(models, separators=(",", ":"))
-          + ";window.__CQ_RECEIPT=" + json.dumps(rec) + ";</script>\n")
+jsqr = open(w("vendor", "jsQR.js"), encoding="utf-8").read()
+inject = ("<script>" + jsqr + "</script>\n<script>window.__CQ_LOCAL=true;window.__CQ_MODELS=" + json.dumps(models, separators=(",", ":"))
+          + ";window.__CQ_RECEIPT=" + json.dumps(rec) + ";window.__CQ_QR=" + json.dumps("data:image/png;base64," + base64.b64encode(open(w("demo", "qr.png"), "rb").read()).decode()) + ";</script>\n")
 s = s.replace("<script>\n(function(){\n", inject + "<script>\n(function(){\n", 1)
 os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
 out = os.path.join(ROOT, "dist", "CyberQalqan_demo.html")

@@ -89,6 +89,7 @@ class MainActivity : Activity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == Security.REQ_CREDENTIAL) Security.onCredentialResult(resultCode)
+        if (requestCode == 7702) render()
         if (requestCode == REQ_BROWSER) {
             if (isDefaultBrowser()) Toast.makeText(this, "✅ Енді SMS-тегі сілтемені басқанда CyberQalqan алдымен тексереді", Toast.LENGTH_LONG).show()
             render()
@@ -426,6 +427,15 @@ class MainActivity : Activity() {
                 if (br) try { startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) } catch (_: Exception) {}
                 else requestBrowserRole()
             })
+
+        if (Build.VERSION.SDK_INT >= 29) {
+            val cg = CallGuard.isOn(this)
+            card("📞", "Қоңырау шалушыны тексеру", "", cg,
+                button(if (cg) "✅ Қосулы" else "Қосу", !cg) {
+                    if (cg) try { startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)) } catch (_: Exception) {}
+                    else CallGuard.request(this)
+                })
+        }
 
         val full = hasListener()
         val lis = full && listenerOn()

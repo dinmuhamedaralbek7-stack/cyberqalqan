@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YhwdCpyzOAvpr2cWc/z0cr8tcRRXnt2JU1UgR/tyTUQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pUGXocC6rL4C0rjZZLnL64O8jIrWGY+OOyVvr2eaEc0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#05070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -432,6 +432,7 @@ nav .logo{font-size:18px}
 .qbar{display:flex;align-items:center;gap:8px}
 .ib{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:#0a1020;font-size:19px;cursor:pointer;flex:none}
 .qfile{font-size:13px;color:var(--acc);flex:1}
+.ib.qr{font-size:22px;font-weight:900;color:var(--txt)}
 .go{margin-left:auto;font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:0 26px;height:48px;background:var(--acc);color:#03140f;cursor:pointer}
 .go.wide{margin:0;width:100%}
 .go:active{transform:scale(.98)}
@@ -497,6 +498,7 @@ Cyber<b>Qalqan</b>
 <div class="qbar">
 <button type="button" class="ib" id="qPaste" data-i18n-title="paste" title="Қою">📋</button>
 <label class="ib" data-i18n-title="shot" title="Скриншот">📷<input type="file" id="qShot" accept="image/*" hidden></label>
+<label class="ib qr" data-i18n-title="qr" title="QR">▦<input type="file" id="qQr" accept="image/*" capture="environment" hidden></label>
 <span class="qfile" id="qFile"></span>
 <button type="button" class="go" id="qGo" data-i18n="go">Тексеру</button>
 </div>
@@ -717,6 +719,7 @@ const I18N={
  more:["Толығырақ","Подробнее","Details"], whatDo:["Не істеу керек?","Что делать?","What to do"], aiDeep:["ИИ талдауы","Анализ ИИ","AI analysis"], trust:["Домен сенімі","Доверие к домену","Domain trust"],
  t0:["Баспадым","Не нажимал","Didn't tap"], t1:["Бастым","Нажал","Tapped"], t2:["Дерек енгіздім","Ввёл данные","Entered data"], t3:["APK орнаттым","Установил APK","Installed APK"],
  hist:["Соңғы тексерулер","Последние проверки","Recent checks"],
+ qr:["QR-кодты тексеру","Проверить QR-код","Check a QR code"],
  alH:["БАСПАҢЫЗ!","НЕ НАЖИМАЙТЕ!","DON'T TAP!"], alCalm:["Сіз әлі ештеңе жоғалтқан жоқсыз.","Вы ещё ничего не потеряли.","You haven't lost anything yet."],
  alCall:["📞 102 — полиция","📞 102 — полиция","📞 102 — police"], alMore:["📋 Толығырақ","📋 Подробнее","📋 Details"], alOk:["✅ Түсіндім","✅ Понятно","✅ Got it"]
 };
@@ -727,6 +730,7 @@ function applyI18n(root){ (root||document).querySelectorAll("[data-i18n]").forEa
 const RTN={urgency:["Шұғылдық","Срочность","Urgency"],fear:["Қорқыту","Запугивание","Intimidation"],greed:["Сыйлық/ақша уәдесі","Обещание денег/приза","Promise of money/prize"],
  authority:["Ұйым атын жамылу","Выдаёт себя за организацию","Impersonates an organisation"],secret:["Код/пароль сұрайды","Просит код/пароль","Asks for a code/password"],
  emotion:["Эмоциялық қысым","Давление на эмоции","Emotional pressure"],install:["Қосымша орнатуды сұрайды","Просит установить приложение","Asks to install an app"],
+ remote:["Телефонды қашықтан басқаруды сұрайды","Просят удалённый доступ к телефону","Asks for remote access to your phone"],
  mistake:["«Қате аудардым, қайтарыңыз»","«Ошибочно перевёл, верните»","«Sent by mistake, return it»"]};
 const RT=r=>{ const v=RTN[r.id]; return v?L(v[0],v[1],v[2]):r.t; };
 /* ---------- CyberQalqan өз ИИ моделі (офлайн, телефон/браузер ішінде) ----------
@@ -879,6 +883,8 @@ t:"Құпия деректерді сұрау", d:"Код, пароль, CVV, Ж
 t:"Эмоцияға әсер ету", d:"Жақындарыңыздың атынан жазып, аяушылық тудыру — «туысқан» схемасы. Әрқашан қоңырау шалып, тексеріңіз."},
 {id:"mistake", re:/ошибочно|по ошибке|случайно\s*(перев|отправ|скинул|закинул)|верни(те)?\s*(деньги|пожалуйста|обратно)?|вернуть\s*(деньги|средства|сумм)|қате(лесіп)?\s*(аудар|жібер|салып)|қайтарып\s*(жібер|беріңіз)|ақшаны\s*қайтар/i, w:35,
 t:"«Қате аудардым» схемасы", d:"Ақша шынымен түссе де, оны тек банк арқылы қайтарыңыз."},
+{id:"remote", re:/anydesk|any desk|rustdesk|teamviewer|airdroid|quicksupport|демонстрац\S* экран|экранды бөліс|удал[её]нн\S* доступ|қашықтан басқар/i, w:55,
+t:"Қашықтан басқаруды сұрайды", d:"Телефонды ешкімге қашықтан бермеңіз."},
 {id:"install", re:/скача|установ|орнат|жүкте|apk|приложени|қосымша/i, w:12,
 t:"Қосымша орнатуға мәжбүрлеу", d:"«Қосымшаны жүктеңіз» деген сұраныс — телефоныңызды толық басқаруға алу әрекеті болуы мүмкін."},
 ];
@@ -1588,6 +1594,8 @@ if(DEMO && !document.body.classList.contains("app")){
   {i:"👩",t:L("«Мама, жаңа нөмір»","«Мама, новый номер»","«Mum, new number»"),m:"check",q:"Мама, бұл менің жаңа нөмірім. Шұғыл 20000 теңге салып жібер, кейін түсіндіремін"},
   {i:"💸",t:L("«Қате аудардым»","«Ошибочно перевёл»","«Sent by mistake»"),m:"pay",sms:"Kaspi: Вам поступил перевод 25 000 ₸. Я ошибочно перевела, верните пожалуйста на номер +77015550101",from:"+77019998877",to:"+7 701 555 01 01"},
   {i:"🧾",t:L("Жалған чек","Фальшивый чек","Fake receipt"),m:"pay",shot:"/demo/receipt.jpg",sms:"",from:"",to:""},
+  {i:"▦",t:L("QR-код","QR-код","QR code"),m:"qr",img:(window.__CQ_QR||"/demo/qr.png")},
+  {i:"🖥",t:L("AnyDesk сұрайды","Просят AnyDesk","Asks for AnyDesk"),m:"check",q:"Сәлеметсіз бе, банктің қауіпсіздік қызметі. Шотыңызды қорғау үшін AnyDesk орнатып, экранда шыққан кодты айтыңыз"},
   {i:"✅",t:L("Ресми сайт","Официальный сайт","Official site"),m:"check",q:"https://kaspi.kz/shop"}
  ];
  const bar=$("demoBar"); bar.classList.remove("hidden");
@@ -1597,12 +1605,34 @@ if(DEMO && !document.body.classList.contains("app")){
    if(sheet.classList.contains("open")) closeSheet();
    $("alarm").classList.remove("on");
    setMode(sc.m);
+   if(sc.m==="qr"){ setMode("check"); try{ const bl=await (await fetch(sc.img)).blob(); const t=await decodeQR(bl); if(t){ $("q").value=t; $("qFile").textContent="▦ QR ✓"; setTimeout(()=>$("qGo").click(),250); } }catch(e){} return; }
    if(sc.m==="check"){ $("q").value=sc.q; qShotFile=null; $("qFile").textContent=""; setTimeout(()=>$("qGo").click(),250); }
    else { $("pSms").value=sc.sms; $("pFrom").value=sc.from; $("pTo").value=sc.to; pShotFile=null; $("pShotTxt").textContent=T("pShot");
     if(sc.shot){ try{ const r=await fetch(sc.shot); const bl=await r.blob(); pShotFile=new File([bl],"receipt.jpg",{type:"image/jpeg"}); $("pShotTxt").textContent="🧾 ✓ receipt.jpg"; }catch(e){} }
     setTimeout(runPay,250); }
   }); bar.append(b); });
 }
+
+/* ---------- QR-кодты тексеру: суреттен/камерадан QR оқып, ішіндегі сілтемені тексереді ---------- */
+let jsqrP=null;
+function loadJsQR(){ if(window.jsQR) return Promise.resolve(window.jsQR); if(jsqrP) return jsqrP;
+ jsqrP=new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="vendor/jsQR.js"; sc.onload=()=>res(window.jsQR); sc.onerror=()=>{ jsqrP=null; rej(); }; document.head.appendChild(sc); }); return jsqrP; }
+async function decodeQR(file){
+ try{
+  const bm=await createImageBitmap(file);
+  if("BarcodeDetector" in window){ try{ const bd=new BarcodeDetector({formats:["qr_code"]}); const r=await bd.detect(bm); if(r&&r[0]&&r[0].rawValue) return r[0].rawValue; }catch(e){} }
+  const k=Math.min(1,1200/Math.max(bm.width,bm.height)); const c=document.createElement("canvas"); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k);
+  const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(bm,0,0,c.width,c.height); const d=x.getImageData(0,0,c.width,c.height);
+  const J=await loadJsQR(); const q=J&&J(d.data,c.width,c.height,{inversionAttempts:"attemptBoth"}); return q&&q.data?q.data:null;
+ }catch(e){ return null; }
+}
+$("qQr").addEventListener("change",async e=>{
+ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
+ $("qFile").textContent="▦ …"; const t=await decodeQR(f);
+ if(!t){ $("qFile").textContent=""; toast(L("QR-код табылмады","QR-код не найден","No QR code found")); return; }
+ $("qFile").textContent="▦ QR ✓"; $("q").value=String(t).slice(0,2000); qShotFile=null; setTimeout(()=>$("qGo").click(),150);
+});
+$("qShot").addEventListener("change",async()=>{ if(!qShotFile || $("q").value.trim()) return; const t=await decodeQR(qShotFile); if(t && !$("q").value.trim()){ $("q").value=String(t).slice(0,2000); $("qFile").textContent="📷 ✓ QR"; } });
 window.cqCheck=function(u,sm,se){ $("url").value=u||""; $("sms").value=sm||""; $("sender").value=se||""; openSheet(false); if(u||sm) setTimeout(check,250); };
 window.cqFocus=function(){ openSheet(false); setTimeout(()=>$("url").focus(),200); toast("Сілтемені көшіріп, «📋 Қою» басыңыз"); };
 if(location.hash==="#app-pay"){ document.body.classList.add("app","apppay"); setMode("pay"); }
