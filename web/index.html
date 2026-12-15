@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pUGXocC6rL4C0rjZZLnL64O8jIrWGY+OOyVvr2eaEc0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="theme-color" content="#05070d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-b6RwpIMK1Jw6Buj4m1smoM7ppqak7Fb837vmvJsCVpM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#F4F6FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,9 +18,9 @@
 <title>CyberQalqan — Сілтеме қалқаны</title>
 <style>
 :root{
---bg:#05070d; --bg2:#0a0f1c; --card:#0e1526; --card2:#121b30; --line:#1e2a44;
---txt:#e8eefc; --mut:#8a98b8; --dim:#5b6888;
---acc:#3cf2c3; --acc2:#5b8cff; --warn:#ffb547; --bad:#ff4d6d; --ok:#2ee59d;
+--bg:#F4F6FB; --bg2:#EEF1F8; --card:#FFFFFF; --card2:#F7F8FC; --line:#E3E6EF;
+--txt:#141A33; --mut:#5E6577; --dim:#9AA1B2;
+--acc:#2938D7; --acc2:#2938D7; --warn:#B26B00; --bad:#C42847; --ok:#11845F; --navy:#192274; --soft:#E9ECFF;
 --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,31 +44,31 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margi
 .hero h1{font-size:clamp(30px,6vw,56px);font-weight:900;line-height:1.05;letter-spacing:-1.5px}
 .hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mut);max-width:640px;margin:14px auto 0;font-size:16px}
-.card{background:linear-gradient(180deg,rgba(18,27,48,.92),rgba(14,21,38,.92));border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(8px)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.96));border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(8px)}
 .scan{position:relative;overflow:hidden}
 .scan::after{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0}
 .scanning.scan::after{opacity:1;animation:sweep 1.4s linear infinite}
 @keyframes sweep{from{top:0}to{top:100%}}
 label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 7px}
 .field{margin-bottom:14px}
-input[type=text],textarea{width:100%;background:#070b16;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px 15px;font:inherit;font-size:15px;outline:none;transition:.2s}
+input[type=text],textarea{width:100%;background:#F1F3F9;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px 15px;font:inherit;font-size:15px;outline:none;transition:.2s}
 textarea{min-height:84px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(60,242,195,.12)}
 #url{font-family:"JetBrains Mono",monospace;font-size:15px;padding:17px 16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:700px){.row{grid-template-columns:1fr}}
-.drop{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-size:13px;cursor:pointer;transition:.2s;background:#070b16}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-size:13px;cursor:pointer;transition:.2s;background:#F1F3F9}
 .drop:hover,.drop.on{border-color:var(--acc);color:var(--txt)}
 .drop input{display:none}
 .examples{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;align-items:center}
 .examples small{color:var(--dim);font-size:12px}
-.chip{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);background:#0a1020;color:var(--mut);padding:6px 10px;border-radius:8px;cursor:pointer}
+.chip{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);background:#F7F8FC;color:var(--mut);padding:6px 10px;border-radius:8px;cursor:pointer}
 .chip:hover{color:var(--txt);border-color:var(--acc2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;border-radius:14px;padding:16px 22px;transition:.2s}
-.btn-main{width:100%;color:#03140f;background:linear-gradient(90deg,var(--acc),#7af7da);box-shadow:0 10px 30px -10px rgba(60,242,195,.7)}
+.btn-main{width:100%;color:#FFFFFF;background:linear-gradient(90deg,var(--acc),#7af7da);box-shadow:0 10px 30px -10px rgba(60,242,195,.7)}
 .btn-main:hover{transform:translateY(-1px);box-shadow:0 14px 36px -10px rgba(60,242,195,.9)}
 .btn-main:disabled{opacity:.6;cursor:wait;transform:none}
-.btn-ghost{background:#0a1020;border:1px solid var(--line);color:var(--txt);font-size:14px;padding:11px 14px;font-weight:700}
+.btn-ghost{background:#F7F8FC;border:1px solid var(--line);color:var(--txt);font-size:14px;padding:11px 14px;font-weight:700}
 .btn-ghost:hover{border-color:var(--acc2)}
 .note{font-size:12px;color:var(--dim);margin-top:12px;display:flex;gap:8px;align-items:flex-start}
 #result{display:none;margin-top:22px}
@@ -83,13 +83,13 @@ input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(60,
 .v-ok{color:var(--ok);background:rgba(46,229,157,.1)}
 .v-warn{color:var(--warn);background:rgba(255,181,71,.1)}
 .v-bad{color:var(--bad);background:rgba(255,77,109,.12)}
-.host{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mut);word-break:break-all;background:#070b16;border:1px solid var(--line);padding:10px;border-radius:10px;width:100%}
+.host{margin-top:14px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mut);word-break:break-all;background:#F1F3F9;border:1px solid var(--line);padding:10px;border-radius:10px;width:100%}
 .host em{color:var(--txt);font-style:normal}
 .srcline{font-size:12px;color:var(--dim);margin-top:10px}
 h2{font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:9px}
 h2 .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:var(--card2);border:1px solid var(--line)}
 .sig{list-style:none;display:flex;flex-direction:column;gap:8px}
-.sig li{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 12px;background:#0a1020;border:1px solid var(--line);border-radius:10px}
+.sig li{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:10px 12px;background:#F7F8FC;border:1px solid var(--line);border-radius:10px}
 .sig .w{flex:none;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px}
 .w-bad{background:rgba(255,77,109,.15);color:var(--bad)}
 .w-warn{background:rgba(255,181,71,.15);color:var(--warn)}
@@ -102,30 +102,30 @@ h2 .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
 .kv dd{font-weight:600;word-break:break-word}
 .flag{font-size:18px;margin-right:4px}
 .calm{border-left:3px solid var(--acc);padding:12px 14px;background:rgba(60,242,195,.06);border-radius:0 12px 12px 0;font-size:15px;margin-bottom:14px}
-.tactic{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0a1020;margin-bottom:8px}
+.tactic{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#F7F8FC;margin-bottom:8px}
 .tactic b{display:block;font-size:14px;margin-bottom:3px}
 .tactic p{font-size:13px;color:var(--mut)}
 .conseq li{border-left:3px solid var(--bad)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tab{font:inherit;font-size:13px;font-weight:700;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0a1020;color:var(--mut);cursor:pointer}
-.tab.on{background:var(--acc);color:#03140f;border-color:var(--acc)}
+.tab{font:inherit;font-size:13px;font-weight:700;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#F7F8FC;color:var(--mut);cursor:pointer}
+.tab.on{background:var(--acc);color:#FFFFFF;border-color:var(--acc)}
 .steps{counter-reset:s;list-style:none;display:flex;flex-direction:column;gap:8px}
-.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;background:#0a1020;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;background:#F7F8FC;border:1px solid var(--line);border-radius:10px;font-size:14px}
 .steps li::before{content:counter(s);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:7px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--acc)}
 .ai-box{font-size:14px;color:var(--txt);white-space:pre-wrap}
 .ai-status{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
 .spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:rot .8s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-.dk{background:#070b16;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.dk{background:#F1F3F9;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 .dk span{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
 .dk code{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--warn)}
 .warnbox{font-size:13px;color:var(--warn);background:rgba(255,181,71,.07);border:1px solid rgba(255,181,71,.25);padding:10px 12px;border-radius:10px;margin-bottom:12px}
 .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
 @media(max-width:800px){.feat{grid-template-columns:1fr 1fr}}
-.feat div{background:rgba(14,21,38,.7);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--mut)}
+.feat div{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;color:var(--mut)}
 .feat b{display:block;color:var(--txt);font-size:14px;margin-bottom:4px}
 .hist{display:flex;flex-direction:column;gap:6px}
-.hist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#0a1020}
+.hist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#F7F8FC}
 .hist button:hover{border-color:var(--acc2)}
 .hist code{font-family:"JetBrains Mono",monospace;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 footer{text-align:center;color:var(--dim);font-size:12px;margin-top:40px}
@@ -137,7 +137,7 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin-top:40px}
 .urlrow{display:flex;gap:8px}.urlrow input{flex:1;min-width:0}
 .stage{display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:center;max-width:860px;margin:0 auto}
 @media(max-width:760px){.stage{grid-template-columns:1fr;justify-items:center}}
-.phone{width:310px;border-radius:42px;padding:12px;background:#0b111f;border:2px solid #1f2b46;box-shadow:0 40px 80px -30px rgba(91,140,255,.45),inset 0 0 0 6px #070b16}
+.phone{width:310px;border-radius:42px;padding:12px;background:#0b111f;border:2px solid #1f2b46;box-shadow:0 40px 80px -30px rgba(91,140,255,.45),inset 0 0 0 6px #F1F3F9}
 .ph-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;padding:6px 14px}
 .ph-isl{width:84px;height:22px;border-radius:20px;background:#000}
 .ph-head{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -148,9 +148,9 @@ footer{text-align:center;color:var(--dim);font-size:12px;margin-top:40px}
 .dlink{color:#6ea8ff;text-decoration:underline;cursor:pointer;word-break:break-all}
 .ph-hint{font-size:11px;color:var(--dim);text-align:center;padding:6px 8px 10px}
 .how{display:flex;flex-direction:column;gap:12px;width:100%}
-.hstep{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(14,21,38,.7);font-size:13px;color:var(--mut)}
+.hstep{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.85);font-size:13px;color:var(--mut)}
 .hstep b{display:block;color:var(--txt);font-size:15px}
-.hstep i{font-style:normal;flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#03140f;font-weight:900}
+.hstep i{font-style:normal;flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#FFFFFF;font-weight:900}
 #fab{position:fixed;z-index:50;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;touch-action:none;user-select:none;
 background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;box-shadow:0 12px 30px -6px rgba(60,242,195,.6),0 0 0 4px rgba(5,7,13,.6);transition:transform .15s, box-shadow .2s}
 #fab::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--acc);opacity:.6;animation:ring 2.2s ease-out infinite}
@@ -165,7 +165,7 @@ background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-ite
 #sheet.open .sheet-in{transform:none}
 .sheet-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 4px;background:linear-gradient(var(--bg) 70%,transparent);margin-bottom:6px}
 .sheet-top::before{content:"";position:absolute;left:50%;top:6px;width:44px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%)}
-.x{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#0a1020;color:var(--txt);font-size:16px;cursor:pointer}
+.x{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#F7F8FC;color:var(--txt);font-size:16px;cursor:pointer}
 body.lock{overflow:hidden}
 .feat{max-width:860px;margin-left:auto;margin-right:auto;margin-top:34px}
 body.app .wrap,body.app #fab,body.app .sheet-top::before{display:none!important}
@@ -190,11 +190,11 @@ background:radial-gradient(circle at 50% 30%,#d4143a,#7a0820 60%,#1a0208);color:
 #alarm .b3{background:rgba(255,255,255,.1);color:#ffd6dd;font-size:16px!important}
 #alarm small{display:block;margin-top:14px;font-size:12.5px;color:#ffb3c0;max-width:420px}
 .navr{display:flex;gap:8px;align-items:center}
-.dl-nav{font-size:13px;font-weight:800;color:#03140f;background:var(--acc);padding:8px 12px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.dl-nav{font-size:13px;font-weight:800;color:#FFFFFF;background:var(--acc);padding:8px 12px;border-radius:99px;text-decoration:none;white-space:nowrap}
 .dl{max-width:860px;margin:40px auto 0;text-align:center}
 .dl-sub{color:var(--mut);font-size:14px;margin-bottom:16px}
 .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
-.dl-card{background:linear-gradient(180deg,rgba(18,27,48,.92),rgba(14,21,38,.92));border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.dl-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.96));border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .dl-card.me{border-color:var(--acc);box-shadow:0 0 0 3px rgba(60,242,195,.12)}
 .dl-os{font-size:18px;font-weight:900;margin-bottom:12px}
 .dl-card .btn{text-decoration:none}
@@ -251,14 +251,14 @@ button,a,.chip,.tab{touch-action:manipulation}
 .btn-big{font-size:17px;padding:17px 18px;min-height:56px;width:100%}
 .btn-fam{color:#fff;background:linear-gradient(90deg,#5b8cff,#7a5bff);box-shadow:0 10px 30px -10px rgba(91,140,255,.85)}
 .btn-fam:disabled{opacity:.5}
-.fam-teaser{max-width:760px;margin:26px auto 0;border-color:rgba(91,140,255,.45);background:linear-gradient(135deg,rgba(91,140,255,.16),rgba(14,21,38,.92))}
+.fam-teaser{max-width:760px;margin:26px auto 0;border-color:rgba(91,140,255,.45);background:linear-gradient(135deg,rgba(91,140,255,.16),rgba(255,255,255,.96))}
 .fam-teaser b{font-size:19px;display:block;margin-bottom:6px}.fam-teaser p{color:var(--mut);margin-bottom:14px}
 .fam-nav{font-size:18px;padding:6px 10px}
 #family{scroll-margin-top:20px}
 .fam-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
 .fam-ht{flex:1;min-width:160px}.fam-ht h2{margin:0 0 2px}
 .fam-viz{position:relative;width:140px;height:70px;flex:none}
-.fam-viz .p{position:absolute;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#0a1020;border:1px solid var(--line);z-index:1}
+.fam-viz .p{position:absolute;top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:#F7F8FC;border:1px solid var(--line);z-index:1}
 .fam-viz .p1{left:0}.fam-viz .p2{right:0}
 .fam-viz .ln{position:absolute;left:34px;right:34px;top:34px;height:3px;border-radius:3px;background:var(--line)}
 .fam-viz .sh{position:absolute;left:50%;top:4px;width:44px;height:52px;transform:translateX(-50%);z-index:2;opacity:.45;transition:opacity .4s}
@@ -271,8 +271,8 @@ button,a,.chip,.tab{touch-action:manipulation}
 @keyframes famboom{0%{transform:translateX(-50%) scale(.6)}40%{transform:translateX(-50%) scale(1.35)}100%{transform:translateX(-50%) scale(1)}}
 .fam-state{font-weight:800;font-size:16px}.fam-state.on{color:#7ab0ff}.fam-state.pend{color:var(--warn)}.fam-state.off{color:var(--mut)}
 .fam-lang{display:flex;gap:4px}
-.fam-lang button{font:inherit;font-weight:800;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0a1020;color:var(--mut);cursor:pointer;min-height:40px}
-.fam-lang button.on{color:#03140f;background:var(--acc);border-color:var(--acc)}
+.fam-lang button{font:inherit;font-weight:800;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#F7F8FC;color:var(--mut);cursor:pointer;min-height:40px}
+.fam-lang button.on{color:#FFFFFF;background:var(--acc);border-color:var(--acc)}
 .fam-sub{color:var(--mut);margin-bottom:14px;font-size:15px}
 .fam-ct{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(10,16,32,.7);margin-bottom:12px}
 .fam-ct-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.fam-ct-top b{font-size:18px}
@@ -281,13 +281,13 @@ button,a,.chip,.tab{touch-action:manipulation}
 .st-pend{color:var(--warn);background:rgba(255,181,71,.12)}.st-act{color:var(--ok);background:rgba(46,229,157,.12)}
 .fam-btns{display:grid;gap:8px}
 .fam-code{display:grid;grid-template-columns:1fr auto;gap:8px}
-.fam-code input{font:inherit;font-size:24px;letter-spacing:.3em;text-align:center;background:#070b16;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;min-width:0}
+.fam-code input{font:inherit;font-size:24px;letter-spacing:.3em;text-align:center;background:#F1F3F9;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;min-width:0}
 .fam-code .btn{width:auto}
 .fam-lbl{font-size:14px;color:var(--mut);margin-top:4px}
 .fam-del{color:var(--bad)!important}
 .fam-form{border:1px solid rgba(91,140,255,.4);border-radius:16px;padding:16px;margin:12px 0;background:rgba(91,140,255,.05)}
 .fam-form label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
-.fam-form select,.fam-form input[type=tel],.fam-sets input[type=text]{width:100%;background:#070b16;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px;font:inherit;font-size:16px}
+.fam-form select,.fam-form input[type=tel],.fam-sets input[type=text]{width:100%;background:#F1F3F9;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px;font:inherit;font-size:16px}
 .fam-cb{display:flex!important;gap:10px;align-items:flex-start;font-weight:600!important;margin:10px 0!important}
 .fam-cb input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
 .fam-hint{display:block;color:var(--mut);font-size:13px;margin:6px 0}
@@ -305,8 +305,8 @@ button,a,.chip,.tab{touch-action:manipulation}
 .fam-tg .sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
 .fam-tg input:checked+.sw{background:#5b8cff}.fam-tg input:checked+.sw::after{left:23px}
 .fam-tg input:focus-visible+.sw{outline:3px solid var(--acc);outline-offset:2px}
-.threat{border:1px solid rgba(255,77,109,.55);background:linear-gradient(180deg,rgba(255,77,109,.16),rgba(14,21,38,.94));margin-bottom:16px;animation:thin .45s ease-out}
-.threat.tw{border-color:rgba(255,181,71,.55);background:linear-gradient(180deg,rgba(255,181,71,.12),rgba(14,21,38,.94))}
+.threat{border:1px solid rgba(255,77,109,.55);background:linear-gradient(180deg,rgba(255,77,109,.16),rgba(255,255,255,.96));margin-bottom:16px;animation:thin .45s ease-out}
+.threat.tw{border-color:rgba(255,181,71,.55);background:linear-gradient(180deg,rgba(255,181,71,.12),rgba(255,255,255,.96))}
 .th-top{display:flex;gap:14px;align-items:center}
 .tsh{width:60px;height:70px;flex:none;animation:tpulse 1.6s ease-in-out infinite}
 .threat h2{color:#ff6b85;font-size:20px;line-height:1.25;margin:0}.threat.tw h2{color:var(--warn)}
@@ -317,7 +317,7 @@ button,a,.chip,.tab{touch-action:manipulation}
 @keyframes tpulse{50%{transform:scale(1.07);filter:drop-shadow(0 0 16px rgba(255,77,109,.95))}}
 @keyframes thin{from{opacity:0;transform:scale(.97)}}
 @keyframes tli{to{opacity:1;transform:none}}
-.dlv{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;font-weight:700;background:#0a1020}
+.dlv{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;font-weight:700;background:#F7F8FC}
 .dlv-sent{border-color:rgba(122,176,255,.6);color:#a9c8ff}.dlv-fail{border-color:rgba(255,77,109,.6);color:#ff8fa3}
 .dlv-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .dlv-acts .btn{font-size:15px}
@@ -326,7 +326,7 @@ button,a,.chip,.tab{touch-action:manipulation}
 .fm-box{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid rgba(91,140,255,.5);border-radius:20px;padding:18px;animation:thin .25s ease-out}
 .fm-box h3{font-size:19px;margin-bottom:10px}
 .fm-meta{color:var(--mut);font-size:14px;margin-bottom:8px}
-.fm-msg{white-space:pre-wrap;font:inherit;font-size:15.5px;background:#070b16;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.fm-msg{white-space:pre-wrap;font:inherit;font-size:15.5px;background:#F1F3F9;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
 .fm-note{color:var(--mut);font-size:13.5px;margin-bottom:10px}
 .fm-acts{display:grid;gap:8px}.fm-to{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.fm-to .chip.on{border-color:#5b8cff;color:var(--txt)}
 #alarm .bf{width:100%;font:inherit;font-weight:800;font-size:18px;padding:16px;border:0;border-radius:16px;color:#fff;background:linear-gradient(90deg,#5b8cff,#7a5bff);cursor:pointer}
@@ -334,7 +334,7 @@ button,a,.chip,.tab{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){.fam-on .fam-viz .sh,.fam-on .fam-viz .ln,.tsh,.threat,.fm-box,.fam-boom .fam-viz .sh{animation:none!important}.th-sigs li{animation:none!important;opacity:1;transform:none}}
 /* ---------- Бір батырма + статистика + APK ---------- */
 .one-btn{position:relative;display:grid;place-items:center;width:178px;height:178px;margin:22px auto 10px;border-radius:50%;border:0;cursor:pointer;
- background:radial-gradient(circle at 35% 30%,#7dfbe0,#3cf2c3 45%,#16b894);color:#03140f;font:inherit;box-shadow:0 0 0 10px rgba(60,242,195,.12),0 20px 60px -10px rgba(60,242,195,.7);transition:transform .15s}
+ background:radial-gradient(circle at 35% 30%,#7dfbe0,#3cf2c3 45%,#16b894);color:#FFFFFF;font:inherit;box-shadow:0 0 0 10px rgba(60,242,195,.12),0 20px 60px -10px rgba(60,242,195,.7);transition:transform .15s}
 .one-btn:active{transform:scale(.95)}
 .one-btn .ob-ic{font-size:52px;line-height:1;margin-top:18px}.one-btn .ob-t{font-weight:900;font-size:20px;letter-spacing:.08em;margin-bottom:26px}
 .one-btn .ob-ring{position:absolute;inset:-14px;border-radius:50%;border:3px solid rgba(60,242,195,.55);animation:obr 2.2s ease-out infinite}
@@ -343,7 +343,7 @@ button,a,.chip,.tab{touch-action:manipulation}
 .cq-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 0;max-width:620px}
 .cq-stats span{background:rgba(14,21,38,.85);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:700}
 .cq-stats b{color:var(--acc)}
-.apk-res{margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0a1020;font-size:14px;line-height:1.5}
+.apk-res{margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#F7F8FC;font-size:14px;line-height:1.5}
 .apk-res.bad{border-color:rgba(255,77,109,.6)}.apk-res .h{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);word-break:break-all}
 body.app .apk-field{display:none}
 @media (prefers-reduced-motion:reduce){.one-btn .ob-ring{animation:none}}
@@ -374,7 +374,7 @@ body.app .bg-anim{display:none}
 .aic-log{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding:4px 2px;scroll-behavior:smooth}
 .aic-log:empty{display:none}
 .aic-m{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;white-space:pre-wrap;word-wrap:break-word;line-height:1.45;animation:aicIn .25s ease}
-.aic-m.u{align-self:flex-end;background:linear-gradient(135deg,var(--acc),#7af7da);color:#03140f;border-bottom-right-radius:5px;font-weight:600}
+.aic-m.u{align-self:flex-end;background:linear-gradient(135deg,var(--acc),#7af7da);color:#FFFFFF;border-bottom-right-radius:5px;font-weight:600}
 .aic-m.a{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:5px}
 .aic-m.a.err{border-color:var(--warn)}
 .aic-m .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -387,7 +387,7 @@ body.app .bg-anim{display:none}
 .aic-in input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit}
 .aic-in input:focus{outline:none;border-color:var(--acc)}
 .aic-mic,.aic-send{flex:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:20px;cursor:pointer}
-.aic-send{background:linear-gradient(135deg,var(--acc),#7af7da);color:#03140f;border:0;font-weight:900}
+.aic-send{background:linear-gradient(135deg,var(--acc),#7af7da);color:#FFFFFF;border:0;font-weight:900}
 .aic-mic.rec{background:var(--bad);border-color:var(--bad);animation:micP 1.1s infinite}
 @keyframes micP{0%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}100%{box-shadow:0 0 0 16px rgba(255,77,109,0)}}
 body.ai-only .wrap>*:not(#aiChat){display:none!important}
@@ -403,11 +403,11 @@ body.ai-only .aic-log{max-height:calc(100vh - 290px)}
 /* ---- Орнату видео-нұсқаулығы ---- */
 .howto{max-width:720px;margin:0 auto 18px;padding:14px;border:1px solid var(--line);border-radius:20px;background:var(--card);display:flex;gap:16px;align-items:center;text-align:left;cursor:pointer;transition:border-color .2s}
 .howto:hover{border-color:var(--acc)}
-.howto .ht-th{position:relative;flex:none;width:96px;height:170px;border-radius:14px;overflow:hidden;background:#05070d center/cover no-repeat}
-.howto .ht-th::after{content:"▶";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(60,242,195,.92);color:#03140f;display:grid;place-items:center;font-size:18px;padding-left:3px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.howto .ht-th{position:relative;flex:none;width:96px;height:170px;border-radius:14px;overflow:hidden;background:#F4F6FB center/cover no-repeat}
+.howto .ht-th::after{content:"▶";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(60,242,195,.92);color:#FFFFFF;display:grid;place-items:center;font-size:18px;padding-left:3px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .howto b{display:block;font-size:17px;margin-bottom:4px}
 .howto p{color:var(--mut);font-size:13.5px;margin:0 0 10px;line-height:1.45}
-.howto .ht-btn{display:inline-block;padding:9px 16px;border-radius:12px;background:var(--acc);color:#03140f;font-weight:800;font-size:14px}
+.howto .ht-btn{display:inline-block;padding:9px 16px;border-radius:12px;background:var(--acc);color:#FFFFFF;font-weight:800;font-size:14px}
 .vmodal{position:fixed;inset:0;z-index:2147483000;background:rgba(2,4,10,.88);display:none;align-items:center;justify-content:center;padding:16px}
 .vmodal.on{display:flex}
 .vmodal .vbox{position:relative;height:min(86vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:100%}
@@ -418,22 +418,22 @@ body.ai-only .aic-log{max-height:calc(100vh - 290px)}
 .bg-anim{opacity:.28!important}
 nav{margin-bottom:28px}
 nav .logo{font-size:18px}
-.langs{display:flex;gap:2px;background:#0b1222;border:1px solid var(--line);border-radius:12px;padding:3px}
+.langs{display:flex;gap:2px;background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:3px}
 .langs button{font:inherit;font-size:12px;font-weight:800;letter-spacing:.4px;border:0;background:none;color:var(--dim);padding:7px 10px;border-radius:9px;cursor:pointer;min-height:34px}
-.langs button.on{background:var(--txt);color:#05070d}
+.langs button.on{background:var(--txt);color:#F4F6FB}
 .mini{max-width:560px;margin:6vh auto 0;display:flex;flex-direction:column;gap:14px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:#0b1222;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:4px}
 .seg button{font:inherit;font-weight:800;font-size:15px;border:0;background:none;color:var(--mut);padding:12px;border-radius:11px;cursor:pointer}
 .seg button.on{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}
 .pane{display:flex;flex-direction:column;gap:10px}
-.mini textarea,.mini input{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0a1020;border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;resize:vertical}
+.mini textarea,.mini input{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#F7F8FC;border:1px solid var(--line);border-radius:14px;padding:14px 16px;outline:none;resize:vertical}
 .mini textarea:focus,.mini input:focus{border-color:var(--acc)}
 #q{min-height:120px}
 .qbar{display:flex;align-items:center;gap:8px}
-.ib{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:#0a1020;font-size:19px;cursor:pointer;flex:none}
+.ib{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:#F7F8FC;font-size:19px;cursor:pointer;flex:none}
 .qfile{font-size:13px;color:var(--acc);flex:1}
 .ib.qr{font-size:22px;font-weight:900;color:var(--txt)}
-.go{margin-left:auto;font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:0 26px;height:48px;background:var(--acc);color:#03140f;cursor:pointer}
+.go{margin-left:auto;font:inherit;font-weight:900;font-size:16px;border:0;border-radius:14px;padding:0 26px;height:48px;background:var(--acc);color:#FFFFFF;cursor:pointer}
 .go.wide{margin:0;width:100%}
 .go:active{transform:scale(.98)}
 .drop2{display:flex;align-items:center;justify-content:center;min-height:64px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mut);cursor:pointer;font-weight:700;padding:10px}
@@ -462,7 +462,7 @@ details.more{margin-top:12px}
 details.more>summary{cursor:pointer;list-style:none;text-align:center;color:var(--mut);font-weight:700;padding:12px;border:1px solid var(--line);border-radius:14px}
 details.more>summary::-webkit-details-marker{display:none}
 details.more[open]>summary{margin-bottom:12px}
-.mtag{margin-left:8px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;background:#13203a;color:var(--acc2)}
+.mtag{margin-left:8px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:8px;background:#E9ECFF;color:var(--acc2)}
 .sig li .w{min-width:22px;text-align:center}
 .gauge-card .srcline{font-size:12px}
 body.apppay .wrap{display:block!important}
@@ -470,60 +470,274 @@ body.apppay nav .navr,body.apppay .seg,body.apppay .dock,body.apppay .mfoot,body
 body.apppay .mini{margin-top:8px}
 @media(max-width:520px){.two2,.dl .dl-grid{grid-template-columns:1fr}.mini{margin-top:2vh}}
 .demo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.demo-tag{font-size:11px;font-weight:900;letter-spacing:1px;color:#05070d;background:var(--warn);border-radius:6px;padding:4px 7px}
-.demo-chip{font:inherit;font-size:13px;font-weight:700;color:var(--txt);background:#0b1222;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.demo-tag{font-size:11px;font-weight:900;letter-spacing:1px;color:#F4F6FB;background:var(--warn);border-radius:6px;padding:4px 7px}
+.demo-chip{font:inherit;font-size:13px;font-weight:700;color:var(--txt);background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
 .demo-chip:active{transform:scale(.97)}
+/* ===== v3.1 — Figma дизайны (ашық тақырып) ===== */
+body{background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+body::before{background:none}
+.bg-anim{opacity:1!important}
+.bg-anim i:nth-child(1){background:radial-gradient(circle,rgba(41,56,215,.16) 0,rgba(41,56,215,.05) 40%,transparent 70%)}
+.bg-anim i:nth-child(2){background:radial-gradient(circle,rgba(109,120,242,.18) 0,rgba(109,120,242,.06) 40%,transparent 70%)}
+.bg-anim i:nth-child(3){background:radial-gradient(circle,rgba(25,34,116,.10) 0,rgba(25,34,116,.03) 40%,transparent 70%)}
+.bg-anim i:nth-child(4){background:radial-gradient(circle,rgba(17,132,95,.10) 0,transparent 60%)}
+.wrap{max-width:560px;padding:16px 20px 110px}
+svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tb{display:flex;align-items:center;justify-content:space-between;margin:2px 0 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px;color:var(--txt)}
+.bmark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--acc)}
+.bmark svg{stroke:none}
+.langs{display:flex;gap:2px;background:#E9ECF4;border:0;border-radius:12px;padding:3px}
+.langs button{font:inherit;font-size:12px;font-weight:800;border:0;background:none;color:#5E6577;padding:7px 10px;border-radius:9px;cursor:pointer;min-height:34px}
+.langs button.on{background:#fff;color:var(--acc);box-shadow:0 1px 2px rgba(20,26,51,.08)}
+.scr{display:none}
+.scr.on{display:flex;flex-direction:column;animation:scrIn .28s ease both}
+@keyframes scrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);color:#fff;border-radius:24px;padding:28px 22px 28px 22px;overflow:hidden;min-height:190px}
+.hero::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(159,168,255,.18) 80%,transparent 90%);animation:sweep 9s linear infinite;pointer-events:none}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.hero-t{position:relative;z-index:1;text-align:left}
+.hero h1{text-align:left;font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.6px;max-width:7ch;margin-bottom:18px}
+.hbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--acc);font:inherit;font-weight:800;font-size:16px;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}
+.hero-s{position:relative;z-index:1;display:grid;place-items:center;width:120px;height:120px;flex:none}
+.hero-s svg{stroke:none;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+.ring{position:absolute;border:1px solid rgba(201,206,255,.35);border-radius:50%;animation:pulse 3.6s ease-out infinite}
+.r1{inset:6px}.r2{inset:-6px;animation-delay:1.2s}.r3{inset:-18px;animation-delay:2.4s}
+@keyframes pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sec-h{font-size:18px;font-weight:800;margin:22px 0 10px;letter-spacing:-.2px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;min-height:84px;font:inherit;color:var(--txt);cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s}
+.tile:hover,.rowbtn:hover{box-shadow:0 6px 18px rgba(20,26,51,.06)}
+.tile:active,.rowbtn:active,.pbtn:active,.hbtn:active{transform:scale(.98)}
+.tile b{font-size:16px;font-weight:800}
+.ib2{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--acc)}
+.ib2 svg{width:17px;height:17px}
+.rowbtn{display:flex;align-items:center;gap:14px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;font:inherit;color:var(--txt);cursor:pointer;text-align:left;width:100%}
+.ib3{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);flex:none}
+.ib3 svg{width:20px;height:20px}
+.rt{display:flex;flex-direction:column;flex:1;min-width:0}
+.rt b{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.rt small{font-size:13px;color:var(--mut)}
+.chev{width:20px;height:20px;color:var(--mut)}
+.dev{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px;margin-top:12px}
+.dev svg{width:15px;height:15px}
+.more3{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.more3 button{font:inherit;font-size:13px;font-weight:700;color:var(--acc);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.icobox{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--acc);margin-bottom:14px}
+.icobox svg{width:22px;height:22px}
+.icobox.big{width:58px;height:58px;border-radius:16px;margin:0 auto 14px}
+.icobox.big svg{width:28px;height:28px}
+.icobox.warnb{background:#FFF3DF;color:var(--warn)}
+.icobox.scan svg{animation:scanP 1.4s ease-in-out infinite}
+@keyframes scanP{50%{transform:scale(.88)}}
+.h1{text-align:left;font-size:32px;line-height:1.1;font-weight:800;letter-spacing:-.7px;margin-bottom:18px}
+.lbl{display:block;font-size:14px;color:var(--mut);font-weight:600;margin:4px 0 8px}
+.field{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 16px;min-height:58px;margin-bottom:14px;transition:border-color .15s,box-shadow .15s}
+.field:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgba(41,56,215,.12)}
+.field svg{width:20px;height:20px;color:var(--acc);flex:none}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;color:var(--txt);padding:16px 0}
+.field.ta{display:block;width:100%;padding:14px 16px;font:inherit;font-size:16px;color:var(--txt);outline:0;resize:vertical;min-height:110px}
+.ferr{color:var(--bad);font-size:13.5px;font-weight:600;margin:-6px 0 12px}
+.chipbs{display:flex;gap:8px;flex-wrap:wrap}
+.chipb{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;color:var(--acc);cursor:pointer}
+.chipb svg{width:18px;height:18px}
+.foot{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(41,56,215,.22)}
+.pbtn svg{stroke:#fff}
+.sbtn{width:100%;min-height:56px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--acc);font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.foot .dev{justify-content:flex-start;margin-top:2px}
+.dropz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;border:1.5px dashed #CDD2E0;border-radius:20px;background:#fff;cursor:pointer;text-align:center;padding:18px}
+.dropz.sm{min-height:110px;margin:8px 0 14px}
+.dropz .up{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--acc);margin-bottom:6px}
+.dropz .up svg{width:22px;height:22px}
+.dropz b{font-size:17px}.dropz small{color:var(--mut);font-size:13px}
+.pmore{margin-top:14px}
+.pmore>summary{list-style:none;cursor:pointer;color:var(--acc);font-weight:700;font-size:15px}
+.pmore>summary::-webkit-details-marker{display:none}
+.ccard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 20px;text-align:center}
+.ccard h2{display:block;text-align:center;font-size:26px;font-weight:800;letter-spacing:-.4px}
+.mutd{color:var(--mut);font-size:15px;margin:6px 0 16px}
+.prog{height:6px;border-radius:9px;background:#E9ECF4;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .4s ease}
+.tline{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px;font-weight:600;margin-bottom:12px;min-width:0}
+.tline svg{width:18px;height:18px;color:var(--acc);flex:none}
+#rTarget{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.aibadge{font-style:normal;font-size:12px;font-weight:800;color:var(--acc);background:var(--soft);border-radius:8px;padding:4px 8px;flex:none}
+.rcard{border-radius:24px;padding:20px 16px 18px;text-align:center;background:#E4F4ED;color:#11614B}
+.rcard.v-bad{background:#FCE9EE;color:#A2253D}.rcard.v-warn{background:#FFF3DF;color:#8A5300}.rcard.v-ok{background:#E4F4ED;color:#11614B}
+.rico{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;margin-bottom:6px}
+.rico svg{width:20px;height:20px}
+.rcard h2{display:block;text-align:center;font-size:30px;font-weight:800;letter-spacing:-.5px}
+.rnum{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:2px 0}
+.rnum b{font-size:76px;line-height:1;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.rnum span{font-size:18px;font-weight:700}
+.rcard small{font-size:14px;font-weight:600}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
+.wcard>b{font-size:16px;font-weight:800}
+.wcard ul{list-style:none;margin-top:6px}
+.wcard li{position:relative;padding:3px 0 3px 18px;color:#3A4156;font-size:15px}
+.wcard li::before{content:"-";position:absolute;left:4px;color:var(--mut)}
+.wcard li.ml::before{content:"✦";color:var(--acc);font-size:11px;top:6px}
+.ractions{margin-top:10px}
+.tip{color:var(--mut);font-size:13.5px;text-align:center;margin-top:12px}
+.dcard{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.dcard:first-of-type{margin-top:0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:8px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--mut);padding:9px 0;border-radius:14px;cursor:pointer}
+nav.tabs button svg{width:21px;height:21px}
+nav.tabs button.on{background:var(--soft);color:var(--acc)}
+@media(min-width:700px){nav.tabs{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:300px;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 8px 24px rgba(20,26,51,.08)}.tools{grid-template-columns:repeat(4,1fr)}.hero{padding:34px 30px}.hero h1{font-size:42px}}
+.demo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.demo-tag{font-size:11px;font-weight:900;letter-spacing:1px;color:#fff;background:var(--acc);border-radius:6px;padding:4px 7px}
+.demo-chip{font:inherit;font-size:13px;font-weight:700;color:var(--txt);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.panel{margin-top:0}
+.panel.on{display:block!important}
+body.apppay .wrap{display:block!important}
+body.apppay nav.tabs,body.apppay .more3{display:none!important}
+.hidden{display:none!important}
+.ai-chat{background:#fff!important;color:var(--txt)}
+.ai-chat .ai-head h2,.ai-chat b{color:var(--txt)}
+#sheet .sheet-in{background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
 </head>
 <body>
 <div class="bg-anim" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
-<nav>
-<div class="logo">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="url(#g)" stroke="#3cf2c3" stroke-width="1.2"/><path d="M8.5 12l2.4 2.4L15.8 9.5" stroke="#03140f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="4" y1="2" x2="20" y2="22"><stop stop-color="#3cf2c3"/><stop offset="1" stop-color="#5b8cff"/></linearGradient></defs></svg>
-Cyber<b>Qalqan</b>
-</div>
-<div class="navr">
+<header class="tb">
+<div class="brand"><span class="bmark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12 2.5l7.5 2.8v5.8c0 4.7-3.2 8.8-7.5 10.4-4.3-1.6-7.5-5.7-7.5-10.4V5.3L12 2.5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CyberQalqan</div>
 <span id="aiState" hidden></span>
 <div class="langs" id="langs"><button type="button" data-l="kk">ҚАЗ</button><button type="button" data-l="ru">РУС</button><button type="button" data-l="en">ENG</button></div>
-<a class="dl-nav fam-nav" href="#family" id="navFam" hidden></a>
+</header>
+
+<main class="app" id="appMain">
+<!-- Басты -->
+<section class="scr on" data-s="home">
+<div class="hero">
+<div class="hero-t"><h1 data-i18n="hero">Күмән бар ма?</h1><button type="button" class="hbtn" data-go="link"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="go">Тексеру</span></button></div>
+<div class="hero-s" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+<svg viewBox="0 0 120 130" width="96" height="104"><defs><linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FA8FF"/><stop offset="1" stop-color="#6D78F2"/></linearGradient></defs><path d="M60 6l46 17v35c0 29-20 55-46 66C34 113 14 87 14 58V23L60 6z" fill="url(#hs)" stroke="#C9CEFF" stroke-width="3"/><path d="M60 6l46 17v35c0 29-20 55-46 66z" fill="#fff" opacity=".12"/><path d="M40 63l14 14 27-29" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
 </div>
-</nav>
-<main class="mini" id="mini">
-<div class="seg" role="tablist"><button type="button" class="on" data-mode="check" data-i18n="segCheck">Тексеру</button><button type="button" data-mode="pay" data-i18n="segPay">Аударым</button></div>
+<h3 class="sec-h" data-i18n="tools">Нені тексереміз?</h3>
+<div class="tools">
+<button type="button" class="tile" data-go="link"><span class="ib2"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><b data-i18n="tLink">Сілтеме</b></button>
+<button type="button" class="tile" data-go="sms"><span class="ib2"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg></span><b>SMS</b></button>
+<button type="button" class="tile" data-go="phone"><span class="ib2"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 .5 1.3 4-2.2 1.6a11 11 0 005.7 5.7l1.6-2.2 4 1.3.5 3c-.2 1.4-1.4 2.3-2.8 2.2C10.3 19 5 13.7 4.4 6.3c-.1-1.4.8-2.6 2.2-2.8z"/></svg></span><b data-i18n="tPhone">Телефон</b></button>
+<button type="button" class="tile" data-go="shot"><span class="ib2"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="M5 17l4.5-4.5 3 3 2.5-2.5L20 18"/></svg></span><b data-i18n="tShot">Скриншот</b></button>
+</div>
+<button type="button" class="rowbtn" data-go="pay"><span class="ib3"><svg viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg></span><span class="rt"><b data-i18n="tPay">Аударым</b><small data-i18n="tPaySub">Ақша жібермей тұрып</small></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<p class="dev"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="device">Құрылғыда тексеру</span></p>
+<div class="more3">
+<button type="button" data-open="aiChat" data-i18n="mAi">ИИ кеңесші</button>
+<button type="button" data-open="family" data-i18n="mFam">Отбасы</button>
+<button type="button" data-open="download" data-i18n="mApp">Қосымша</button>
+</div>
 <div class="demo hidden" id="demoBar"></div>
-
-<section class="pane" id="mCheck">
-<textarea id="q" rows="3" maxlength="2000" spellcheck="false" data-i18n-ph="qPh" placeholder="Сілтеме, SMS немесе нөмір"></textarea>
-<div class="qbar">
-<button type="button" class="ib" id="qPaste" data-i18n-title="paste" title="Қою">📋</button>
-<label class="ib" data-i18n-title="shot" title="Скриншот">📷<input type="file" id="qShot" accept="image/*" hidden></label>
-<label class="ib qr" data-i18n-title="qr" title="QR">▦<input type="file" id="qQr" accept="image/*" capture="environment" hidden></label>
-<span class="qfile" id="qFile"></span>
-<button type="button" class="go" id="qGo" data-i18n="go">Тексеру</button>
-</div>
 </section>
 
-<section class="pane hidden" id="mPay">
-<label class="drop2" id="pDrop"><input type="file" id="pShot" accept="image/*" hidden><span id="pShotTxt" data-i18n="pShot">🧾 Чек скриншоты</span></label>
-<textarea id="pSms" rows="2" maxlength="1500" data-i18n-ph="pSmsPh" placeholder="Банк SMS-і"></textarea>
-<div class="two2">
-<input id="pFrom" maxlength="40" autocomplete="off" data-i18n-ph="pFromPh" placeholder="SMS жіберуші">
-<input id="pTo" maxlength="30" inputmode="tel" autocomplete="off" data-i18n-ph="pToPh" placeholder="Алушы: нөмір / карта">
-</div>
-<button type="button" class="go wide" id="pGo" data-i18n="go">Тексеру</button>
-<div class="pres hidden" id="pRes" aria-live="polite"></div>
+<!-- Сілтеме -->
+<section class="scr" data-s="link">
+<span class="icobox"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span>
+<h1 class="h1" data-i18n="hLink">Сілтемені тексеру</h1>
+<label class="lbl" for="fLink" data-i18n="lLinkAddr">Сілтеме мекенжайы</label>
+<div class="field"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg><input id="fLink" inputmode="url" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="example.kz"></div>
+<p class="ferr hidden" id="fLinkErr" data-i18n="badLink">Сілтеме дұрыс емес</p>
+<div class="chipbs"><button type="button" class="chipb" data-paste="fLink"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M9.5 4V3h5v1"/></svg><span data-i18n="paste">Қою</span></button>
+<label class="chipb"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg><span>QR</span><input type="file" id="qQr" accept="image/*" capture="environment" hidden></label></div>
+<div class="foot"><button type="button" class="pbtn" data-run="link" data-i18n="go">Тексеру</button><p class="dev"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="device">Құрылғыда тексеру</span></p></div>
 </section>
 
-<nav class="dock">
-<button type="button" data-open="aiChat"><span>🤖</span><small data-i18n="dAi">ИИ</small></button>
-<button type="button" data-open="family"><span>👪</span><small data-i18n="dFam">Отбасы</small></button>
-<button type="button" data-open="download"><span>📲</span><small data-i18n="dApp">Қосымша</small></button>
-</nav>
+<!-- SMS -->
+<section class="scr" data-s="sms">
+<span class="icobox"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg></span>
+<h1 class="h1" data-i18n="hSms">SMS-ті тексеру</h1>
+<label class="lbl" for="fSms" data-i18n="lSmsText">SMS мәтіні</label>
+<textarea class="field ta" id="fSms" rows="5" maxlength="2000" spellcheck="false"></textarea>
+<label class="lbl" for="fFrom" data-i18n="lFrom">Жіберуші</label>
+<div class="field"><input id="fFrom" maxlength="40" autocomplete="off" placeholder="Kaspi.kz / +7 …"></div>
+<div class="chipbs"><button type="button" class="chipb" data-paste="fSms"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M9.5 4V3h5v1"/></svg><span data-i18n="paste">Қою</span></button></div>
+<div class="foot"><button type="button" class="pbtn" data-run="sms" data-i18n="go">Тексеру</button><p class="dev"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="device">Құрылғыда тексеру</span></p></div>
+</section>
+
+<!-- Телефон -->
+<section class="scr" data-s="phone">
+<span class="icobox"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 .5 1.3 4-2.2 1.6a11 11 0 005.7 5.7l1.6-2.2 4 1.3.5 3c-.2 1.4-1.4 2.3-2.8 2.2C10.3 19 5 13.7 4.4 6.3c-.1-1.4.8-2.6 2.2-2.8z"/></svg></span>
+<h1 class="h1" data-i18n="hPhone">Нөмірді тексеру</h1>
+<label class="lbl" for="fPhone" data-i18n="lPhone">Телефон нөмірі</label>
+<div class="field"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 .5 1.3 4-2.2 1.6a11 11 0 005.7 5.7l1.6-2.2 4 1.3.5 3c-.2 1.4-1.4 2.3-2.8 2.2C10.3 19 5 13.7 4.4 6.3c-.1-1.4.8-2.6 2.2-2.8z"/></svg><input id="fPhone" inputmode="tel" autocomplete="off" maxlength="24" placeholder="+7 700 000 00 00"></div>
+<p class="ferr hidden" id="fPhoneErr" data-i18n="badPhone">Нөмір дұрыс емес</p>
+<div class="foot"><button type="button" class="pbtn" data-run="phone" data-i18n="go">Тексеру</button><p class="dev"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="device">Құрылғыда тексеру</span></p></div>
+</section>
+
+<!-- Скриншот -->
+<section class="scr" data-s="shot">
+<span class="icobox"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="M5 17l4.5-4.5 3 3 2.5-2.5L20 18"/></svg></span>
+<h1 class="h1" data-i18n="hShot">Скриншотты тексеру</h1>
+<label class="dropz" id="shotDrop"><span class="up"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg></span><b id="shotTxt" data-i18n="shotAdd">Скриншот қосыңыз</b><small>PNG, JPG · 10 MB</small><input type="file" id="qShot" accept="image/*" hidden></label>
+<div class="foot"><button type="button" class="pbtn" id="shotPick"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 16V5M7 9l5-5 5 5M5 19h14"/></svg><span data-i18n="pickFile">Файл таңдау</span></button><p class="dev"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="device">Құрылғыда тексеру</span></p></div>
+</section>
+
+<!-- Аударым -->
+<section class="scr" data-s="pay">
+<span class="icobox"><svg viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg></span>
+<h1 class="h1" data-i18n="hPay">Аударымды тексеру</h1>
+<label class="lbl" for="pTo" data-i18n="lTo">Алушы</label>
+<div class="field"><svg viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg><input id="pTo" maxlength="30" inputmode="tel" autocomplete="off" placeholder="+7 7__ ___ __ __"></div>
+<label class="lbl" for="pAmt" data-i18n="lAmt">Сома</label>
+<div class="field"><input id="pAmt" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="0 ₸"></div>
+<p class="dev"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="noSend">Ақша жіберілмейді</span></p>
+<details class="pmore" id="pMore"><summary data-i18n="pMore">＋ Чек немесе SMS қосу</summary>
+<label class="dropz sm" id="pDrop"><span class="up"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg></span><b id="pShotTxt" data-i18n="pShot">Чек скриншоты</b><input type="file" id="pShot" accept="image/*" hidden></label>
+<label class="lbl" for="pSms" data-i18n="pSmsPh">Банк SMS-і</label><textarea class="field ta" id="pSms" rows="3" maxlength="1500"></textarea>
+<label class="lbl" for="pFrom" data-i18n="pFromPh">SMS жіберуші</label><div class="field"><input id="pFrom" maxlength="40" autocomplete="off"></div>
+</details>
+<div class="foot"><button type="button" class="pbtn" data-run="pay" data-i18n="go">Тексеру</button><p class="dev"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="device">Құрылғыда тексеру</span></p></div>
+</section>
+
+<!-- Тексеріліп жатыр -->
+<section class="scr" data-s="checking">
+<div class="ccard"><span class="icobox big scan"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg></span><h2 data-i18n="checking">Тексеріліп жатыр</h2><p class="mutd" id="chkSub" data-i18n="device">Құрылғыда тексеру</p><div class="prog"><i id="chkBar"></i></div></div>
+<div class="foot"><button type="button" class="sbtn" id="chkCancel" data-i18n="cancel">Бас тарту</button></div>
+</section>
+
+<!-- Нәтиже -->
+<section class="scr" data-s="result">
+<div class="tline"><span id="rTargetIco"></span><span id="rTarget"></span><em class="aibadge hidden" id="rAi" data-i18n="aiRes">AI нәтижесі</em></div>
+<div class="rcard" id="rCard"><span class="rico" id="rIco"></span><h2 id="rVerdict"></h2><div class="rnum"><b id="rNum">0</b><span>/ 100</span></div><small data-i18n="risk">Тәуекел ұпайы</small></div>
+<div class="wcard"><b id="rAct"></b><ul id="rList"></ul></div>
+<div class="ractions hidden" id="rFam"><button type="button" class="sbtn" id="rWarn" data-i18n="warnRel">Жақын адамға ескерту</button></div>
+<p class="tip hidden" id="rTip" data-i18n="payTip">Ақшаның түскенін тек өз банк қосымшаңыздан тексеріңіз.</p>
+<div class="foot"><button type="button" class="pbtn" id="rAgain" data-i18n="again">Жаңа тексеру</button><button type="button" class="sbtn" id="rMore" data-i18n="more">Толығырақ</button></div>
+</section>
+
+<!-- Толығырақ -->
+<section class="scr" data-s="details">
+<span class="icobox"><svg viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v5.8c0 4.7-3.2 8.8-7.5 10.4-4.3-1.6-7.5-5.7-7.5-10.4V5.3L12 2.5z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></svg></span>
+<h1 class="h1" data-i18n="more">Толығырақ</h1>
+<div class="dcard"><span class="ib3" id="dIco"></span><span class="rt"><b id="dTarget"></b><small id="dKind"></small></span></div>
+<div class="wcard"><b data-i18n="signs">Анықталған белгілер</b><ul id="dList"></ul></div>
+<div class="dcard"><span class="ib3"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><span class="rt"><b data-i18n="method">Тексеру тәсілі</b><small id="dMethod"></small></span></div>
+<div class="foot"><button type="button" class="pbtn" id="dAi"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span data-i18n="aiCheck">AI арқылы тексеру</span></button><button type="button" class="sbtn" id="dBack" data-i18n="back">Артқа</button></div>
+</section>
+
+<!-- Тексеру мүмкін болмады -->
+<section class="scr" data-s="unavail">
+<div class="ccard"><span class="icobox big warnb"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span><h2 data-i18n="unavail">Тексеру мүмкін болмады</h2><p class="mutd" id="unSub"></p></div>
+<div class="foot"><button type="button" class="pbtn" id="unAgain" data-i18n="again">Жаңа тексеру</button></div>
+</section>
 </main>
-<button id="oneBtn" type="button" hidden></button><button id="openBtn" type="button" hidden></button>
+
+<nav class="tabs" id="tabs">
+<button type="button" class="on" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z"/></svg><span data-i18n="home">Басты</span></button>
+<button type="button" data-tab="pay"><svg viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg><span data-i18n="segPay">Аударым</span></button>
+</nav>
 <div class="cq-stats hidden" id="cqStats" aria-live="polite"></div>
 <div class="card fam-teaser hidden" id="famTeaser"><b></b><p></p><button class="btn btn-big btn-fam" type="button"></button></div>
+<button id="oneBtn" type="button" hidden></button><button id="openBtn" type="button" hidden></button>
+
+
 <section class="ai-chat panel hidden" id="aiChat" aria-label="ИИ-кеңесші">
 <div class="aic-head"><div class="aic-av">🤖</div><div><b>ИИ-кеңесші</b><small id="aicState">Алаяқтық туралы кез келген сұрақ — жазып не айтып сұраңыз</small></div><button type="button" class="aic-spk" id="aicSpk" aria-pressed="true" title="Жауапты дауыстап оқу">🔊</button></div>
 <div class="aic-chips" id="aicChips">
@@ -704,10 +918,24 @@ const LG=(()=>{ let l=null; try{ l=localStorage.getItem("cq_lang"); }catch(e){} 
 window.CQ_LANG=LG; document.documentElement.lang=LG;
 const L=(kk,ru,en)=>LG==="ru"?ru:LG==="en"?en:kk;
 const I18N={
+ hero:["Күмән бар ма?","Есть сомнения?","Not sure?"], tools:["Нені тексереміз?","Что проверим?","What to check?"],
+ tLink:["Сілтеме","Ссылка","Link"], tPhone:["Телефон","Телефон","Phone"], tShot:["Скриншот","Скриншот","Screenshot"], tPay:["Аударым","Перевод","Transfer"],
+ tPaySub:["Ақша жібермей тұрып","Перед отправкой денег","Before sending money"], device:["Құрылғыда тексеру","Проверка на устройстве","Checked on your device"],
+ mAi:["ИИ кеңесші","ИИ-помощник","AI assistant"], mFam:["Отбасы","Семья","Family"], mApp:["Қосымша","Приложение","App"],
+ hLink:["Сілтемені тексеру","Проверка ссылки","Check a link"], lLinkAddr:["Сілтеме мекенжайы","Адрес ссылки","Link address"], badLink:["Сілтеме дұрыс емес","Неверная ссылка","Invalid link"],
+ hSms:["SMS-ті тексеру","Проверка SMS","Check an SMS"], lSmsText:["SMS мәтіні","Текст SMS","SMS text"], lFrom:["Жіберуші","Отправитель","Sender"],
+ hPhone:["Нөмірді тексеру","Проверка номера","Check a number"], lPhone:["Телефон нөмірі","Номер телефона","Phone number"], badPhone:["Нөмір дұрыс емес","Неверный номер","Invalid number"],
+ hShot:["Скриншотты тексеру","Проверка скриншота","Check a screenshot"], shotAdd:["Скриншот қосыңыз","Добавьте скриншот","Add a screenshot"], pickFile:["Файл таңдау","Выбрать файл","Choose file"],
+ hPay:["Аударымды тексеру","Проверка перевода","Check a transfer"], lTo:["Алушы","Получатель","Recipient"], lAmt:["Сома","Сумма","Amount"], noSend:["Ақша жіберілмейді","Деньги не отправляются","No money is sent"],
+ pMore:["＋ Чек немесе SMS қосу","＋ Добавить чек или SMS","＋ Add a receipt or SMS"], checking:["Тексеріліп жатыр","Проверяем","Checking"], cancel:["Бас тарту","Отмена","Cancel"],
+ aiRes:["AI нәтижесі","Результат ИИ","AI result"], risk:["Тәуекел ұпайы","Оценка риска","Risk score"], warnRel:["Жақын адамға ескерту","Предупредить близкого","Warn a relative"],
+ payTip:["Ақшаның түскенін тек өз банк қосымшаңыздан тексеріңіз.","Проверяйте поступление только в своём банковском приложении.","Confirm incoming money only in your own bank app."],
+ again:["Жаңа тексеру","Новая проверка","New check"], signs:["Анықталған белгілер","Найденные признаки","Signs found"], method:["Тексеру тәсілі","Способ проверки","Check method"],
+ aiCheck:["AI арқылы тексеру","Проверить через ИИ","Check with AI"], back:["Артқа","Назад","Back"], unavail:["Тексеру мүмкін болмады","Проверка не удалась","Check unavailable"], home:["Басты","Главная","Home"],
  segCheck:["Тексеру","Проверка","Check"], segPay:["Аударым","Перевод","Transfer"],
  qPh:["Сілтеме, SMS немесе нөмір","Ссылка, SMS или номер","Link, SMS or phone number"],
  go:["Тексеру","Проверить","Check"], paste:["Қою","Вставить","Paste"], shot:["Скриншот","Скриншот","Screenshot"],
- pShot:["🧾 Чек скриншоты","🧾 Скриншот чека","🧾 Receipt screenshot"],
+ pShot:["Чек скриншоты","Скриншот чека","Receipt screenshot"],
  pSmsPh:["Банк SMS-і","SMS от банка","Bank SMS"], pFromPh:["SMS жіберуші","Отправитель SMS","SMS sender"],
  pToPh:["Алушы: нөмір / карта","Получатель: номер / карта","Recipient: phone / card"],
  dAi:["ИИ","ИИ","AI"], dFam:["Отбасы","Семья","Family"], dApp:["Қосымша","Приложение","App"],
@@ -1186,6 +1414,7 @@ if(trust.facts&&trust.facts.listed) p=Math.max(p,97);
 else if(trust.score<50) p=Math.min(99,Math.round(p+(50-trust.score)*0.6));
 else if(trust.score>=70 && p<40) p=Math.max(2,p-10);
 }
+if(window.cqOnResult) try{ window.cqOnResult(r,p,aiScore,trust); }catch(e){}
 $("result").style.display="block";
 setGauge(p);
 const [vt,vc]=verdictOf(p); const v=$("verdict"); v.textContent=vt; v.className="verdict "+vc;
@@ -1213,7 +1442,7 @@ oa.textContent = p>=40 ? L("⚠️ Бәрібір ашу","⚠️ Всё рав�
 oa.style.color = p>=40 ? "var(--bad)" : "var(--txt)"; oa.dataset.risky = p>=40 ? "1" : "";
 famOnResult(p,r); intelOnResult(p,r,trust);
 const alKey=r.url||(r.apkName?"apk:"+r.apkName:"");
-if(p>=60 && alKey && lastAlarm!==alKey){ lastAlarm=alKey; showAlarm(p,r); }
+if(p>=60 && alKey && lastAlarm!==alKey && document.body.classList.contains("app")){ lastAlarm=alKey; showAlarm(p,r); }
 const bd=$("badge"); bd.textContent=p+"%"; bd.style.background=p>=70?"var(--bad)":p>=40?"var(--warn)":"var(--ok)"; bd.classList.remove("hidden");
 }
 function showSteps(i){ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",+t.dataset.t===i)); const s=$("steps"); s.replaceChildren(); for(const x of STEPS[i]) s.append(el("li",null,x)); }
@@ -1452,41 +1681,8 @@ try{ const q=new URLSearchParams(location.search); const t=[q.get("url"),q.get("
 if(t){ const u=extractUrl(t)||""; setTimeout(()=>window.cqCheck(u,q.get("text")||"",""),300); history.replaceState(null,"",location.pathname); } }catch(e){}
 })();
 /* ---------- Mobile app bridge ---------- */
-/* ---------- Минималистік басты бет ---------- */
-applyI18n();
-document.querySelectorAll("#langs button").forEach(b=>{ b.classList.toggle("on",b.dataset.l===LG); b.addEventListener("click",()=>{ if(b.dataset.l===LG) return; try{ localStorage.setItem("cq_lang",b.dataset.l); }catch(e){} location.reload(); }); });
-function setMode(m){ document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m)); $("mCheck").classList.toggle("hidden",m!=="check"); $("mPay").classList.toggle("hidden",m!=="pay"); }
-document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-document.querySelectorAll(".dock button").forEach(b=>b.addEventListener("click",()=>{
- const id=b.dataset.open;
- if(id==="family"){ sheet.classList.add("ro"); if(window.cqOpenFamily) window.cqOpenFamily(); return; }
- const pn=$(id); const show=pn.classList.contains("hidden");
- document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden")); pn.classList.toggle("hidden",!show);
- if(show) setTimeout(()=>pn.scrollIntoView({behavior:"smooth",block:"start"}),50);
-}));
-let qShotFile=null;
-$("qShot").addEventListener("change",e=>{ const f=e.target.files&&e.target.files[0]; if(!f||!/^image\//.test(f.type)||f.size>8e6){ qShotFile=null; $("qFile").textContent=""; return; } qShotFile=f; $("qFile").textContent="📷 ✓"; });
-$("qPaste").addEventListener("click",()=>readClip().then(t=>{ if(t){ $("q").value=String(t).slice(0,2000); $("q").focus(); } }));
 const onlyDigits=s=>String(s||"").replace(/\D/g,"");
 const bestUrl=t=>{ const m=String(t||"").match(/https?:\/\/[^\s"'<>«»]+/i); return (m?m[0].replace(/[.,;:!?)]+$/,""):extractUrl(t))||""; };
-function classify(t){
- t=t.trim(); const d=onlyDigits(t);
- if(/^[\d\s+()\-]{10,20}$/.test(t) && d.length>=10 && d.length<=12) return {phone:t};
- if(/^[\d\s\-]{16,23}$/.test(t) && d.length>=16 && d.length<=19) return {card:t};
- if(!/\s/.test(t) && extractUrl(t)===t) return {url:t};
- return {sms:t};
-}
-$("qGo").addEventListener("click",()=>{
- const t=$("q").value; if(!t.trim() && !qShotFile){ $("q").focus(); return; }
- const o=classify(t);
- if(o.phone||o.card){ setMode("pay"); $("pTo").value=t.trim(); runPay(); return; }
- $("url").value=o.url||(o.sms?bestUrl(o.sms):""); $("sms").value=o.sms||""; $("sender").value="";
- shotBlob=qShotFile||null; lastCall=0;
- sheet.classList.add("ro"); openSheet(false); setTimeout(check,120);
-});
-$("q").addEventListener("keydown",e=>{ if(e.key==="Enter" && (e.ctrlKey||e.metaKey)) $("qGo").click(); });
-
-/* ---------- Аударымды тексеру: чек, банк SMS-і, алушы ---------- */
 const BANKRX={kaspi:/kaspi|каспи/i,halyk:/halyk|халык|халық|homebank/i,freedom:/freedom|фридом|ffin/i,bcc:/\bbcc\b|centercredit|центркредит/i,forte:/forte|форте/i,jusan:/jusan|жусан/i};
 const BANKSND={kaspi:/^kaspi(\.kz)?$/i,halyk:/^(halyk|halyk ?bank|halykbank|homebank)$/i,freedom:/^(freedom|freedom ?bank|ffin|freedom ?finance|bankffin)$/i,bcc:/^(bcc|bcc\.kz|bank ?centercredit)$/i,forte:/^forte ?(bank)?$/i,jusan:/^jusan ?(bank)?$/i};
 const BANKN={kaspi:"Kaspi",halyk:"Halyk",freedom:"Freedom",bcc:"BCC",forte:"Forte",jusan:"Jusan"};
@@ -1498,21 +1694,6 @@ function normPhoneKZ(t){ let d=onlyDigits(t); if(d.length===11&&d[0]==="8") d="7
 function luhn(d){ let s=0,alt=false; for(let i=d.length-1;i>=0;i--){ let n=+d[i]; if(alt){ n*=2; if(n>9) n-=9; } s+=n; alt=!alt; } return s%10===0; }
 async function imgMeta(f){ try{ const buf=new Uint8Array(await f.slice(0,262144).arrayBuffer()); let s=""; for(let i=0;i<buf.length;i++){ const c=buf[i]; s+=c>=32&&c<127?String.fromCharCode(c):" "; } const m=s.match(EDITORS); return m?m[0]:null; }catch(e){ return null; } }
 async function toJpegDataUrl(f){ const bm=await createImageBitmap(f); const k=Math.min(1,1400/Math.max(bm.width,bm.height)); const c=document.createElement("canvas"); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k); c.getContext("2d").drawImage(bm,0,0,c.width,c.height); return c.toDataURL("image/jpeg",0.85); }
-function payRender(st){
- const box=$("pRes"); box.replaceChildren(); box.classList.remove("hidden");
- const p=Math.max(0,Math.min(99,Math.round(st.score))); const [vt,vc]=verdictOf(p);
- const hd=el("div","pr "+vc); hd.append(el("div","pr-p",p+"%"), el("div","pr-v",vt)); box.append(hd);
- const ul=el("ul","sig"); const list=st.sig.slice().sort((a,b)=>b.w-a.w).slice(0,5);
- if(!list.length) list.push({w:0,txt:L("Белгі табылмады","Признаков нет","No signs found"),lvl:"ok"});
- for(const s of list){ const li=el("li"); li.append(el("span","w w-"+s.lvl,s.lvl==="bad"?"!":s.lvl==="warn"?"•":"✓"), el("span",null,s.txt)); ul.append(li); }
- box.append(ul);
- if(st.pending){ const sp=el("div","ai-status"); sp.append(el("div","spin"), el("span",null,L("ИИ чекті қарап жатыр…","ИИ проверяет чек…","AI is checking the receipt…"))); box.append(sp); }
- box.append(el("p","tip",L("Ақшаның түскенін тек өз банк қосымшаңыздан тексеріңіз.","Проверяйте поступление только в своём банковском приложении.","Confirm incoming money only in your own bank app.")));
- if(st.phoneHash && p>=0){ const rb=el("button","btn btn-ghost rep",L("🚩 Алаяқ нөмірі деп белгілеу","🚩 Отметить номер как мошеннический","🚩 Report as a scam number")); rb.type="button";
-  rb.addEventListener("click",()=>{ rb.disabled=true; reportPhone(st.phoneHash).then(j=>{ toast(j&&j.ok?L("Рақмет! Белгіленді","Спасибо! Отмечено","Thanks! Reported"):L("Сақталмады","Не сохранено","Not saved")); }); });
-  box.append(rb); }
- box.scrollIntoView({behavior:"smooth",block:"nearest"});
-}
 const isApp=()=>document.body.classList.contains("app");
 const intelWait={}; window.cqIntelResult=function(id,j){ const w=intelWait[id]; if(w){ delete intelWait[id]; w(j); } };
 function intelPhone(hash){
@@ -1530,10 +1711,180 @@ function reportPhone(hash){
  if(isApp()){ try{ CQApp.intelReport("phone_sha256",hash); return Promise.resolve({ok:true}); }catch(e){ return Promise.resolve(null); } }
  return fetch("/api/intel",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"report",kind:"phone_sha256",value:hash,category:"transfer_scam",score:85,source:"user"})}).then(r=>r.json()).catch(()=>null);
 }
+/* ---------- QR-кодты тексеру: суреттен/камерадан QR оқып, ішіндегі сілтемені тексереді ---------- */
+let jsqrP=null;
+function loadJsQR(){ if(window.jsQR) return Promise.resolve(window.jsQR); if(jsqrP) return jsqrP;
+ jsqrP=new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="vendor/jsQR.js"; sc.onload=()=>res(window.jsQR); sc.onerror=()=>{ jsqrP=null; rej(); }; document.head.appendChild(sc); }); return jsqrP; }
+async function decodeQR(file){
+ try{
+  const bm=await createImageBitmap(file);
+  if("BarcodeDetector" in window){ try{ const bd=new BarcodeDetector({formats:["qr_code"]}); const r=await bd.detect(bm); if(r&&r[0]&&r[0].rawValue) return r[0].rawValue; }catch(e){} }
+  const k=Math.min(1,1200/Math.max(bm.width,bm.height)); const c=document.createElement("canvas"); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k);
+  const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(bm,0,0,c.width,c.height); const d=x.getImageData(0,0,c.width,c.height);
+  const J=await loadJsQR(); const q=J&&J(d.data,c.width,c.height,{inversionAttempts:"attemptBoth"}); return q&&q.data?q.data:null;
+ }catch(e){ return null; }
+}
+/* ---------- v3.1 интерфейсі (Figma дизайны бойынша) ---------- */
+applyI18n();
+document.querySelectorAll("#langs button").forEach(b=>{ b.classList.toggle("on",b.dataset.l===LG); b.addEventListener("click",()=>{ if(b.dataset.l===LG) return; try{ localStorage.setItem("cq_lang",b.dataset.l); }catch(e){} location.reload(); }); });
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SCR=[...document.querySelectorAll(".scr")];
+let cur="home";
+function go(s){
+ cur=s; SCR.forEach(x=>x.classList.toggle("on",x.dataset.s===s));
+ document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden"));
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===(["pay"].includes(s)||(s==="result"&&R.kind==="pay")?"pay":"home")));
+ try{ window.scrollTo({top:0,behavior:"instant"}); }catch(e){ window.scrollTo(0,0); }
+}
+function openPanel(id){ SCR.forEach(x=>x.classList.remove("on")); document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden")); $(id).classList.remove("hidden"); cur="panel"; window.scrollTo(0,0); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b){ e.preventDefault(); go(b.dataset.go); } });
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{ chkToken++; go(b.dataset.tab); }));
+document.querySelectorAll(".more3 button").forEach(b=>b.addEventListener("click",()=>{ const id=b.dataset.open;
+ if(id==="family"){ if(window.cqOpenFamily) window.cqOpenFamily(); return; } openPanel(id); }));
+document.querySelectorAll("[data-paste]").forEach(b=>b.addEventListener("click",()=>readClip().then(t=>{ if(t){ const f=$(b.dataset.paste); f.value=String(t).slice(0,2000); f.focus(); } })));
+const ICO={link:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>',
+ sms:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg>',
+ phone:'<svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 .5 1.3 4-2.2 1.6a11 11 0 005.7 5.7l1.6-2.2 4 1.3.5 3c-.2 1.4-1.4 2.3-2.8 2.2C10.3 19 5 13.7 4.4 6.3c-.1-1.4.8-2.6 2.2-2.8z"/></svg>',
+ pay:'<svg viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3"/></svg>',
+ shot:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="9.5" r="1.6"/><path d="M5 17l4.5-4.5 3 3 2.5-2.5L20 18"/></svg>',
+ bad:'<svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.4c0 4.4-3 8.2-7 9.7-4-1.5-7-5.3-7-9.7V5.6z"/><path d="M12 8v4.5M12 15.5v.5"/></svg>',
+ warn:'<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>',
+ ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.2l2.5 2.5 4.9-5.2"/></svg>'};
+/* Нәтиже моделі */
+const R={kind:"link",target:"",p:0,sig:[],ai:false,pending:false,phoneHash:null};
+let chkToken=0, chkTimer=null;
+function startChecking(kind){
+ R.kind=kind; go("checking"); const bar=$("chkBar"); bar.style.width="8%"; let w=8; clearInterval(chkTimer);
+ chkTimer=setInterval(()=>{ w=Math.min(92,w+(92-w)*0.12); bar.style.width=w+"%"; },160);
+}
+$("chkCancel").addEventListener("click",()=>{ chkToken++; payRun++; clearInterval(chkTimer); go(R.kind==="pay"?"pay":R.kind); });
+function actTitle(kind,p){
+ if(p>=70) return kind==="pay"?L("Ақша жібермеңіз","Не отправляйте деньги","Don't send money"):kind==="phone"?L("Нөмірге сенбеңіз","Не доверяйте номеру","Don't trust this number"):kind==="sms"?L("Хабарламаға сенбеңіз","Не верьте сообщению","Don't trust this message"):L("Сілтемені ашпаңыз","Не открывайте ссылку","Don't open the link");
+ if(p>=20) return L("Абай болыңыз","Будьте осторожны","Be careful");
+ return L("Сақ болыңыз","Будьте внимательны","Stay alert");
+}
+function shortSig(list,p){
+ let s=list.slice().sort((a,b)=>b.w-a.w).filter(x=>x.w>0||x.ml);
+ if(p>=20) s=s.filter(x=>x.w>0||(x.ml&&x.lvl!=="ok"));
+ return s;
+}
+function showResult(){
+ clearInterval(chkTimer); $("chkBar").style.width="100%";
+ const p=Math.max(0,Math.min(99,Math.round(R.p))); const [vt,vc]=verdictOf(p);
+ $("rTargetIco").innerHTML=ICO[R.kind]||ICO.link; $("rTarget").textContent=R.target||"—";
+ $("rAi").classList.toggle("hidden",!R.ai);
+ const c=$("rCard"); c.className="rcard "+vc; $("rIco").innerHTML=vc==="v-bad"?ICO.bad:vc==="v-warn"?ICO.warn:ICO.ok; $("rVerdict").textContent=vt;
+ const n=$("rNum"), from=+n.dataset.v||0; n.dataset.v=p; const t0=performance.now();
+ const step=t=>{ const k=Math.min(1,(t-t0)/600), v=Math.round(from+(p-from)*(1-Math.pow(1-k,3))); n.textContent=String(v).padStart(2,"0"); if(k<1) requestAnimationFrame(step); };
+ requestAnimationFrame(step);
+ $("rAct").textContent=actTitle(R.kind,p);
+ const ul=$("rList"); ul.replaceChildren(); const ss=shortSig(R.sig,p).slice(0,3);
+ if(!ss.length) ul.append(el("li",null,L("Белгілі қауіп табылмады","Известных угроз не найдено","No known threats found")));
+ for(const x of ss) ul.append(el("li",x.ml?"ml":null,x.txt));
+ if(R.pending){ const li=el("li","ml",R.kind==="pay"?L("ИИ чекті қарап жатыр…","ИИ проверяет чек…","AI is checking the receipt…"):L("ИИ тексеріп жатыр…","ИИ проверяет…","AI is checking…")); ul.append(li); }
+ // Қосымша әрекет: туысқа ескерту / нөмірді белгілеу
+ const fa=$("rFam"); fa.replaceChildren(); fa.classList.add("hidden");
+ if(R.phoneHash && p>=20){ const b=el("button","sbtn",L("🚩 Алаяқ нөмірі деп белгілеу","🚩 Отметить номер как мошеннический","🚩 Report as a scam number")); b.type="button";
+  b.addEventListener("click",()=>{ b.disabled=true; reportPhone(R.phoneHash).then(j=>toast(j&&j.ok?L("Рақмет! Белгіленді","Спасибо! Отмечено","Thanks! Reported"):L("Сақталмады","Не сохранено","Not saved"))); }); fa.append(b); fa.classList.remove("hidden"); }
+ else if((R.kind==="link"||R.kind==="sms"||R.kind==="shot") && p>=40 && $("thFam")){ const b=el("button","sbtn",L("👨‍👩‍👧 Жақын адамға ескерту","👨‍👩‍👧 Предупредить близкого","👨‍👩‍👧 Warn a relative")); b.type="button"; b.addEventListener("click",()=>$("thFam").click()); fa.append(b); fa.classList.remove("hidden"); }
+ $("rTip").classList.toggle("hidden",R.kind!=="pay");
+ // Толығырақ
+ $("dIco").innerHTML=ICO[R.kind]||ICO.link; $("dTarget").textContent=R.target||"—";
+ $("dKind").textContent={link:L("Сілтеме","Ссылка","Link"),sms:"SMS",phone:L("Телефон","Телефон","Phone"),shot:L("Скриншот","Скриншот","Screenshot"),pay:L("Аударым","Перевод","Transfer")}[R.kind]||"";
+ const dl=$("dList"); dl.replaceChildren(); const all=shortSig(R.sig,0).slice(0,10);
+ if(!all.length) dl.append(el("li",null,L("Белгілі қауіп табылмады","Известных угроз не найдено","No known threats found")));
+ for(const x of all) dl.append(el("li",x.ml?"ml":null,x.txt));
+ $("dMethod").textContent=R.ai?L("Офлайн + AI","Офлайн + ИИ","Offline + AI"):L("Офлайн","Офлайн","Offline");
+ const canAi=(R.kind==="link"||R.kind==="sms") && !R.ai && (aiServer||!!sample||!!(window.CQApp&&CQApp.ai));
+ $("dAi").classList.toggle("hidden",!canAi);
+ if(cur!=="result" && cur!=="details") go("result");
+}
+$("rAgain").addEventListener("click",()=>{ go(R.kind==="pay"?"pay":R.kind); });
+$("rMore").addEventListener("click",()=>go("details"));
+$("dBack").addEventListener("click",()=>go("result"));
+$("unAgain").addEventListener("click",()=>go(R.kind==="shot"?"shot":"home"));
+$("dAi").addEventListener("click",async()=>{
+ if(!curR) return; const b=$("dAi"); b.disabled=true; const tk=chkToken;
+ const ai=await runAI(curR); b.disabled=false; if(tk!==chkToken) return;
+ if(ai){ curAi=ai.risk; render(curR,ai.risk,curTrust); go("result"); } else toast(L("ИИ қазір қолжетімсіз","ИИ сейчас недоступен","AI is unavailable right now"));
+});
+/* Қозғалтқыштан нәтиже келгенде (render ішінен шақырылады) */
+window.cqOnResult=function(r,p,aiScore){
+ if(!window.__cqWant || r!==curR && !(curR && r===curR)) {}
+ if(!window.__cqWant || window.__cqWant.tk!==chkToken) return;
+ const w=window.__cqWant;
+ if(w.kind==="shot" && !r.host && !r.sms && aiScore==null) return;  // скриншот: ИИ күтеміз
+ R.kind=w.kind; R.target=w.kind==="sms"?(r.host||String(r.sms||"").slice(0,60)):(r.host?(r.url||r.host).replace(/^https?:\/\//,""):w.target);
+ R.p=p; R.sig=r.sig; R.ai=aiScore!=null; R.pending=false; R.phoneHash=null;
+ showResult();
+};
+async function runEngine(kind,url,sms,sender,shot){
+ const tk=++chkToken; window.__cqWant={tk,kind,target:url||String(sms||"").slice(0,60)};
+ startChecking(kind);
+ $("url").value=url||""; $("sms").value=sms||""; $("sender").value=sender||""; shotBlob=shot||null; lastCall=0; busy=false;
+ await check();
+ if(tk!==chkToken) return;
+ if(cur==="checking"){
+  clearInterval(chkTimer);
+  $("unSub").textContent=kind==="shot"?L("Скриншоттан сілтеме не QR табылмады.","На скриншоте не найдено ссылки или QR.","No link or QR code found in the screenshot."):L("Қайталап көріңіз.","Попробуйте ещё раз.","Please try again.");
+  R.kind=kind; go("unavail");
+ }
+}
+const looksUrl=t=>/^(https?:\/\/)?([a-z0-9-]+\.)+[a-zа-яәіңғүұқөһ0-9-]{2,}(:\d+)?(\/\S*)?$/i.test(t)||/^(https?:\/\/)?\d{1,3}(\.\d{1,3}){3}/.test(t);
+document.querySelectorAll("[data-run]").forEach(b=>b.addEventListener("click",()=>{
+ const k=b.dataset.run;
+ if(k==="link"){ const v=$("fLink").value.trim(); const ok=v && looksUrl(v.split(/\s+/)[0]); $("fLinkErr").classList.toggle("hidden",!!ok); if(!ok){ $("fLink").focus(); return; } runEngine("link",v.split(/\s+/)[0],"",""); }
+ else if(k==="sms"){ const v=$("fSms").value.trim(); if(!v){ $("fSms").focus(); return; } runEngine("sms",bestUrl(v),v,$("fFrom").value.trim()); }
+ else if(k==="phone") runPhone();
+ else if(k==="pay"){ if(!$("pTo").value.trim() && !$("pSms").value.trim() && !pShotFile){ $("pTo").focus(); return; } runPay(); }
+}));
+$("fLink").addEventListener("keydown",e=>{ if(e.key==="Enter") document.querySelector('[data-run="link"]').click(); });
+$("fLink").addEventListener("input",()=>$("fLinkErr").classList.add("hidden"));
+$("fPhone").addEventListener("keydown",e=>{ if(e.key==="Enter") runPhone(); });
+/* Телефон нөмірі */
+async function runPhone(){
+ const raw=$("fPhone").value.trim(); const d=normPhoneKZ(raw);
+ $("fPhoneErr").classList.toggle("hidden",!!d); if(!d){ $("fPhone").focus(); return; }
+ const tk=++chkToken; window.__cqWant=null; startChecking("phone"); await sleep(700); if(tk!==chkToken) return;
+ const sig=[]; let p=4; const add=(w,txt,lvl)=>{ p+=w; sig.push({w,txt,lvl:lvl||(w>=25?"bad":w>0?"warn":"ok")}); };
+ if(/^79/.test(d)) add(30,L("Ресей нөмірі (+7 9…)","Номер РФ (+7 9…)","Russian number (+7 9…)"));
+ else if(!/^7[67]/.test(d)) add(38,L("Шетел нөмірі (+","Иностранный номер (+","Foreign number (+")+d.slice(0,3)+"…)","bad");
+ const fmt=/^7\d{10}$/.test(d)?"+"+d.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/,"$1 $2 $3 $4 $5"):raw;
+ R.kind="phone"; R.target=fmt; R.sig=sig; R.ai=false; R.pending=false; R.p=p; R.phoneHash=null;
+ if(isApp()||trustAvailable()){ R.phoneHash=await sha256hex("cq1:"+d); const j=await intelPhone(R.phoneHash); if(tk!==chkToken) return;
+  if(j&&j.ok&&j.reports>0){ add(Math.min(45+j.reports*15,90),L("Алаяқ ретінде белгіленген: ","Отмечен как мошенник: ","Reported as scam: ")+j.reports+"×","bad"); }
+  else if(j&&j.ok) sig.push({w:0,txt:L("Базада шағым жоқ","Жалоб в базе нет","No reports in the database"),lvl:"ok"}); }
+ R.p=p; showResult();
+}
+/* Скриншот: алдымен QR, болмаса ИИ оқиды */
+$("shotPick").addEventListener("click",()=>$("qShot").click());
+$("qShot").addEventListener("change",async e=>{
+ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
+ if(!/^image\//.test(f.type)||f.size>10e6){ toast(L("Тек сурет (10 МБ дейін)","Только изображение (до 10 МБ)","Images only (up to 10 MB)")); return; }
+ $("shotTxt").textContent="✓ "+f.name.slice(0,28);
+ const tk=++chkToken; window.__cqWant=null; startChecking("shot");
+ const q=await decodeQR(f); if(tk!==chkToken) return;
+ if(q){ const u=bestUrl(q)||(looksUrl(q.trim())?q.trim():""); return runEngine(u?"link":"sms",u,u?"":q,""); }
+ if(!(aiServer||sample||(window.CQApp&&CQApp.ai))){ clearInterval(chkTimer); $("unSub").textContent=L("Скриншоттан сілтеме не QR табылмады.","На скриншоте не найдено ссылки или QR.","No link or QR code found in the screenshot."); R.kind="shot"; go("unavail"); return; }
+ runEngine("shot","","","",f);
+});
+/* QR: сілтеме экранында */
+$("qQr").addEventListener("change",async e=>{
+ const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
+ const t=await decodeQR(f);
+ if(!t){ toast(L("QR-код табылмады","QR-код не найден","No QR code found")); return; }
+ const u=bestUrl(t)||(looksUrl(t.trim())?t.trim():"");
+ if(u){ $("fLink").value=u; runEngine("link",u,"",""); } else { go("sms"); $("fSms").value=t; runEngine("sms","",t,""); }
+});
+/* Аударым нәтижесі */
+function payShow(st){ R.kind="pay"; R.target=st.to||(pShotFile?L("Чек","Чек","Receipt"):"—"); R.p=st.score; R.sig=st.sig; R.ai=st.sig.some(x=>/^GPT/.test(x.txt)); R.pending=st.pending; R.phoneHash=st.phoneHash; showResult(); }
+
 async function runPay(){
- const id=++payRun; const sms=$("pSms").value.trim(), from=$("pFrom").value.trim(), to=$("pTo").value.trim();
+ const id=++payRun; const sms=$("pSms").value.trim(), from=$("pFrom").value.trim(), to=$("pTo").value.trim(), amt=+onlyDigits($("pAmt").value)||0;
  if(!sms && !from && !to && !pShotFile){ toast(L("Чек, SMS немесе нөмір қосыңыз","Добавьте чек, SMS или номер","Add a receipt, SMS or number")); return; }
- const st={score:0,sig:[],pending:false,phoneHash:null}; let own=0;
+ const st={score:0,sig:[],pending:false,phoneHash:null,to,id}; let own=0;
+ startChecking("pay");
+ await sleep(650); if(id!==payRun) return;
  const add=(w,txt,lvl)=>{ own+=w; st.sig.push({w,txt,lvl:lvl||(w>=25?"bad":w>0?"warn":"ok")}); };
  const all=(sms+" "+from).toLowerCase();
  const bank=Object.keys(BANKRX).find(k=>BANKRX[k].test(all));
@@ -1558,86 +1909,64 @@ async function runPay(){
    if(!phoneD) add(10,L("Нөмір қате","Неверный номер","Invalid number"),"warn");
    else if(/^79/.test(phoneD)) add(18,L("Алушы — Ресей нөмірі","Получатель — номер РФ","Recipient is a Russian number"),"warn");
    else if(!/^7[67]/.test(phoneD)) add(25,L("Алушы — шетел нөмірі","Получатель — иностранный номер","Recipient is a foreign number"),"bad"); } }
+ if(amt>=500000 && to) add(8,L("Үлкен сома","Крупная сумма","Large amount"),"warn");
  // 3) Чек скриншоты — метадерек
  let shotData=null;
  if(pShotFile){ const ed=await imgMeta(pShotFile); if(id!==payRun) return;
   if(ed) add(70,L("Чек өңдеу бағдарламасынан өткен: ","Чек обработан в редакторе: ","Receipt was edited in: ")+ed,"bad");
   if(aiServer){ try{ shotData=await toJpegDataUrl(pShotFile); st.pending=true; }catch(e){} } }
  const combine=()=>{ const b=base?base.score:0; st.score=Math.min(99,Math.max(own,b)+Math.round(Math.min(own,b)*0.3)); };
- combine(); payRender(st);
+ combine(); payShow(st);
  // Қауымдастық базасы (тек хэш)
  if(phoneD && (isApp()||trustAvailable())){
   st.phoneHash=await sha256hex("cq1:"+phoneD); if(id!==payRun) return;
   intelPhone(st.phoneHash).then(j=>{ if(id!==payRun) return;
    if(j&&j.ok&&j.reports>0) add(Math.min(30+j.reports*15,70),L("Алаяқ ретінде белгіленген: ","Отмечен как мошенник: ","Reported as scam: ")+j.reports+"×","bad");
    else if(j&&j.ok) add(0,L("Базада шағым жоқ","Жалоб в базе нет","No reports in the database"),"ok");
-   combine(); payRender(st); }).catch(()=>{});
+   combine(); payShow(st); }).catch(()=>{});
  }
  if(shotData){
   receiptAI({mode:"receipt",image:shotData,lang:LG,note:(sms||"").slice(0,300)}).then(j=>{ if(id!==payRun) return; st.pending=false;
     if(j&&j.ok){ if(!j.is_receipt) add(0,L("Суретте чек табылмады","На фото нет чека","No receipt found in the image"),"ok");
      else { const w=Math.round(j.risk*0.6); add(w,"GPT: "+(j.verdict||j.risk+"%"),j.risk>=60?"bad":j.risk>=30?"warn":"ok"); for(const x of (j.signs||[]).slice(0,3)) st.sig.push({w:Math.round(w/3),txt:x,lvl:j.risk>=60?"warn":"ok"}); } }
-    combine(); payRender(st); }).catch(()=>{ st.pending=false; payRender(st); });
+    combine(); payShow(st); }).catch(()=>{ st.pending=false; payShow(st); });
  }
 }
-$("pGo").addEventListener("click",runPay);
-
 /* ---------- Презентацияға арналған демо режимі: /demo немесе ?demo ---------- */
-const DEMO=/^\/demo\/?$/.test(location.pathname)||/[?&]demo\b/.test(location.search)||location.hash==="#demo";
+const DEMO=!!window.__CQ_LOCAL||/^\/demo\/?$/.test(location.pathname)||/[?&]demo\b/.test(location.search)||location.hash==="#demo";
 if(DEMO && !document.body.classList.contains("app")){
- document.body.classList.add("demo-on");
  const SC=[
-  {i:"🎁",t:L("Kaspi бонус","Бонус Kaspi","Kaspi bonus"),m:"check",q:"Kaspi.kz: Сізге 50 000 ₸ бонус есептелді! 24 сағат ішінде алыңыз: https://kaspi-bonus.xyz/login"},
-  {i:"📦",t:L("eGov APK","eGov APK","eGov APK"),m:"check",q:"eGov: ЭЦҚ мерзімі бітті. Жаңарту үшін қосымшаны орнатыңыз: http://egov-kz.online/eds_update.apk"},
-  {i:"✈️",t:L("Telegram бот","Telegram-бот","Telegram bot"),m:"check",q:"Kaspi қолдау қызметі: картаңыз бұғатталды. Растау кодын ботқа жіберіңіз https://t.me/kaspi_support_bot"},
-  {i:"💬",t:L("WhatsApp тобы","Группа WhatsApp","WhatsApp group"),m:"check",q:"Күніне 300% табыс! Инвестиция тобына қосылыңыз: https://chat.whatsapp.com/Gx7kQ2LmPz9"},
-  {i:"👩",t:L("«Мама, жаңа нөмір»","«Мама, новый номер»","«Mum, new number»"),m:"check",q:"Мама, бұл менің жаңа нөмірім. Шұғыл 20000 теңге салып жібер, кейін түсіндіремін"},
-  {i:"💸",t:L("«Қате аудардым»","«Ошибочно перевёл»","«Sent by mistake»"),m:"pay",sms:"Kaspi: Вам поступил перевод 25 000 ₸. Я ошибочно перевела, верните пожалуйста на номер +77015550101",from:"+77019998877",to:"+7 701 555 01 01"},
-  {i:"🧾",t:L("Жалған чек","Фальшивый чек","Fake receipt"),m:"pay",shot:"/demo/receipt.jpg",sms:"",from:"",to:""},
+  {i:"🎁",t:L("Kaspi бонус","Бонус Kaspi","Kaspi bonus"),m:"sms",q:"Kaspi.kz: Сізге 50 000 ₸ бонус есептелді! 24 сағат ішінде алыңыз: https://kaspi-bonus.xyz/login",f:"+77015550123"},
+  {i:"📦",t:"eGov APK",m:"sms",q:"eGov: ЭЦҚ мерзімі бітті. Жаңарту үшін қосымшаны орнатыңыз: http://egov-kz.online/eds_update.apk",f:""},
+  {i:"✈️",t:L("Telegram бот","Telegram-бот","Telegram bot"),m:"sms",q:"Kaspi қолдау қызметі: картаңыз бұғатталды. Растау кодын ботқа жіберіңіз https://t.me/kaspi_support_bot",f:"+77007770000"},
+  {i:"💬",t:L("WhatsApp тобы","Группа WhatsApp","WhatsApp group"),m:"sms",q:"Күніне 300% табыс! Инвестиция тобына қосылыңыз: https://chat.whatsapp.com/Gx7kQ2LmPz9",f:""},
+  {i:"👩",t:L("«Мама, жаңа нөмір»","«Мама, новый номер»","«Mum, new number»"),m:"sms",q:"Мама, бұл менің жаңа нөмірім. Шұғыл 20000 теңге салып жібер, кейін түсіндіремін",f:"+77071234567"},
+  {i:"📞",t:L("Шетел нөмірі","Иностранный номер","Foreign number"),m:"phone",q:"+44 7700 900123"},
+  {i:"💸",t:L("«Қате аудардым»","«Ошибочно перевёл»","«Sent by mistake»"),m:"pay",sms:"Kaspi: Вам поступил перевод 25 000 ₸. Я ошибочно перевела, верните пожалуйста на номер +77015550101",from:"+77019998877",to:"+7 701 555 01 01",amt:"25 000"},
+  {i:"🧾",t:L("Жалған чек","Фальшивый чек","Fake receipt"),m:"pay",shot:(window.__CQ_RECEIPT||"/demo/receipt.jpg"),sms:"",from:"",to:"",amt:"50 000"},
   {i:"▦",t:L("QR-код","QR-код","QR code"),m:"qr",img:(window.__CQ_QR||"/demo/qr.png")},
-  {i:"🖥",t:L("AnyDesk сұрайды","Просят AnyDesk","Asks for AnyDesk"),m:"check",q:"Сәлеметсіз бе, банктің қауіпсіздік қызметі. Шотыңызды қорғау үшін AnyDesk орнатып, экранда шыққан кодты айтыңыз"},
-  {i:"✅",t:L("Ресми сайт","Официальный сайт","Official site"),m:"check",q:"https://kaspi.kz/shop"}
+  {i:"🖥",t:L("AnyDesk сұрайды","Просят AnyDesk","Asks for AnyDesk"),m:"sms",q:"Сәлеметсіз бе, банктің қауіпсіздік қызметі. Шотыңызды қорғау үшін AnyDesk орнатып, экранда шыққан кодты айтыңыз",f:"+77001112233"},
+  {i:"✅",t:L("Ресми сайт","Официальный сайт","Official site"),m:"link",q:"https://kaspi.kz/shop"}
  ];
- const bar=$("demoBar"); bar.classList.remove("hidden");
- bar.append(el("span","demo-tag","DEMO"));
+ const bar=$("demoBar"); bar.classList.remove("hidden"); bar.append(el("span","demo-tag","DEMO"));
  SC.forEach(sc=>{ const b=el("button","demo-chip"); b.type="button"; b.append(el("span",null,sc.i),document.createTextNode(" "+sc.t));
   b.addEventListener("click",async()=>{
-   if(sheet.classList.contains("open")) closeSheet();
-   $("alarm").classList.remove("on");
-   setMode(sc.m);
-   if(sc.m==="qr"){ setMode("check"); try{ const bl=await (await fetch(sc.img)).blob(); const t=await decodeQR(bl); if(t){ $("q").value=t; $("qFile").textContent="▦ QR ✓"; setTimeout(()=>$("qGo").click(),250); } }catch(e){} return; }
-   if(sc.m==="check"){ $("q").value=sc.q; qShotFile=null; $("qFile").textContent=""; setTimeout(()=>$("qGo").click(),250); }
-   else { $("pSms").value=sc.sms; $("pFrom").value=sc.from; $("pTo").value=sc.to; pShotFile=null; $("pShotTxt").textContent=T("pShot");
-    if(sc.shot){ try{ const r=await fetch(sc.shot); const bl=await r.blob(); pShotFile=new File([bl],"receipt.jpg",{type:"image/jpeg"}); $("pShotTxt").textContent="🧾 ✓ receipt.jpg"; }catch(e){} }
-    setTimeout(runPay,250); }
+   if(sc.m==="link"){ go("link"); $("fLink").value=sc.q; await sleep(350); document.querySelector('[data-run="link"]').click(); }
+   else if(sc.m==="sms"){ go("sms"); $("fSms").value=sc.q; $("fFrom").value=sc.f||""; await sleep(350); document.querySelector('[data-run="sms"]').click(); }
+   else if(sc.m==="phone"){ go("phone"); $("fPhone").value=sc.q; await sleep(350); runPhone(); }
+   else if(sc.m==="qr"){ try{ const bl=await (await fetch(sc.img)).blob(); const t=await decodeQR(bl); if(t){ go("link"); $("fLink").value=t; await sleep(350); runEngine("link",t,"",""); } }catch(e){} }
+   else { go("pay"); $("pSms").value=sc.sms; $("pFrom").value=sc.from; $("pTo").value=sc.to; $("pAmt").value=sc.amt||""; pShotFile=null; $("pShotTxt").textContent=T("pShot");
+    if(sc.sms||sc.shot) $("pMore").open=true;
+    if(sc.shot){ try{ const bl=await (await fetch(sc.shot)).blob(); pShotFile=new File([bl],"receipt.jpg",{type:"image/jpeg"}); $("pShotTxt").textContent="✓ receipt.jpg"; }catch(e){} }
+    await sleep(350); runPay(); }
   }); bar.append(b); });
 }
 
-/* ---------- QR-кодты тексеру: суреттен/камерадан QR оқып, ішіндегі сілтемені тексереді ---------- */
-let jsqrP=null;
-function loadJsQR(){ if(window.jsQR) return Promise.resolve(window.jsQR); if(jsqrP) return jsqrP;
- jsqrP=new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="vendor/jsQR.js"; sc.onload=()=>res(window.jsQR); sc.onerror=()=>{ jsqrP=null; rej(); }; document.head.appendChild(sc); }); return jsqrP; }
-async function decodeQR(file){
- try{
-  const bm=await createImageBitmap(file);
-  if("BarcodeDetector" in window){ try{ const bd=new BarcodeDetector({formats:["qr_code"]}); const r=await bd.detect(bm); if(r&&r[0]&&r[0].rawValue) return r[0].rawValue; }catch(e){} }
-  const k=Math.min(1,1200/Math.max(bm.width,bm.height)); const c=document.createElement("canvas"); c.width=Math.round(bm.width*k); c.height=Math.round(bm.height*k);
-  const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(bm,0,0,c.width,c.height); const d=x.getImageData(0,0,c.width,c.height);
-  const J=await loadJsQR(); const q=J&&J(d.data,c.width,c.height,{inversionAttempts:"attemptBoth"}); return q&&q.data?q.data:null;
- }catch(e){ return null; }
-}
-$("qQr").addEventListener("change",async e=>{
- const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
- $("qFile").textContent="▦ …"; const t=await decodeQR(f);
- if(!t){ $("qFile").textContent=""; toast(L("QR-код табылмады","QR-код не найден","No QR code found")); return; }
- $("qFile").textContent="▦ QR ✓"; $("q").value=String(t).slice(0,2000); qShotFile=null; setTimeout(()=>$("qGo").click(),150);
-});
-$("qShot").addEventListener("change",async()=>{ if(!qShotFile || $("q").value.trim()) return; const t=await decodeQR(qShotFile); if(t && !$("q").value.trim()){ $("q").value=String(t).slice(0,2000); $("qFile").textContent="📷 ✓ QR"; } });
 window.cqCheck=function(u,sm,se){ $("url").value=u||""; $("sms").value=sm||""; $("sender").value=se||""; openSheet(false); if(u||sm) setTimeout(check,250); };
 window.cqFocus=function(){ openSheet(false); setTimeout(()=>$("url").focus(),200); toast("Сілтемені көшіріп, «📋 Қою» басыңыз"); };
-if(location.hash==="#app-pay"){ document.body.classList.add("app","apppay"); setMode("pay"); }
+if(location.hash==="#app-pay"){ document.body.classList.add("app","apppay"); go("pay"); }
 else if(location.hash==="#app"){ document.body.classList.add("app"); openSheet(false); $("closeSheet").addEventListener("click",()=>{ try{CQApp.close();}catch(e){} }); }
-else if(location.hash==="#pay") setMode("pay");
+else if(location.hash==="#pay") go("pay");
 $("url").addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
 /* ================= ОТБАСЫЛЫҚ ҚАЛҚАН (Family Shield) =================
  * Деректер тек осы құрылғыда: браузерде localStorage, Android қосымшасында Vault (AES-256-GCM, Android Keystore).

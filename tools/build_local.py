@@ -10,9 +10,7 @@ s = s.replace('if("serviceWorker" in navigator){ navigator.serviceWorker.registe
 old = 'function mlLoad(){ if(ML_NATIVE) return Promise.resolve(true); return CQML.load('
 assert old in s
 s = s.replace(old, 'function mlLoad(){ if(ML_NATIVE) return Promise.resolve(true); if(window.__CQ_MODELS) return CQML.load(k=>Promise.resolve(window.__CQ_MODELS[k])); return CQML.load(', 1)
-old = 'const DEMO=/^\\/demo\\/?$/.test(location.pathname)'
-assert old in s
-s = s.replace(old, 'const DEMO=!!window.__CQ_LOCAL||/^\\/demo\\/?$/.test(location.pathname)', 1)
+assert "window.__CQ_LOCAL" in s   # демо режимі жергілікті файлда өзі қосылады
 s = s.replace('shot:"/demo/receipt.jpg"', 'shot:(window.__CQ_RECEIPT||"/demo/receipt.jpg")', 1)
 models = {k: json.load(open(w("model", k + ".json"))) for k in ("sms", "url")}
 rec = "data:image/jpeg;base64," + base64.b64encode(open(w("demo", "receipt.jpg"), "rb").read()).decode()

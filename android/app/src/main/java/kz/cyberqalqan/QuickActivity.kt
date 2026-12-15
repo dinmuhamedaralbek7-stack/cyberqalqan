@@ -23,13 +23,14 @@ import java.util.Locale
  */
 class QuickActivity : Activity() {
 
-    private val BG = Color.parseColor("#0B1222")
-    private val LINE = Color.parseColor("#1C2740")
-    private val TXT = Color.parseColor("#EAF0FF")
-    private val MUT = Color.parseColor("#8A97B5")
-    private val OK = Color.parseColor("#2EE6B0")
-    private val WARN = Color.parseColor("#FFB020")
-    private val BAD = Color.parseColor("#FF3B5C")
+    private val BG = Color.parseColor("#FFFFFF")
+    private val LINE = Color.parseColor("#E3E6EF")
+    private val TXT = Color.parseColor("#141A33")
+    private val MUT = Color.parseColor("#5E6577")
+    private val OK = Color.parseColor("#11614B")
+    private val PRI = Color.parseColor("#2938D7")
+    private val WARN = Color.parseColor("#8A5300")
+    private val BAD = Color.parseColor("#A2253D")
 
     private val lang = Locale.getDefault().language.let { if (it == "ru" || it == "en") it else "kk" }
     private fun L(kk: String, ru: String, en: String) = when (lang) { "ru" -> ru; "en" -> en; else -> kk }
@@ -64,7 +65,7 @@ class QuickActivity : Activity() {
         setContentView(root)
 
         card.addView(handle())
-        card.addView(label("🛡 CyberQalqan", 14f, MUT, bold = true))
+        card.addView(label("🛡 CyberQalqan", 14f, PRI, bold = true))
         card.addView(space(14))
         card.addView(ProgressBar(this).apply { isIndeterminate = true }, LinearLayout.LayoutParams(dp(36), dp(36)).apply { gravity = Gravity.CENTER_HORIZONTAL })
         card.addView(space(10))
@@ -141,10 +142,10 @@ class QuickActivity : Activity() {
 
     private fun button(s: String, primary: Boolean, onClick: () -> Unit) = TextView(this).apply {
         text = s; textSize = 15f; gravity = Gravity.CENTER; typeface = Typeface.DEFAULT_BOLD
-        setTextColor(if (primary) Color.parseColor("#03140F") else TXT)
+        setTextColor(if (primary) Color.WHITE else PRI)
         background = GradientDrawable().apply {
             cornerRadius = dp(14).toFloat()
-            if (primary) setColor(OK) else { setColor(Color.TRANSPARENT); setStroke(dp(1), LINE) }
+            if (primary) setColor(PRI) else { setColor(Color.WHITE); setStroke(dp(1), LINE) }
         }
         setOnClickListener { onClick() }
     }

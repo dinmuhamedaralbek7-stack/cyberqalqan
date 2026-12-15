@@ -11,8 +11,8 @@ android {
         applicationId = "kz.cyberqalqan"
         minSdk = 24
         targetSdk = 34
-        versionCode = 10
-        versionName = "3.0"
+        versionCode = 11
+        versionName = "3.1"
     }
     // Тұрақты қолтаңба: әр жинақ бір кілтпен қол қойылады, сондықтан жаңарту «App not installed» бермейді.
     // Кілт пен құпиясөз GitHub-та ЖОҚ: олар android/app/keystore.properties және cq-release.keystore
