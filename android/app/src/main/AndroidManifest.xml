@@ -87,6 +87,25 @@
             android:launchMode="singleTask"
             android:taskAffinity="kz.cyberqalqan.check"
             android:excludeFromRecents="false">
+            <!-- Әдепкі браузер ретінде: кез келген сілтеме алдымен тексеріледі -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity>
+
+        <!-- Кішкентай тексеру терезесі: SMS-те сілтемені белгілеп «CyberQalqan» басқанда / «Бөлісу» -->
+        <activity
+            android:name=".QuickActivity"
+            android:exported="true"
+            android:label="@string/check_label"
+            android:taskAffinity="kz.cyberqalqan.quick"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <!-- "Бөлісу" мәзірі -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -98,14 +117,6 @@
                 <action android:name="android.intent.action.PROCESS_TEXT" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
-            </intent-filter>
-            <!-- Әдепкі браузер ретінде: кез келген сілтеме алдымен тексеріледі -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" />
-                <data android:scheme="https" />
             </intent-filter>
         </activity>
 

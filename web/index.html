@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7VKrBxcUNEs1l3+QwzWFbA1N4vMgO5S5pKED9nqxwkQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YhwdCpyzOAvpr2cWc/z0cr8tcRRXnt2JU1UgR/tyTUQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#05070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1006,7 +1006,7 @@ if(host && P && P.u){
  const isTG=["t.me","telegram.me","telegram.dog","telegram.org","telesco.pe"].some(d=>isUnder(host,d));
  const MONEY=/инвест|invest|заработ|табыс|доход|крипт|crypto|биржа|трейд|trade|ставк|казино|casino|работа на дому|үйден жұмыс|пассивн/i;
  const BRK=/kaspi|halyk|freedom|ffin|bcc|centercredit|forte|jusan|otbasy|egov|gov|kgd|salyk|nalog|police|polic|mvd|knb|bank|support|podderzh|helpdesk|service|servis|official|oficial|bonus|priz|admin|security|bezopas|kassa|vyplat|tolem/i;
- const unOfficial=()=>{ if(official){ official=false; for(let i=sig.length-1;i>=0;i--) if(sig[i].w<0){ score-=sig[i].w; sig.splice(i,1); } } };
+ const unOfficial=()=>{ if(brand && /telegram|whatsapp/i.test(brand.name)) brand=null; if(official){ official=false; for(let i=sig.length-1;i>=0;i--) if(sig[i].w<0){ score-=sig[i].w; sig.splice(i,1); } } };
  if(isWA){
   msgr={app:"WhatsApp"}; if(isUnder(host,"wa.me")||isUnder(host,"chat.whatsapp.com")||/send|phone=/.test(P.u.href)) unOfficial();
   if(isUnder(host,"chat.whatsapp.com")){ msgr.kind="group"; add(15,L("WhatsApp тобына шақыру","Приглашение в группу WhatsApp","WhatsApp group invite"),"warn");
