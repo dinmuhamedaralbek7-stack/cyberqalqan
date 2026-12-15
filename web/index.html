@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jwUGpkK/m7VzTDw+ew7aW0JjTgf9webx2Bz/7NqmeJQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7VKrBxcUNEs1l3+QwzWFbA1N4vMgO5S5pKED9nqxwkQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#05070d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -468,6 +468,10 @@ body.apppay .wrap{display:block!important}
 body.apppay nav .navr,body.apppay .seg,body.apppay .dock,body.apppay .mfoot,body.apppay #download,body.apppay #aiChat{display:none!important}
 body.apppay .mini{margin-top:8px}
 @media(max-width:520px){.two2,.dl .dl-grid{grid-template-columns:1fr}.mini{margin-top:2vh}}
+.demo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.demo-tag{font-size:11px;font-weight:900;letter-spacing:1px;color:#05070d;background:var(--warn);border-radius:6px;padding:4px 7px}
+.demo-chip{font:inherit;font-size:13px;font-weight:700;color:var(--txt);background:#0b1222;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.demo-chip:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -486,6 +490,7 @@ Cyber<b>Qalqan</b>
 </nav>
 <main class="mini" id="mini">
 <div class="seg" role="tablist"><button type="button" class="on" data-mode="check" data-i18n="segCheck">Тексеру</button><button type="button" data-mode="pay" data-i18n="segPay">Аударым</button></div>
+<div class="demo hidden" id="demoBar"></div>
 
 <section class="pane" id="mCheck">
 <textarea id="q" rows="3" maxlength="2000" spellcheck="false" data-i18n-ph="qPh" placeholder="Сілтеме, SMS немесе нөмір"></textarea>
@@ -781,7 +786,7 @@ const CQML=(function(){
   for(const [f,c] of contrib){ let key=null;
    if(f.startsWith("w:")) key=f.slice(2); else if(f.startsWith("b:")) key=f.slice(2).replace("_"," ");
    if(key) by.set(key,(by.get(key)||0)+c); }
-  return [...by].filter(x=>x[1]>0 && /\p{L}/u.test(x[0]) && !/0/.test(x[0]) && Array.from(x[0]).length>=3).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
+  return [...by].filter(x=>x[1]>0 && !/^(https?|www|com|kz|ru|html?)$/.test(x[0]) && /\p{L}/u.test(x[0]) && !/0/.test(x[0]) && Array.from(x[0]).length>=3).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
  }
  function explainUrl(contrib){
   const NAMES={"f:ip":"IP","f:at":"@","f:deepsub":L("көп субдомен","много поддоменов","many subdomains"),"f:hyph2":L("көп сызықша","много дефисов","many hyphens"),"f:hostdigit":L("доменде сан","цифры в домене","digits in domain"),"f:long":L("тым ұзын","слишком длинная","too long"),"f:puny":"punycode"};
@@ -1457,6 +1462,7 @@ let qShotFile=null;
 $("qShot").addEventListener("change",e=>{ const f=e.target.files&&e.target.files[0]; if(!f||!/^image\//.test(f.type)||f.size>8e6){ qShotFile=null; $("qFile").textContent=""; return; } qShotFile=f; $("qFile").textContent="📷 ✓"; });
 $("qPaste").addEventListener("click",()=>readClip().then(t=>{ if(t){ $("q").value=String(t).slice(0,2000); $("q").focus(); } }));
 const onlyDigits=s=>String(s||"").replace(/\D/g,"");
+const bestUrl=t=>{ const m=String(t||"").match(/https?:\/\/[^\s"'<>«»]+/i); return (m?m[0].replace(/[.,;:!?)]+$/,""):extractUrl(t))||""; };
 function classify(t){
  t=t.trim(); const d=onlyDigits(t);
  if(/^[\d\s+()\-]{10,20}$/.test(t) && d.length>=10 && d.length<=12) return {phone:t};
@@ -1468,7 +1474,7 @@ $("qGo").addEventListener("click",()=>{
  const t=$("q").value; if(!t.trim() && !qShotFile){ $("q").focus(); return; }
  const o=classify(t);
  if(o.phone||o.card){ setMode("pay"); $("pTo").value=t.trim(); runPay(); return; }
- $("url").value=o.url||""; $("sms").value=o.sms||""; $("sender").value="";
+ $("url").value=o.url||(o.sms?bestUrl(o.sms):""); $("sms").value=o.sms||""; $("sender").value="";
  shotBlob=qShotFile||null; lastCall=0;
  sheet.classList.add("ro"); openSheet(false); setTimeout(check,120);
 });
@@ -1536,7 +1542,7 @@ async function runPay(){
   if(/позвон|перезвон|свяжитесь|қоңырау шал|хабарлас|напишите в (whatsapp|telegram)|ватсап|телеграм/i.test(sms) && incoming) add(20,L("Қоңырау шалуды/жазуды сұрайды","Просят позвонить/написать","Asks you to call or message"),"warn");
   if(/\+?\d[\d\s\-()]{9,}\d/.test(sms) && incoming) add(10,L("SMS ішінде телефон нөмірі","В SMS указан номер телефона","Phone number inside the SMS"),"warn");
  }
- const base = sms ? analyze(extractUrl(sms)||"", sms, from) : null;
+ const base = sms ? analyze(bestUrl(sms), sms, from) : null;
  if(base){ for(const x of base.sig.slice().sort((a,b)=>b.w-a.w)) if((x.w>=10||x.ml) && !st.sig.some(y=>y.txt===x.txt) && st.sig.length<8) st.sig.push(x); }
  // 2) Алушы нөмірі / карта
  let phoneD=null;
@@ -1549,7 +1555,7 @@ async function runPay(){
  // 3) Чек скриншоты — метадерек
  let shotData=null;
  if(pShotFile){ const ed=await imgMeta(pShotFile); if(id!==payRun) return;
-  if(ed) add(55,L("Чек өңдеу бағдарламасынан өткен: ","Чек обработан в редакторе: ","Receipt was edited in: ")+ed,"bad");
+  if(ed) add(70,L("Чек өңдеу бағдарламасынан өткен: ","Чек обработан в редакторе: ","Receipt was edited in: ")+ed,"bad");
   if(aiServer){ try{ shotData=await toJpegDataUrl(pShotFile); st.pending=true; }catch(e){} } }
  const combine=()=>{ const b=base?base.score:0; st.score=Math.min(99,Math.max(own,b)+Math.round(Math.min(own,b)*0.3)); };
  combine(); payRender(st);
@@ -1569,6 +1575,34 @@ async function runPay(){
  }
 }
 $("pGo").addEventListener("click",runPay);
+
+/* ---------- Презентацияға арналған демо режимі: /demo немесе ?demo ---------- */
+const DEMO=/^\/demo\/?$/.test(location.pathname)||/[?&]demo\b/.test(location.search)||location.hash==="#demo";
+if(DEMO && !document.body.classList.contains("app")){
+ document.body.classList.add("demo-on");
+ const SC=[
+  {i:"🎁",t:L("Kaspi бонус","Бонус Kaspi","Kaspi bonus"),m:"check",q:"Kaspi.kz: Сізге 50 000 ₸ бонус есептелді! 24 сағат ішінде алыңыз: https://kaspi-bonus.xyz/login"},
+  {i:"📦",t:L("eGov APK","eGov APK","eGov APK"),m:"check",q:"eGov: ЭЦҚ мерзімі бітті. Жаңарту үшін қосымшаны орнатыңыз: http://egov-kz.online/eds_update.apk"},
+  {i:"✈️",t:L("Telegram бот","Telegram-бот","Telegram bot"),m:"check",q:"Kaspi қолдау қызметі: картаңыз бұғатталды. Растау кодын ботқа жіберіңіз https://t.me/kaspi_support_bot"},
+  {i:"💬",t:L("WhatsApp тобы","Группа WhatsApp","WhatsApp group"),m:"check",q:"Күніне 300% табыс! Инвестиция тобына қосылыңыз: https://chat.whatsapp.com/Gx7kQ2LmPz9"},
+  {i:"👩",t:L("«Мама, жаңа нөмір»","«Мама, новый номер»","«Mum, new number»"),m:"check",q:"Мама, бұл менің жаңа нөмірім. Шұғыл 20000 теңге салып жібер, кейін түсіндіремін"},
+  {i:"💸",t:L("«Қате аудардым»","«Ошибочно перевёл»","«Sent by mistake»"),m:"pay",sms:"Kaspi: Вам поступил перевод 25 000 ₸. Я ошибочно перевела, верните пожалуйста на номер +77015550101",from:"+77019998877",to:"+7 701 555 01 01"},
+  {i:"🧾",t:L("Жалған чек","Фальшивый чек","Fake receipt"),m:"pay",shot:"/demo/receipt.jpg",sms:"",from:"",to:""},
+  {i:"✅",t:L("Ресми сайт","Официальный сайт","Official site"),m:"check",q:"https://kaspi.kz/shop"}
+ ];
+ const bar=$("demoBar"); bar.classList.remove("hidden");
+ bar.append(el("span","demo-tag","DEMO"));
+ SC.forEach(sc=>{ const b=el("button","demo-chip"); b.type="button"; b.append(el("span",null,sc.i),document.createTextNode(" "+sc.t));
+  b.addEventListener("click",async()=>{
+   if(sheet.classList.contains("open")) closeSheet();
+   $("alarm").classList.remove("on");
+   setMode(sc.m);
+   if(sc.m==="check"){ $("q").value=sc.q; qShotFile=null; $("qFile").textContent=""; setTimeout(()=>$("qGo").click(),250); }
+   else { $("pSms").value=sc.sms; $("pFrom").value=sc.from; $("pTo").value=sc.to; pShotFile=null; $("pShotTxt").textContent=T("pShot");
+    if(sc.shot){ try{ const r=await fetch(sc.shot); const bl=await r.blob(); pShotFile=new File([bl],"receipt.jpg",{type:"image/jpeg"}); $("pShotTxt").textContent="🧾 ✓ receipt.jpg"; }catch(e){} }
+    setTimeout(runPay,250); }
+  }); bar.append(b); });
+}
 window.cqCheck=function(u,sm,se){ $("url").value=u||""; $("sms").value=sm||""; $("sender").value=se||""; openSheet(false); if(u||sm) setTimeout(check,250); };
 window.cqFocus=function(){ openSheet(false); setTimeout(()=>$("url").focus(),200); toast("Сілтемені көшіріп, «📋 Қою» басыңыз"); };
 if(location.hash==="#app-pay"){ document.body.classList.add("app","apppay"); setMode("pay"); }
